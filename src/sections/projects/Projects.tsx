@@ -11,15 +11,15 @@ import {PROJECTS_INFO, type CardInfo} from "../../content/projects"
 export const PROJECTS_STORAGE_KEY = "vm-projects-order"
 export const PROJECTS_CUSTOM_ORDER_STORAGE_KEY = "vm-projects-order-customized"
 const MOBILE_PROJECTS_LAYOUT_QUERY = "(max-width: 820px)"
-const PROJECTS_SUBTITLE = "Product-focused builds across studio platforms, desktop apps, internal CRM tools, commerce flows, and modern frontend systems."
 const PROJECTS_SUBTITLE_LINES = [
-    "Product-focused builds",
-    "across platforms, desktop,",
-    "CRM, commerce, and frontend.",
+    "Web, mobile and desktop",
+    "apps for booking, commerce",
+    "and daily operations.",
 ]
+const PROJECTS_SUBTITLE = PROJECTS_SUBTITLE_LINES.join(" ")
 const PROJECTS_SUBTITLE_LINES_MOBILE = PROJECTS_SUBTITLE_LINES
 
-const DEFAULT_PROJECT_IDS = [5, 4, 2, 1, 3]
+const DEFAULT_PROJECT_IDS = [6, 5, 4, 2, 1, 3]
 
 const getDefaultProjects = (): CardInfo[] => {
     const projectsById = new Map(PROJECTS_INFO.map((card) => [card.id, card]))
@@ -196,11 +196,6 @@ const Projects: React.FC = () => {
     const [featuredProject, ...secondaryProjects] = projectCards
     const projectCountLabel = String(projectCards.length).padStart(2, "0")
     const projectSubtitleLines = isMobileProjectsLayout ? PROJECTS_SUBTITLE_LINES_MOBILE : PROJECTS_SUBTITLE_LINES
-    const railItemClassNames = [
-        styles.projects__railItemFirst,
-        styles.projects__railItemSecond,
-        styles.projects__railItemThird,
-    ]
     const featuredProjectVariant = featuredProject ? getProjectVariant(projectCards, featuredProject.id, isMobileProjectsLayout) : "featured"
 
     useScrollProgress(projectsRef)
@@ -454,7 +449,7 @@ const Projects: React.FC = () => {
                                 <strong>{projectCountLabel}</strong> selected builds
                             </span>
                             <span className={styles.projects__fact} style={{"--motion-index": 1} as React.CSSProperties}>
-                                Desktop, CRM, and commerce work
+                                Web, mobile and desktop apps
                             </span>
                             <span className={styles.projects__fact} style={{"--motion-index": 2} as React.CSSProperties}>
                                 React, TypeScript, and full-stack delivery
@@ -495,7 +490,7 @@ const Projects: React.FC = () => {
                     <div className={styles.projects__rail}>
                         {secondaryProjects.map((card, index) => (
                             <div
-                                className={`${styles.projects__railItem} ${railItemClassNames[index] ?? ""}`}
+                                className={styles.projects__railItem}
                                 key={card.id}
                                 style={{"--motion-index": index} as React.CSSProperties}
                             >

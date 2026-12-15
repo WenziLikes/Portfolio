@@ -65,6 +65,7 @@ const RouteMeta: React.FC<RouteMetaProps> = ({shouldTrackAnalytics = false}) => 
         setMetaContent('meta[property="og:url"]', meta.canonicalUrl)
         setMetaContent('meta[property="og:image"]', meta.ogImageUrl)
         setMetaContent('meta[property="og:image:secure_url"]', meta.ogImageUrl)
+        setMetaContent('meta[property="og:image:type"]', meta.ogImageType)
         setMetaContent('meta[property="og:image:alt"]', meta.ogImageAlt)
         setMetaContent('meta[property="og:image:width"]', String(meta.ogImageWidth))
         setMetaContent('meta[property="og:image:height"]', String(meta.ogImageHeight))

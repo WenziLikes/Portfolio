@@ -50,6 +50,7 @@ describe("App routing", () => {
         expect(screen.getByRole("link", {name: "About"})).toHaveAttribute("href", "/about")
         expect(screen.getByRole("link", {name: "Expertise"})).toHaveAttribute("href", "/expertise")
         expect(screen.getByRole("link", {name: "FlipClock Display"})).toHaveAttribute("href", "/flipclock")
+        expect(screen.getByRole("link", {name: "VM One"})).toHaveAttribute("href", "/vm-one")
         expect(screen.getByRole("link", {name: /vm north digital product studio/i})).toHaveAttribute("href", "https://vmnorth.com")
         const regionalNav = screen.getByRole("navigation", {name: /regional hiring pages/i})
         expect(within(regionalNav).getByRole("link", {name: /canada/i})).toHaveAttribute("href", "/canada")
@@ -63,6 +64,7 @@ describe("App routing", () => {
         renderAt("/resume")
 
         expect(screen.getByRole("heading", {name: /profile/i})).toBeInTheDocument()
+        expect(screen.getByRole("link", {name: "VM One Booking Platform"})).toHaveAttribute("href", "https://viacheslavmurakhin.com/vm-one")
         expect(screen.getByRole("link", {name: /back to portfolio/i})).toHaveAttribute("href", "/")
         expect(screen.getByRole("link", {name: /download pdf/i})).toHaveAttribute("href", RESUME_FILE_URL)
         expect(screen.getByRole("link", {name: /download pdf/i})).toHaveAttribute("download", RESUME_DOWNLOAD_NAME)

@@ -1,6 +1,7 @@
 import {MARKET_PAGE_PATHS, type MarketAlternateLink} from "./content/marketPages"
 import {FLIP_CLOCK_PRODUCT} from "./content/flipClock"
 import {PROJECTS_INFO} from "./content/projects"
+import {VM_ONE} from "./content/vmOne"
 import {
     ABOUT_STACK,
     DEFAULT_SITE_KEYWORDS,
@@ -26,6 +27,7 @@ export const INDEXABLE_ROUTE_PATHS = [
     "/experience",
     "/projects",
     "/resume",
+    VM_ONE.path,
     "/flipclock",
     "/flipclock/support",
     ...MARKET_PAGE_PATHS,
@@ -52,6 +54,7 @@ interface ResolvedRouteMeta {
     ogLocale: string
     ogImageAlt: string
     ogImageHeight: number
+    ogImageType: string
     ogImageUrl: string
     ogImageWidth: number
     ogType: "profile" | "website"
@@ -73,6 +76,7 @@ const SITEMAP_ROUTES: SitemapRouteConfig[] = [
     {changefreq: "monthly", path: "/experience", priority: "0.8"},
     {changefreq: "monthly", path: "/projects", priority: "0.9"},
     {changefreq: "weekly", path: "/resume", priority: "0.9"},
+    {changefreq: "monthly", path: VM_ONE.path, priority: "0.8"},
     {changefreq: "monthly", path: "/flipclock", priority: "0.8"},
     {changefreq: "monthly", path: "/flipclock/support", priority: "0.6"},
     {changefreq: "monthly", path: "/canada", priority: "0.8"},
@@ -148,6 +152,7 @@ export const getRouteMeta = (pathname: string): ResolvedRouteMeta => {
         ogLocale: routeMeta.ogLocale ?? "en_CA",
         ogImageAlt: routeMeta.ogImageAlt ?? SITE_META.ogImageAlt,
         ogImageHeight: routeMeta.ogImageHeight ?? SITE_META.ogImageHeight,
+        ogImageType: ogImagePath.endsWith(".webp") ? "image/webp" : ogImagePath.endsWith(".png") ? "image/png" : "image/jpeg",
         ogImageUrl: getAbsoluteUrl(ogImagePath),
         ogImageWidth: routeMeta.ogImageWidth ?? SITE_META.ogImageWidth,
         ogType: routeMeta.ogType ?? "website",
@@ -313,7 +318,7 @@ const getProjectsSchema = (): SchemaNode => ({
     about: {
         "@id": PERSON_ID,
     },
-    description: "Featured product engineering and software delivery work spanning ecommerce, admin tooling, portfolio engineering, and desktop app development.",
+    description: "Web, mobile and desktop projects including online booking, ecommerce, CRM and studio management.",
     itemListElement: PROJECTS_INFO.map((project, index) => ({
         "@type": "ListItem",
         item: {
@@ -336,10 +341,10 @@ const getProjectsSchema = (): SchemaNode => ({
             keywords: project.stack.join(", "),
             name: project.title,
             programmingLanguage: getProjectProgrammingLanguages(project.stack),
-            url: project.productUrl ?? project.actions?.[0]?.href ?? getCanonicalUrl("/projects"),
+            url: getAbsoluteUrl(project.productUrl ?? project.actions?.[0]?.href ?? "/projects"),
         },
         position: index + 1,
-        url: project.productUrl ?? project.actions?.[0]?.href ?? getCanonicalUrl("/projects"),
+        url: getAbsoluteUrl(project.productUrl ?? project.actions?.[0]?.href ?? "/projects"),
     })),
     itemListOrder: "https://schema.org/ItemListOrderAscending",
     name: "Featured software projects",

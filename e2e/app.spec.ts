@@ -88,6 +88,27 @@ test("legal routes render", async ({page}) => {
     await expect(page.getByRole("heading", {name: /Copyright/i})).toBeVisible()
 })
 
+test("VM One case study shows web and mobile screens without signing in", async ({page}) => {
+    await page.goto("/vm-one")
+    await expect(page.getByRole("heading", {name: "VM One", level: 1})).toBeVisible()
+    await expect(page.getByRole("link", {name: /studio sign-in/i})).toHaveAttribute("href", "https://booking.vmnorth.com")
+    await expect(page.getByRole("link", {name: /all projects/i})).toHaveAttribute("href", "/projects")
+
+    const screens = page.locator("article img")
+    await expect(screens).toHaveCount(4)
+    for (const screen of await screens.all()) {
+        await screen.scrollIntoViewIfNeeded()
+        await expect.poll(() => screen.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+        await expect(screen).toBeInViewport({ratio: 0.95})
+    }
+
+    await page.getByRole("link", {name: /all projects/i}).click()
+    await expect(page.getByRole("heading", {name: "Projects", exact: true})).toBeInViewport()
+    await expect(page).toHaveURL(/\/projects$/)
+    await page.getByRole("link", {name: "View case study"}).click()
+    await expect(page).toHaveURL(/\/vm-one$/)
+})
+
 test("FlipClock Display route exposes the live Mac App Store listing", async ({page}) => {
     await page.goto("/flipclock")
 
@@ -201,7 +222,15 @@ test("mobile home and projects stay inside the viewport", async ({page}, testInf
 
     expect(projectMetrics.scrollWidth).toBeLessThanOrEqual(projectMetrics.clientWidth + 1)
 
-    const featuredCard = page.locator('[data-project-card-id="4"]').first()
+    const featuredCard = page.locator("[data-project-card-id]").first()
+    await expect(featuredCard.getByRole("link", {name: "View case study"})).toHaveAttribute("href", "/vm-one")
+    const previewFits = await featuredCard.getByRole("img").evaluate((img) => {
+        const frame = img.parentElement!.getBoundingClientRect()
+        const preview = img.getBoundingClientRect()
+        return preview.left >= frame.left - 1 && preview.right <= frame.right + 1
+            && preview.top >= frame.top - 1 && preview.bottom <= frame.bottom + 1
+    })
+    expect(previewFits).toBe(true)
     const featuredMediaBox = await featuredCard.locator("[data-project-card-media]").boundingBox()
     const featuredContentBox = await featuredCard.locator("[data-project-card-content]").boundingBox()
     const featuredCardBox = await featuredCard.boundingBox()

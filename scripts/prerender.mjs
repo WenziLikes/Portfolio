@@ -101,6 +101,7 @@ const buildHtmlDocument = ({
     html = replaceMetaContent(html, "property", "og:url", meta.canonicalUrl)
     html = replaceMetaContent(html, "property", "og:image", meta.ogImageUrl)
     html = replaceMetaContent(html, "property", "og:image:secure_url", meta.ogImageUrl)
+    html = replaceMetaContent(html, "property", "og:image:type", meta.ogImageType)
     html = replaceMetaContent(html, "property", "og:image:alt", meta.ogImageAlt)
     html = replaceMetaContent(html, "property", "og:image:width", String(meta.ogImageWidth))
     html = replaceMetaContent(html, "property", "og:image:height", String(meta.ogImageHeight))

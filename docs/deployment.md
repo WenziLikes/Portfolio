@@ -94,6 +94,7 @@ Known route documents include:
 - `build/expertise/index.html`
 - `build/experience/index.html`
 - `build/projects/index.html`
+- `build/vm-one/index.html`
 - `build/resume/index.html`
 - `build/privacy/index.html`
 - `build/copyright/index.html`
@@ -173,7 +174,7 @@ The production-like server used by Playwright (`scripts/serve-build.mjs`) implem
 
 After every production release:
 
-1. open `/`, `/about`, `/expertise`, `/experience`, `/projects`, and `/resume` directly
+1. open `/`, `/about`, `/expertise`, `/experience`, `/projects`, `/vm-one`, and `/resume` directly
 2. open `/privacy` and `/copyright` directly
 3. open `/flipclock`, `/flipclock/support`, `/flipclock/privacy`, and `/flipclock/terms` directly
 4. open `/canada`, `/usa`, and `/europe` directly

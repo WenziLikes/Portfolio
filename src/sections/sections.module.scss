@@ -1485,6 +1485,7 @@
 }
 
 .projects {
+  container-type: inline-size;
   display: grid;
   align-content: center;
   gap: clamp(2rem, 3vw, 3.4rem);
@@ -1691,16 +1692,16 @@
 
 .projects__deck {
   display: grid;
-  grid-template-columns: minmax(0, 1.14fr) minmax(29rem, 0.86fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(1.6rem, 2.4vw, 2.8rem);
-  align-items: start;
 }
 
 .projects__featuredSlot {
   min-width: 0;
 }
 
-.projects__featuredSlot > * {
+.projects__featuredSlot > *,
+.projects__railItem > * {
   height: 100%;
 }
 
@@ -1709,7 +1710,6 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.7rem;
   align-content: start;
-  padding-top: clamp(2.6rem, 4vw, 4.8rem);
   transform: translate3d(0, calc((1 - var(--section-progress)) * 1.5rem), 0);
 }
 
@@ -1720,16 +1720,32 @@
   will-change: transform, opacity;
 }
 
-.projects__railItemFirst {
+.projects__railItem:first-child {
   grid-column: 1 / -1;
 }
 
-.projects__railItemSecond {
-  margin-top: -2.8rem;
-}
+// Use the space left by the resizable sidebar to decide when three cards fit.
+@container (min-width: 86rem) {
+  .projects__deck {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 
-.projects__railItemThird {
-  margin-top: 4rem;
+  .projects__featuredSlot {
+    grid-column: span 3;
+    grid-row: span 2;
+  }
+
+  .projects__rail {
+    display: contents;
+  }
+
+  .projects__railItem {
+    grid-column: span 2;
+  }
+
+  .projects__railItem:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
 }
 
 [data-theme="light"] .about,
@@ -1893,20 +1909,6 @@
     grid-template-columns: 1fr;
     gap: 1.6rem;
   }
-
-  .projects__deck {
-    grid-template-columns: 1fr;
-  }
-
-  .projects__rail {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding-top: 0;
-  }
-
-  .projects__railItemSecond,
-  .projects__railItemThird {
-    margin-top: 0;
-  }
 }
 
 @media (max-width: 1200px) {
@@ -1953,20 +1955,6 @@
   .projects__intro {
     grid-template-columns: 1fr;
     gap: 1.6rem;
-  }
-
-  .projects__deck {
-    grid-template-columns: 1fr;
-  }
-
-  .projects__rail {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding-top: 0;
-  }
-
-  .projects__railItemSecond,
-  .projects__railItemThird {
-    margin-top: 0;
   }
 
   .about__panel {

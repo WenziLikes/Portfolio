@@ -107,6 +107,7 @@ Open these through the production-like server or Cloudflare preview:
 - [ ] `/expertise`
 - [ ] `/experience`
 - [ ] `/projects`
+- [ ] `/vm-one` with four demo screenshots and a separate studio sign-in link
 - [ ] `/resume`
 - [ ] `/privacy`
 - [ ] `/copyright`

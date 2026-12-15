@@ -8,8 +8,13 @@ Future releases should add an entry at the top and may use the [release notes te
 
 ## Unreleased
 
+### Added
+
+- Featured VM One on the projects page and in the resume. The public `/vm-one` case study shows the booking flow and studio calendar on web and mobile with demo data.
+
 ### Fixed
 
+- Project previews fit phone screens, and the desktop card layout adapts to the available width beside the sidebar.
 - The VM North shortcut opens the public studio website at `https://vmnorth.com`.
 
 ## 2026-11-22

@@ -13,6 +13,7 @@ That is one of the core engineering decisions in the repository: the portfolio i
 | File | What it owns |
 | --- | --- |
 | [`src/content/site.ts`](../src/content/site.ts) | Identity, SEO metadata, target markets, language coverage, navigation labels, about copy, expertise copy, experience data, resume data, portfolio `/privacy` and `/copyright` copy, and base route metadata |
+| [`src/content/vmOne.ts`](../src/content/vmOne.ts) | VM One identity, case study path, studio sign-in URL, stack, and booking preview |
 | [`src/content/flipClock.ts`](../src/content/flipClock.ts) | Canonical FlipClock Display product name, App Store URL, release metadata, and product route |
 | [`src/content/projects.ts`](../src/content/projects.ts) | Project identities, descriptions, stack labels, CTA links, proof points, and responsive image metadata |
 | [`src/sections/projects/Projects.tsx`](../src/sections/projects/Projects.tsx) | Default display order and browser-local custom ordering |
@@ -169,6 +170,10 @@ Then review:
 - the linked product route and external destination
 - `docs/hr-overview.md`
 - `docs/visual-gallery.md`
+
+### Updating VM One
+
+Keep the public case study at `/vm-one` separate from the studio sign-in link. Update the walkthrough in [VmOnePage.tsx](../src/pages/vmOne/VmOnePage.tsx) and use demo records for all screenshots. Review the card, footer, and resume links, and regenerate the PDF after changing the resume.
 
 ### Updating FlipClock Display release metadata
 

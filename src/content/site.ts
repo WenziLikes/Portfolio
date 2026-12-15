@@ -2,6 +2,7 @@ import {isAnalyticsEnabled} from "../utils/analytics"
 import flipClockPreview from "../assets/img/projects/flip-clock-1200.png"
 import {FLIP_CLOCK_PRODUCT} from "./flipClock"
 import {MARKET_ROUTE_META, type MarketAlternateLink} from "./marketPages"
+import {VM_ONE} from "./vmOne"
 
 export interface MainSection {
     id: "home" | "about" | "expertise" | "experience" | "projects"
@@ -192,7 +193,7 @@ export const ABOUT_PRINCIPLES: AboutPrinciple[] = [
     },
 ]
 
-export const ABOUT_STACK = ["React", "TypeScript", "Java", "Spring Boot", "SCSS Modules", "Vitest", "Playwright"]
+export const ABOUT_STACK = ["React", "TypeScript", "Next.js", "React Native", "Java", "Spring Boot", "SCSS Modules", "Vitest", "Playwright"]
 
 export const ABOUT_COPY = {
     eyebrow: "About",
@@ -245,7 +246,7 @@ export const EXPERTISE_ITEMS = [
 export const EXPERIENCE_TIMELINE: ExperienceTimelineItem[] = [
     {
         company: "Independent Product Work",
-        description: "Building and shipping products including VMNorth.com, the FlipClock Display macOS app, React and TypeScript frontends, realtime chat, admin tooling, and production-ready release workflows.",
+        description: "Building VM One for web and mobile booking, developing VM North’s real-time chat and admin tools, and shipping FlipClock Display for macOS through the Mac App Store.",
         period: "2024 - Present",
         role: "Full Stack Developer",
     },
@@ -263,7 +264,7 @@ export const EXPERIENCE_TIMELINE: ExperienceTimelineItem[] = [
     },
 ]
 
-export const RESUME_PROFILE = `Full Stack Developer with 4+ years of experience building responsive applications and product features from concept to deployment, including a shipped macOS app on the Mac App Store. Strong hands-on background in React, TypeScript, Java, Spring Boot, Node.js, and Tauri, with practical experience building ecommerce flows, admin dashboards, realtime chat, portfolio publishing systems, and maintainable frontend architecture. Focused on performance, usability, and clear delivery for remote product teams across ${TARGET_MARKETS_TEXT}, with experience using Vite, React Router, Vitest, Playwright, Docker, and CI workflows to ship reliable production-ready products.`
+export const RESUME_PROFILE = `Full Stack Developer with 4+ years of experience building web, mobile and desktop applications. Built a booking platform with Next.js, React Native and PostgreSQL, developed commerce and admin tools with React, Java and Spring Boot, and shipped a macOS app on the Mac App Store. Open to remote work across ${TARGET_MARKETS_TEXT}.`
 
 export const RESUME_SKILLS: ResumeSkill[] = [
     {
@@ -272,7 +273,7 @@ export const RESUME_SKILLS: ResumeSkill[] = [
     },
     {
         label: "Frameworks / Libraries",
-        value: "React, React Router, Redux, Three.js, Tauri v2, Spring Boot, Spring Security, Hibernate, JDBC",
+        value: "React, Next.js, React Native, Expo, React Router, Redux, Three.js, Tauri v2, Spring Boot, Spring Security, Hibernate, JDBC",
     },
     {
         label: "Build Tools / Testing",
@@ -301,6 +302,20 @@ export const RESUME_SKILLS: ResumeSkill[] = [
 ]
 
 export const RESUME_EXPERIENCE: ResumeExperienceItem[] = [
+    {
+        bullets: [
+            "Built online booking for 12 service industries with Next.js, TypeScript and a React Native app for iOS and Android using Expo.",
+            "Prevented double bookings with PostgreSQL transactions and row locks, tested with concurrent requests for the same slot.",
+            "Built Smart Fill to match newly available times to waitlisted clients and notify them by email.",
+        ],
+        link: {
+            href: `${SITE_META.url}${VM_ONE.path}`,
+            label: "View case study",
+        },
+        period: "2026 - Present",
+        role: "Full Stack Developer",
+        title: `${VM_ONE.name} Booking Platform`,
+    },
     {
         bullets: [
             "Built a multilingual digital product studio platform with React 19, React Router 7, TypeScript, Vite, CSS Modules, and Three.js visual effects.",
@@ -560,6 +575,17 @@ export const ROUTE_META: Record<string, RouteMetaEntry> = {
         robots: "noindex,follow",
         title: SITE_META.title,
     },
+    [VM_ONE.path]: {
+        description: "VM One booking platform by Viacheslav Murakhin. Explore online booking, studio calendars and waitlist matching on the web, iOS and Android.",
+        keywords: ["VM One", "online booking platform", "Next.js", "React Native", "PostgreSQL"],
+        ogImageAlt: VM_ONE.preview.alt,
+        ogImageHeight: VM_ONE.preview.height,
+        ogImagePath: VM_ONE.preview.src,
+        ogImageWidth: VM_ONE.preview.width,
+        ogType: "website",
+        path: VM_ONE.path,
+        title: "VM One Booking Platform | Viacheslav Murakhin",
+    },
     "/flipclock": {
         description: "Download FlipClock Display from the Mac App Store: a privacy-first fullscreen clock for macOS with polished themes, optional weather, and multi-display support.",
         keywords: [
@@ -622,12 +648,13 @@ export const ROUTE_META: Record<string, RouteMetaEntry> = {
         title: "Privacy | Viacheslav Murakhin",
     },
     "/projects": {
-        description: "Featured React and TypeScript portfolio projects by Viacheslav Murakhin, including VM North, ecommerce, admin dashboards, portfolio engineering, and the shipped FlipClock Display macOS app.",
+        description: "Explore Viacheslav Murakhin's projects, including VM One for web and mobile booking, VM North, FlipClock Display for macOS, ecommerce and CRM tools.",
         keywords: [
             "react developer portfolio",
             "typescript portfolio",
             "software developer portfolio",
             "full stack projects",
+            "vm one",
             "vm north",
             "frontend portfolio",
             "product engineering",

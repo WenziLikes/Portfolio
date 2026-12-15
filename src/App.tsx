@@ -3,6 +3,7 @@ import {BrowserRouter, Navigate, Route, Routes, useLocation} from "react-router-
 import {AnalyticsConsentBanner, Footer, RouteMeta, ScrollToSection, SideBar} from "./components"
 import {MARKET_PAGE_PATHS} from "./content/marketPages"
 import {MAIN_SECTIONS} from "./content/site"
+import {VM_ONE} from "./content/vmOne"
 import {
     CopyrightPage,
     FlipClockLandingPage,
@@ -14,6 +15,7 @@ import {
     NotFound,
     PrivacyPage,
     Resume,
+    VmOnePage,
 } from "./pages"
 import {disableAnalytics, getStoredAnalyticsConsent, initializeAnalytics, type AnalyticsConsentStatus, persistAnalyticsConsent} from "./utils/analytics"
 
@@ -134,6 +136,10 @@ export const AppContent: React.FC<AppContentProps> = ({initialTheme = "dark"}) =
         {
             element: <CopyrightPage/>,
             path: "/copyright",
+        },
+        {
+            element: <VmOnePage/>,
+            path: VM_ONE.path,
         },
         {
             element: <FlipClockLandingPage/>,

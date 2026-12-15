@@ -62,8 +62,8 @@ const ResumeExperienceList: React.FC<{items: ResumeExperienceItem[]}> = ({items}
 }
 
 const Resume: React.FC = () => {
-    const primaryExperience = RESUME_EXPERIENCE.slice(0, 2)
-    const secondaryExperience = RESUME_EXPERIENCE.slice(2)
+    const primaryExperience = RESUME_EXPERIENCE.slice(0, 3)
+    const secondaryExperience = RESUME_EXPERIENCE.slice(3)
     const socialLinksById = new Map(SOCIAL_LINKS.map((link) => [link.id, link.href]))
 
     return (

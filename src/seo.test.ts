@@ -56,10 +56,26 @@ describe("seo configuration", () => {
         expect(xml).toContain("<loc>https://viacheslavmurakhin.com/canada</loc>")
         expect(xml).toContain("<loc>https://viacheslavmurakhin.com/usa</loc>")
         expect(xml).toContain("<loc>https://viacheslavmurakhin.com/europe</loc>")
+        expect(xml).toContain("<loc>https://viacheslavmurakhin.com/vm-one</loc>")
         expect(xml).toContain("<loc>https://viacheslavmurakhin.com/flipclock</loc>")
         expect(xml).toContain("<loc>https://viacheslavmurakhin.com/flipclock/support</loc>")
         expect(xml).not.toContain("/privacy")
         expect(xml).not.toContain("/copyright")
+    })
+
+    test("links the VM One project to its canonical case study", () => {
+        const meta = getRouteMeta("/vm-one")
+        const projects = findSchemaByType(getStructuredData("/projects"), "ItemList")
+
+        expect(meta.canonicalUrl).toBe("https://viacheslavmurakhin.com/vm-one")
+        expect(meta.ogImageAlt).toContain("VM One")
+        expect(meta.ogImageType).toBe("image/webp")
+        expect(projects?.itemListElement).toEqual(expect.arrayContaining([
+            expect.objectContaining({
+                item: expect.objectContaining({name: "VM One", url: meta.canonicalUrl}),
+                url: meta.canonicalUrl,
+            }),
+        ]))
     })
 
     test("returns product-specific metadata for FlipClock legal routes", () => {

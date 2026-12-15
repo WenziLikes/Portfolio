@@ -15,8 +15,8 @@ Use it for:
 
 | Field | Value |
 | --- | --- |
-| Last refreshed | 2026-11-22 |
-| Source state | Local build of the portfolio update for FlipClock Display 1.0.6. |
+| Last refreshed | 2026-12-14 (experience, projects, VM One, footer, and resume) |
+| Source state | Local VM One portfolio update. Other captures are from the [FlipClock Display 1.0.6 update](https://github.com/WenziLikes/Portfolio/commit/f298767). |
 | Capture command | `npm run docs:screenshots` |
 | Desktop viewport | 1280 × 800 |
 | Mobile viewport | 390 × 844 |
@@ -42,6 +42,10 @@ These screenshots document the captured portfolio UI. Use the [chat checks in th
 ### Projects section
 
 ![Projects section desktop](./assets/projects-section-desktop.png)
+
+### VM One case study
+
+![VM One web and mobile booking](./assets/vm-one-desktop.png)
 
 ### Footer, light theme
 

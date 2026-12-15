@@ -4,6 +4,7 @@ import styles from "./Footer.module.scss"
 import {FLIP_CLOCK_PRODUCT} from "../../content/flipClock"
 import {MARKET_PAGES} from "../../content/marketPages"
 import {COPYRIGHT_NOTICE, PROFILE, SITE_META, SOCIAL_LINKS} from "../../content/site"
+import {VM_ONE} from "../../content/vmOne"
 import {trackContactClick, trackResumeClick, trackSocialClick} from "../../utils/analytics"
 import ProtectedEmailLink from "../protectedEmailLink/ProtectedEmailLink"
 import ResumeDownloadLink from "../resumeDownloadLink/ResumeDownloadLink"
@@ -11,6 +12,7 @@ import ResumeDownloadLink from "../resumeDownloadLink/ResumeDownloadLink"
 const footerLinks = [
     {label: "Portfolio", to: "/"},
     {label: "Resume", to: "/resume"},
+    {label: VM_ONE.name, to: VM_ONE.path},
     {label: FLIP_CLOCK_PRODUCT.name, to: FLIP_CLOCK_PRODUCT.productPath},
     ...MARKET_PAGES.map((page) => ({label: page.marketLabel, to: page.path})),
     {label: "Privacy", to: "/privacy"},

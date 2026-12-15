@@ -54,6 +54,7 @@ These help with project and portfolio-intent searches.
 | `/expertise` | `react typescript developer`, `frontend architecture`, `java spring boot developer`, `remote full stack developer` |
 | `/experience` | `full stack experience`, `react typescript developer`, `frontend developer` |
 | `/projects` | `react developer portfolio`, `typescript portfolio`, `software developer portfolio` |
+| `/vm-one` | `VM One`, `online booking platform`, `Next.js`, `React Native`, `PostgreSQL` |
 | `/resume` | `full stack developer`, `react developer`, `typescript developer`, `java spring boot developer` |
 | `/flipclock` | `FlipClock Display`, `macOS flip clock`, `fullscreen clock for Mac`, `Mac App Store` |
 | `/flipclock/support` | `FlipClock Display support`, product setup, and troubleshooting |

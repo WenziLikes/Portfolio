@@ -3,7 +3,6 @@ import {About, Experience, Expertise, Home, Projects} from "../sections"
 import {useLocation, useNavigate} from "react-router-dom"
 import {getSectionIdFromPath, getSectionPath} from "../constants/navigation"
 import {MAIN_SECTIONS, type MainSectionId} from "../content/site"
-import useMediaQuery from "../hooks/useMediaQuery"
 import {getMainContentElement} from "../utils/scroll"
 
 interface MainContentProps {
@@ -11,7 +10,6 @@ interface MainContentProps {
 }
 
 const ROUTE_SYNC_SETTLE_MS = 350
-const COMPACT_ROUTE_SYNC_QUERY = "(max-width: 760px)"
 
 const renderSectionContent = (sectionId: MainSectionId, theme: "dark" | "light") => {
     switch (sectionId) {
@@ -34,56 +32,53 @@ const MainContent: React.FC<MainContentProps> = ({theme}) => {
     const navigate = useNavigate()
     const location = useLocation()
     const sections = useRef<(HTMLElement | null)[]>([])
-    const isCompactViewport = useMediaQuery(COMPACT_ROUTE_SYNC_QUERY)
 
     useEffect(() => {
         const contentRoot = getMainContentElement()
-        const observerActivationTime = window.performance.now() + ROUTE_SYNC_SETTLE_MS
+        let observer: IntersectionObserver
+        let routeUpdate: number | undefined
 
-        const observer = new IntersectionObserver(
-            (entries) => {
-                if (window.performance.now() < observerActivationTime) {
-                    return
-                }
-
-                const [visibleSection] = entries
-                    .filter((entry) => entry.isIntersecting)
-                    .sort((entryA, entryB) => entryB.intersectionRatio - entryA.intersectionRatio)
+        const observeSections = () => {
+            observer?.disconnect()
+            window.clearTimeout(routeUpdate)
+            // Long project lists can never reach a fixed percentage of their own height.
+            const height = contentRoot?.clientHeight ?? window.innerHeight
+            const inset = Math.max(0, Math.floor(height / 2) - 1)
+            observer = new IntersectionObserver((entries) => {
+                const visibleSection = entries.find((entry) => entry.isIntersecting)
 
                 if (!visibleSection) {
                     return
                 }
 
                 const nextSectionId = visibleSection.target.id as MainSectionId
-                const currentSectionId = getSectionIdFromPath(location.pathname)
-                const sectionPath = getSectionPath(nextSectionId)
-
-                if (currentSectionId !== nextSectionId) {
-                    navigate(sectionPath, {replace: true})
+                window.clearTimeout(routeUpdate)
+                if (getSectionIdFromPath(location.pathname) !== nextSectionId) {
+                    routeUpdate = window.setTimeout(() => {
+                        navigate(getSectionPath(nextSectionId), {replace: true})
+                    }, ROUTE_SYNC_SETTLE_MS)
                 }
-            },
-            {
+            }, {
                 root: contentRoot,
-                threshold: isCompactViewport ? 0.35 : 0.6,
-            }
-        )
+                rootMargin: `-${inset}px 0px`,
+            })
 
-        const currentSections = sections.current
-
-        currentSections.forEach((section) => {
-            if (section) {
-                observer.observe(section)
-            }
-        })
-
-        return () => {
-            currentSections.forEach((section) => {
+            sections.current.forEach((section) => {
                 if (section) {
-                    observer.unobserve(section)
+                    observer.observe(section)
                 }
             })
         }
-    }, [isCompactViewport, location.pathname, navigate])
+
+        observeSections()
+        window.addEventListener("resize", observeSections)
+
+        return () => {
+            window.clearTimeout(routeUpdate)
+            window.removeEventListener("resize", observeSections)
+            observer.disconnect()
+        }
+    }, [location.pathname, navigate])
 
     return (
         <>

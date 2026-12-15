@@ -212,11 +212,12 @@
 }
 
 .cardFeatured .card__containedFrame {
-  inset: var(--featured-frame-top) 2.8rem auto;
-  margin: 0;
-  width: auto;
-  max-width: none;
-  height: var(--featured-frame-height);
+  position: relative;
+  inset: auto;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: 100%;
+  height: auto;
   max-height: none;
   padding: 1.05rem;
   border-radius: 2.2rem;
@@ -253,9 +254,11 @@
 }
 
 .cardFeatured .card__backgroundContained {
-  inset: 1.05rem;
-  width: calc(100% - 2.1rem);
-  height: calc(100% - 2.1rem);
+  position: relative;
+  inset: auto;
+  width: auto;
+  height: auto;
+  max-height: 36rem;
   border-radius: 1.45rem;
   background: linear-gradient(180deg, rgba(7, 11, 18, 0.88) 0%, rgba(5, 8, 13, 0.96) 100%);
   filter: blur(var(--featured-image-blur)) grayscale(0.04) saturate(0.94) brightness(0.98) contrast(0.98);
@@ -334,6 +337,24 @@
   padding: var(--featured-content-top) 2.7rem 2.5rem;
   justify-content: flex-start;
   gap: 1.2rem;
+}
+
+.cardFeatured.cardContained .card__media {
+  position: relative;
+  z-index: 2;
+  margin: var(--featured-frame-top) 2.8rem 0;
+  overflow: visible;
+}
+
+.cardFeatured.cardContained .card__media::after {
+  display: none;
+}
+
+.cardFeatured.cardContained .card__content {
+  position: static;
+  height: auto;
+  min-height: 0;
+  padding-top: 2.6rem;
 }
 
 .cardCompact .card__content {
@@ -421,6 +442,7 @@
 
 .card__body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.9rem;
 }
 
@@ -439,14 +461,16 @@
 }
 
 .cardFeatured .card__title {
-  font-size: clamp(5.8rem, 5vw, 7.8rem);
+  font-size: 6.4rem;
+  letter-spacing: 0;
   line-height: 0.86;
-  max-width: 7.2ch;
+  max-width: 100%;
 }
 
 .cardCompact .card__title {
-  font-size: clamp(4rem, 2.8vw, 5.4rem);
-  max-width: 8ch;
+  font-size: 3.8rem;
+  max-width: 100%;
+  letter-spacing: 0;
 }
 
 .cardFeatured .card__description {
@@ -942,7 +966,7 @@
   }
 
   .cardFeatured .card__title {
-    font-size: clamp(4.8rem, 5.4vw, 6.4rem);
+    font-size: 5.6rem;
   }
 }
 
@@ -970,6 +994,10 @@
   }
 
   .cardContained .card__media {
+    z-index: 2;
+    flex-basis: auto;
+    height: auto;
+    padding: 1.5rem 1.5rem 0;
     background:
       radial-gradient(18rem 11rem at 72% 24%, rgba(90, 176, 255, 0.14), transparent 72%),
       linear-gradient(180deg, rgba(6, 10, 16, 0.96) 0%, rgba(5, 9, 14, 1) 100%);
@@ -996,8 +1024,23 @@
 
   .card__containedFrame {
     overflow: hidden;
-    margin: 0;
-    transform: translate3d(0, calc(var(--card-image-mobile-translate-y, 0px) * -1), 0);
+    margin: 0 auto;
+    border-radius: 1.1rem;
+    height: auto;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .cardCompact .card__backgroundContained {
+    --compact-image-blur: 0px;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 28rem;
+  }
+
+  .cardContained:hover .card__backgroundContained {
+    transform: none;
   }
 
   [data-theme="light"] .cardContained .card__media {
@@ -1101,14 +1144,6 @@
 
   .card__button {
     width: 100%;
-  }
-
-  .card__containedFrame {
-    width: calc(100% - min(var(--card-image-frame-inset, 5.6rem), 3rem));
-    height: calc(100% - min(var(--card-image-frame-inset, 5.6rem), 3rem));
-    max-width: calc(100% - min(var(--card-image-frame-inset, 5.6rem), 3rem));
-    max-height: calc(100% - min(var(--card-image-frame-inset, 5.6rem), 3rem));
-    border-radius: 1.1rem;
   }
 
   .cardFeatured:hover .card__body,

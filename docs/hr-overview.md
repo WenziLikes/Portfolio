@@ -14,7 +14,7 @@ Use it when reviewing the repository for hiring, screening, interview preparatio
 | --- | --- |
 | Name | Viacheslav Murakhin |
 | Role | Full Stack Developer |
-| Core technologies | React, TypeScript, Java, Spring Boot |
+| Core technologies | React, TypeScript, Next.js, React Native, PostgreSQL, Java, Spring Boot |
 | Additional strengths | Responsive UI, frontend architecture, testing, static deployment, documentation discipline, production polish |
 | Work preference | Full-time and contract roles with remote product teams, startups, and software companies |
 | Target markets | Canada, the United States, and Europe |
@@ -32,6 +32,7 @@ Use it when reviewing the repository for hiring, screening, interview preparatio
 
 | Project | Focus | What it proves |
 | --- | --- | --- |
+| [VM One](https://viacheslavmurakhin.com/vm-one) | Next.js, React Native, Expo, TypeScript, PostgreSQL | Web and mobile booking for 12 service industries, concurrent booking protection, and waitlist matching |
 | VM North | React 19, TypeScript, Node.js, PostgreSQL, SSE, WebAuthn, Docker | Multilingual product-platform delivery, real-time visitor chat, project intake, passkey-first administration, and production operations |
 | FlipClock Display | React, TypeScript, Tauri, Rust, Canvas 2D | Shipped Mac App Store product, desktop engineering, rendering logic, privacy-first weather, and platform polish |
 | CRM Dashboard | React, TypeScript, Spring Boot | Internal tooling, admin UX, reporting flows, and maintainable operations interfaces |
@@ -54,13 +55,13 @@ When reviewing the live site or repository, the strongest signals are:
 ### 3-minute review
 
 1. Open the homepage and review the hero summary.
-2. Open `/projects` and scan the five showcased projects: VM North, FlipClock Display, CRM Dashboard, E42 Store, and Portfolio.
+2. Open `/projects` and scan the six showcased projects: VM One, VM North, FlipClock Display, CRM Dashboard, E42 Store, and Portfolio.
 3. Open `/resume` and compare the experience summary to the project evidence.
 
 ### 10-minute review
 
 1. Review the portfolio homepage.
-2. Open `/projects` and inspect the public destinations that are currently available: the VM North product site, E42 Store and Portfolio repositories, and the FlipClock Display App Store listing. Treat CRM Dashboard as portfolio evidence unless and until its repository link is publicly reachable.
+2. Open the VM One case study from `/projects` to see both sides of a booking without signing in. Review the VM North site, E42 Store and Portfolio repositories, and the FlipClock Display App Store listing. CRM Dashboard has no public repository link.
 3. Open `/resume`.
 4. Open one of `/canada`, `/usa`, or `/europe` to see market-specific positioning.
 5. Review the [project README](../README.md) for engineering scope and release readiness.

@@ -339,7 +339,7 @@
   .sheet {
     width: 100%;
     min-height: 297mm;
-    padding: 1.35cm 1.35cm;
+    padding: 1.05cm 1.35cm;
     box-sizing: border-box;
     box-shadow: none;
     border-radius: 0;
@@ -353,34 +353,13 @@
     break-after: auto;
   }
 
-  .sheet + .sheet {
-    padding-block: 1.05cm;
+  .skillList {
+    gap: 0.45rem;
   }
 
-  .sheet + .sheet :is(.copy, .experienceMeta, .bulletList li, .plainList li) {
-    font-size: 1.13rem;
-    line-height: 1.36;
-  }
-
-  .sheet + .sheet :is(.experienceTitle, .educationTitle) {
-    font-size: 1.34rem;
-  }
-
-  .sheet + .sheet .section {
-    margin-top: 1.25rem;
-  }
-
-  .sheet + .sheet .sectionBody {
-    padding-top: 0.55rem;
-  }
-
-  .sheet + .sheet .experienceCard + .experienceCard {
-    margin-top: 1rem;
-  }
-
-  .sheet + .sheet :is(.bulletList, .plainList) {
-    gap: 0.28rem;
-    margin-top: 0.35rem;
+  .sheet :is(.copy, .skillRow, .experienceMeta, .bulletList li, .plainList li) {
+    font-size: 1.2rem;
+    line-height: 1.4;
   }
 
   .section,
@@ -391,15 +370,15 @@
   }
 
   .section {
-    margin-top: 1.75rem;
+    margin-top: 1.3rem;
   }
 
   .sectionBody {
-    padding-top: 0.75rem;
+    padding-top: 0.55rem;
   }
 
   .experienceCard + .experienceCard {
-    margin-top: 1.45rem;
+    margin-top: 1.1rem;
   }
 
   .experienceMeta {
@@ -408,7 +387,7 @@
 
   .bulletList,
   .plainList {
-    gap: 0.38rem;
-    margin-top: 0.45rem;
+    gap: 0.3rem;
+    margin-top: 0.35rem;
   }
 }

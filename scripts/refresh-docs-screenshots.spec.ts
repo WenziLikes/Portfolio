@@ -4,7 +4,7 @@ import {test, type Browser, type Page} from "@playwright/test"
 
 type Theme = "dark" | "light"
 
-const ASSETS_DIR = path.join(process.cwd(), "docs", "assets")
+const ASSETS_DIR = process.env.DOCS_SCREENSHOTS_DIR ?? path.join(process.cwd(), "docs", "assets")
 
 const waitForUi = async (page: Page) => {
     await page.waitForLoadState("networkidle")
@@ -84,7 +84,12 @@ test("refresh documentation screenshots", async ({browser}) => {
 
     await desktopDarkPage.goto("/projects")
     await waitForUi(desktopDarkPage)
+    await desktopDarkPage.locator("[data-project-card-id]").first().evaluate((card) => card.scrollIntoView({block: "center", behavior: "instant"}))
     await captureScreenshot(desktopDarkPage, "projects-section-desktop.png")
+
+    await desktopDarkPage.goto("/vm-one")
+    await waitForUi(desktopDarkPage)
+    await captureScreenshot(desktopDarkPage, "vm-one-desktop.png")
 
     await desktopDarkPage.goto("/privacy")
     await waitForUi(desktopDarkPage)
@@ -136,6 +141,7 @@ test("refresh documentation screenshots", async ({browser}) => {
 
     await mobilePage.goto("/projects")
     await waitForUi(mobilePage)
+    await mobilePage.locator("[data-project-card-id]").first().evaluate((card) => card.scrollIntoView({block: "center", behavior: "instant"}))
     await captureScreenshot(mobilePage, "projects-mobile.png")
 
     await mobilePage.context().close()

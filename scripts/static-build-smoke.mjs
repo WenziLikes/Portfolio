@@ -17,6 +17,7 @@ const indexableRoutes = [
     "/experience",
     "/projects",
     "/resume",
+    "/vm-one",
     "/flipclock",
     "/flipclock/support",
     "/canada",

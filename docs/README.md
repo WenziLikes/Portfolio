@@ -96,6 +96,6 @@ Use this path when the goal is to publish or audit the site as a static producti
 - Commands must match [`package.json`](../package.json), [`vite.config.ts`](../vite.config.ts), the Playwright configs, and scripts in [`scripts/`](../scripts/).
 - Route lists must include the regional landing pages, FlipClock Display product routes, and the `/home` redirect.
 - Portfolio content documentation must point to [`src/content/`](../src/content/) and [`src/utils/contact.ts`](../src/utils/contact.ts); FlipClock Display support, privacy, and terms copy must point to [`src/pages/flipclock/FlipClockPages.tsx`](../src/pages/flipclock/FlipClockPages.tsx).
-- HR-facing material should stay aligned with the actual resume content, five-project list, market pages, and live routes.
+- HR-facing material should stay aligned with the actual resume content, six-project list, market pages, and live routes.
 - Deployment documentation should assume static hosting from `build/` with route folders and `404.html`.
 - Visual references in [`docs/assets/`](./assets/) are release-support artifacts, not production-build files, and should be refreshed whenever the UI changes materially.

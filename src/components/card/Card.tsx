@@ -43,7 +43,6 @@ const Card: React.FC<CardProps> = ({
     const imageStyle = {
         "--card-image-frame-inset": image.frameInset ?? "5.6rem",
         "--card-image-translate-y": image.panelInsetBottom ?? "0px",
-        "--card-image-mobile-translate-y": image.panelInsetBottomMobile ?? "0px",
         "--card-image-scale": image.scale ?? 1.01,
         "--card-image-hover-scale": image.hoverScale,
     } as React.CSSProperties
@@ -157,7 +156,7 @@ const Card: React.FC<CardProps> = ({
                                     className={actionClassName}
                                     href={action.href}
                                     key={action.label}
-                                    target="_blank"
+                                    target={action.href.startsWith("/") ? undefined : "_blank"}
                                     rel="noreferrer noopener"
                                 >
                                     {actionLabel}

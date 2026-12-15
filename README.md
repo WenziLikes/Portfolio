@@ -24,7 +24,7 @@ The site includes a scroll-synced homepage, dedicated resume and legal pages, re
 | Runtime model | React 18 and React Router 6 with `BrowserRouter`, build-time prerendering, and static route HTML output |
 | Primary routes | `/`, `/about`, `/expertise`, `/experience`, `/projects`, `/resume`, `/privacy`, `/copyright` |
 | Regional routes | `/canada`, `/usa`, `/europe` |
-| Product routes | `/flipclock`, `/flipclock/support`, `/flipclock/privacy`, `/flipclock/terms` |
+| Product routes | `/vm-one`, `/flipclock`, `/flipclock/support`, `/flipclock/privacy`, `/flipclock/terms` |
 | Legacy redirect | `/home` redirects to `/` |
 | Content model | Core content in `src/content/`, protected contact constants in `src/utils/contact.ts`, and FlipClock support/legal copy in `src/pages/flipclock/FlipClockPages.tsx` |
 | UX behaviors | Scroll-synced section routing, desktop sidebar collapse, mobile menu, theme switching, draggable desktop project ordering |
@@ -146,6 +146,7 @@ Install Playwright Chromium with `npm run test:e2e:install` before the first E2E
 | [`/resume`](https://viacheslavmurakhin.com/resume) | Dedicated resume page with browser download and installed-iOS Save/Share behavior |
 | [`/privacy`](https://viacheslavmurakhin.com/privacy), [`/copyright`](https://viacheslavmurakhin.com/copyright) | Legal and production-trust pages |
 | [`/canada`](https://viacheslavmurakhin.com/canada), [`/usa`](https://viacheslavmurakhin.com/usa), [`/europe`](https://viacheslavmurakhin.com/europe) | Regional hiring landing pages with market-specific copy and `hreflang` support |
+| [`/vm-one`](https://viacheslavmurakhin.com/vm-one) | VM One case study with web and mobile booking screens, studio scheduling, and double-booking prevention |
 | [`/flipclock`](https://viacheslavmurakhin.com/flipclock) | FlipClock Display product page with a direct Mac App Store download link |
 | [`/flipclock/support`](https://viacheslavmurakhin.com/flipclock/support), [`/flipclock/privacy`](https://viacheslavmurakhin.com/flipclock/privacy), [`/flipclock/terms`](https://viacheslavmurakhin.com/flipclock/terms) | Product support and legal routes for FlipClock Display |
 | `/home` | Legacy route that redirects to `/` |
@@ -156,6 +157,7 @@ Install Playwright Chromium with `npm run test:e2e:install` before the first E2E
 | Path | Responsibility |
 | --- | --- |
 | `src/content/site.ts` | Identity, navigation, about copy, expertise copy, resume data, website privacy/copyright copy, and base route metadata |
+| `src/content/vmOne.ts` | VM One product name, case study route, studio link, stack, and responsive preview |
 | `src/content/flipClock.ts` | Canonical FlipClock Display name, App Store URL, release metadata, and product route |
 | `src/content/projects.ts` | Project cards, proof points, stacks, actions, and responsive image metadata |
 | `src/sections/projects/Projects.tsx` | Default card order, reordering, and browser-local persistence |

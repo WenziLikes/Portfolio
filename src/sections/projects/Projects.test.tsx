@@ -33,19 +33,20 @@ describe("Projects reordering", () => {
         mockMatchMedia(false)
     })
 
-    test("shows VM North as the featured project by default", () => {
+    test("features VM One and links to its public case study by default", () => {
         renderProjects()
 
-        expect(getProjectOrder()).toEqual(["VM North", "FlipClock Display", "CRM Dashboard", "E42 Store", "Portfolio"])
+        expect(getProjectOrder()).toEqual(["VM One", "VM North", "FlipClock Display", "CRM Dashboard", "E42 Store", "Portfolio"])
+        expect(screen.getByRole("link", {name: "View case study"})).toHaveAttribute("href", "/vm-one")
     })
 
-    test("restores the saved project order from localStorage", () => {
-        window.localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify([3, 1, 2]))
+    test("appends VM One without disturbing a previously saved order", () => {
+        window.localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify([3, 1, 2, 5, 4]))
         window.localStorage.setItem(PROJECTS_CUSTOM_ORDER_STORAGE_KEY, "true")
 
         renderProjects()
 
-        expect(getProjectOrder()).toEqual(["Portfolio", "E42 Store", "CRM Dashboard", "VM North", "FlipClock Display"])
+        expect(getProjectOrder()).toEqual(["Portfolio", "E42 Store", "CRM Dashboard", "VM North", "FlipClock Display", "VM One"])
     })
 
     test("shows a detached overlay while dragging a project card", () => {
@@ -71,8 +72,8 @@ describe("Projects reordering", () => {
 
         fireEvent.keyDown(draggableCard, {key: "ArrowRight"})
 
-        expect(getProjectOrder()).toEqual(["VM North", "FlipClock Display", "E42 Store", "CRM Dashboard", "Portfolio"])
-        expect(window.localStorage.getItem(PROJECTS_STORAGE_KEY)).toBe(JSON.stringify([5, 4, 1, 2, 3]))
+        expect(getProjectOrder()).toEqual(["VM One", "VM North", "FlipClock Display", "E42 Store", "CRM Dashboard", "Portfolio"])
+        expect(window.localStorage.getItem(PROJECTS_STORAGE_KEY)).toBe(JSON.stringify([6, 5, 4, 1, 2, 3]))
         expect(window.localStorage.getItem(PROJECTS_CUSTOM_ORDER_STORAGE_KEY)).toBe("true")
     })
 

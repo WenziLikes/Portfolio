@@ -8,6 +8,7 @@ import portfolioPreview1200 from "../assets/img/projects/portfolio-1200.webp"
 import vmNorthPreview720 from "../assets/img/projects/vmnorth-homepage-720.jpg"
 import vmNorthPreview1280 from "../assets/img/projects/vmnorth-homepage-1280.jpg"
 import {FLIP_CLOCK_PRODUCT} from "./flipClock"
+import {VM_ONE} from "./vmOne"
 
 export interface CardImage {
     alt: string
@@ -16,7 +17,6 @@ export interface CardImage {
     height: number
     hoverScale?: number
     panelInsetBottom?: string
-    panelInsetBottomMobile?: string
     position?: string
     scale?: number
     sizes?: string
@@ -49,6 +49,25 @@ export interface CardInfo {
 
 export const PROJECTS_INFO: CardInfo[] = [
     {
+        actions: [{href: VM_ONE.path, label: "View case study"}],
+        description: "Online booking for service businesses. Clients choose a service, specialist and time. Teams manage appointments, client records and waitlists on web and mobile.",
+        eyebrow: "Online booking",
+        id: 6,
+        image: {
+            ...VM_ONE.preview,
+            fit: "contain",
+            frameInset: "4.4rem",
+            hoverScale: 1,
+            scale: 1,
+            sizes: "(max-width: 1200px) 100vw, 56vw",
+        },
+        proofPoints: ["Web, iOS and Android", "12 industries", "Waitlist matching"],
+        scope: "Web / Mobile",
+        stack: VM_ONE.stack,
+        title: VM_ONE.name,
+        year: "2026",
+    },
+    {
         actions: [
             {
                 href: "https://vmnorth.com",
@@ -66,7 +85,6 @@ export const PROJECTS_INFO: CardInfo[] = [
             frameInset: "4.4rem",
             height: 720,
             hoverScale: 1.02,
-            panelInsetBottomMobile: "-1.6rem",
             position: "center",
             scale: 0.99,
             sizes: "(max-width: 760px) 100vw, (max-width: 1200px) 100vw, 56rem",
@@ -96,7 +114,6 @@ export const PROJECTS_INFO: CardInfo[] = [
             frameInset: "4.8rem",
             height: 657,
             hoverScale: 1.02,
-            panelInsetBottomMobile: "-1.6rem",
             position: "center",
             scale: 0.99,
             sizes: "(max-width: 760px) 100vw, (max-width: 1200px) 100vw, 56rem",
@@ -120,7 +137,6 @@ export const PROJECTS_INFO: CardInfo[] = [
             frameInset: "4.8rem",
             height: 800,
             hoverScale: 1.02,
-            panelInsetBottomMobile: "-1.6rem",
             position: "center",
             scale: 0.98,
             sizes: "(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 32rem",
@@ -150,7 +166,6 @@ export const PROJECTS_INFO: CardInfo[] = [
             height: 842,
             hoverScale: 1.02,
             panelInsetBottom: "1.8rem",
-            panelInsetBottomMobile: "-1.6rem",
             position: "center",
             scale: 1.01,
             sizes: "(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 32rem",
@@ -181,7 +196,6 @@ export const PROJECTS_INFO: CardInfo[] = [
             frameInset: "5.2rem",
             height: 675,
             hoverScale: 1.02,
-            panelInsetBottomMobile: "-2.4rem",
             scale: 1,
             sizes: "(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 32rem",
             src: flipClockPreview1200,
