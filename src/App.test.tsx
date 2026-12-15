@@ -64,7 +64,9 @@ describe("App routing", () => {
         renderAt("/resume")
 
         expect(screen.getByRole("heading", {name: /profile/i})).toBeInTheDocument()
-        expect(screen.getByRole("link", {name: "VM One Booking Platform"})).toHaveAttribute("href", "https://viacheslavmurakhin.com/vm-one")
+        const vmOneUrl = "https://apps.apple.com/ca/app/vm-one/id6840408615"
+        expect(screen.getByRole("link", {name: "VM One Booking Platform"})).toHaveAttribute("href", vmOneUrl)
+        expect(screen.getByRole("link", {name: "View on App Store"})).toHaveAttribute("href", vmOneUrl)
         expect(screen.getByRole("link", {name: /back to portfolio/i})).toHaveAttribute("href", "/")
         expect(screen.getByRole("link", {name: /download pdf/i})).toHaveAttribute("href", RESUME_FILE_URL)
         expect(screen.getByRole("link", {name: /download pdf/i})).toHaveAttribute("download", RESUME_DOWNLOAD_NAME)

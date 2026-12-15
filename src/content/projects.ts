@@ -49,9 +49,11 @@ export interface CardInfo {
 
 export const PROJECTS_INFO: CardInfo[] = [
     {
-        actions: [{href: VM_ONE.path, label: "View case study"}],
-        description: "Online booking for service businesses. Clients choose a service, specialist and time. Teams manage appointments, client records and waitlists on web and mobile.",
-        eyebrow: "Online booking",
+        actions: [{href: VM_ONE.appStoreUrl, label: "App Store"}],
+        description: "Booking app for iPhone and iPad. Clients book services and track appointments. Studios manage schedules, client records and waitlists.",
+        eyebrow: "Shipped iOS app",
+        featuredActionLabel: "View on App Store",
+        featuredDescription: "Clients book services on iPhone, iPad or the web. Studio teams manage a shared calendar and notify waitlisted clients when a time opens up.",
         id: 6,
         image: {
             ...VM_ONE.preview,
@@ -61,8 +63,9 @@ export const PROJECTS_INFO: CardInfo[] = [
             scale: 1,
             sizes: "(max-width: 1200px) 100vw, 56vw",
         },
-        proofPoints: ["Web, iOS and Android", "12 industries", "Waitlist matching"],
-        scope: "Web / Mobile",
+        productUrl: VM_ONE.appStoreUrl,
+        proofPoints: ["Live on the App Store", "12 industries", "Waitlist matching"],
+        scope: "iOS / App Store",
         stack: VM_ONE.stack,
         title: VM_ONE.name,
         year: "2026",

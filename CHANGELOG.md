@@ -2,7 +2,7 @@
 
 [← Back to documentation hub](./docs/README.md)
 
-Dates below refer to milestones on the portfolio's `main` branch. FlipClock Display has its own product release history.
+Dates below refer to milestones on the portfolio's `main` branch. VM One and FlipClock Display have their own App Store release histories.
 
 Future releases should add an entry at the top and may use the [release notes template](./docs/release-notes-template.md) for verification and rollback detail.
 
@@ -10,12 +10,26 @@ Future releases should add an entry at the top and may use the [release notes te
 
 ### Added
 
-- Featured VM One on the projects page and in the resume. The public `/vm-one` case study shows the booking flow and studio calendar on web and mobile with demo data.
+- Linked the VM One card, case study, and both resume formats directly to the App Store listing for iPhone and iPad.
+- Matched the VM One product page to FlipClock Display with shared navigation, release details and download actions. Kept the four booking screenshots and added links to VM One support, privacy and terms.
+
+### Changed
+
+- Aligned the FlipClock Display version and release date with Mac App Store version 1.2.0 and summarized the release highlights on the product page.
+
+## 2026-12-15
+
+### Added
+
+- Featured VM One on the projects page and in the resume. The public `/vm-one` case study shows the booking flow and studio calendar on web and mobile with demo data ([`10263bd`](https://github.com/WenziLikes/Portfolio/commit/10263bd)).
 
 ### Fixed
 
 - Project previews fit phone screens, and the desktop card layout adapts to the available width beside the sidebar.
-- The VM North shortcut opens the public studio website at `https://vmnorth.com`.
+
+## 2026-11-26
+
+- The VM North shortcut opens the public studio website at `https://vmnorth.com` ([PR #10](https://github.com/WenziLikes/Portfolio/pull/10)).
 
 ## 2026-11-22
 

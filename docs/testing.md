@@ -49,7 +49,7 @@ Install Chromium before the first E2E, screenshot, or resume-export run. The Git
 
 Current Vitest coverage includes:
 
-- portfolio, resume, privacy, not-found, FlipClock, and regional route rendering
+- portfolio, resume, privacy, not-found, VM One, FlipClock, and regional route rendering
 - protected email constants and `mailto:` generation
 - desktop sidebar collapse-state persistence
 - project ordering, restoration, drag-and-drop, and keyboard controls
@@ -108,7 +108,8 @@ Current browser checks include:
 - installed iOS/PWA-style behavior where **Save PDF** uses the Web Share API with the actual PDF file
 - the regular download link and standalone sharing with stubbed Web Share APIs. Verify the native share sheet and fallback on physical iOS for release.
 - direct deep links and hydrated not-found content. The static smoke test asserts the HTTP `404` status.
-- privacy, copyright, FlipClock, and regional routes
+- privacy, copyright, VM One, FlipClock, and regional routes
+- the VM One product and project-card App Store links, four booking screenshots, and return navigation to projects
 - mobile header/menu behavior and active navigation state
 - viewport containment across phone, tablet, and desktop layouts
 - first-viewport hero actions on modern phones

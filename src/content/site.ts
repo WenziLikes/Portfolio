@@ -246,7 +246,7 @@ export const EXPERTISE_ITEMS = [
 export const EXPERIENCE_TIMELINE: ExperienceTimelineItem[] = [
     {
         company: "Independent Product Work",
-        description: "Building VM One for web and mobile booking, developing VM North’s real-time chat and admin tools, and shipping FlipClock Display for macOS through the Mac App Store.",
+        description: "Published VM One for iPhone and iPad on the App Store and FlipClock Display on the Mac App Store. Built the VM One web booking platform and VM North's real-time chat and admin tools.",
         period: "2024 - Present",
         role: "Full Stack Developer",
     },
@@ -264,7 +264,7 @@ export const EXPERIENCE_TIMELINE: ExperienceTimelineItem[] = [
     },
 ]
 
-export const RESUME_PROFILE = `Full Stack Developer with 4+ years of experience building web, mobile and desktop applications. Built a booking platform with Next.js, React Native and PostgreSQL, developed commerce and admin tools with React, Java and Spring Boot, and shipped a macOS app on the Mac App Store. Open to remote work across ${TARGET_MARKETS_TEXT}.`
+export const RESUME_PROFILE = `Full Stack Developer with 4+ years of experience building web, mobile and desktop applications. Published VM One for iPhone and iPad and FlipClock Display for macOS. Built booking, commerce and admin tools with Next.js, React Native, PostgreSQL, Java and Spring Boot. Open to remote work across ${TARGET_MARKETS_TEXT}.`
 
 export const RESUME_SKILLS: ResumeSkill[] = [
     {
@@ -304,13 +304,14 @@ export const RESUME_SKILLS: ResumeSkill[] = [
 export const RESUME_EXPERIENCE: ResumeExperienceItem[] = [
     {
         bullets: [
-            "Built online booking for 12 service industries with Next.js, TypeScript and a React Native app for iOS and Android using Expo.",
+            "Published VM One for iPhone and iPad on the App Store using React Native, Expo and TypeScript.",
+            "Built a shared booking platform for 12 service industries across Next.js, iOS and Android.",
             "Prevented double bookings with PostgreSQL transactions and row locks, tested with concurrent requests for the same slot.",
             "Built Smart Fill to match newly available times to waitlisted clients and notify them by email.",
         ],
         link: {
-            href: `${SITE_META.url}${VM_ONE.path}`,
-            label: "View case study",
+            href: VM_ONE.appStoreUrl,
+            label: "View on App Store",
         },
         period: "2026 - Present",
         role: "Full Stack Developer",
@@ -576,15 +577,15 @@ export const ROUTE_META: Record<string, RouteMetaEntry> = {
         title: SITE_META.title,
     },
     [VM_ONE.path]: {
-        description: "VM One booking platform by Viacheslav Murakhin. Explore online booking, studio calendars and waitlist matching on the web, iOS and Android.",
-        keywords: ["VM One", "online booking platform", "Next.js", "React Native", "PostgreSQL"],
+        description: "Download VM One for iPhone and iPad on the App Store. Explore online booking, studio calendars and waitlist matching on web and mobile.",
+        keywords: ["VM One", "App Store", "iPhone", "iPad", "online booking platform", "Next.js", "React Native", "PostgreSQL"],
         ogImageAlt: VM_ONE.preview.alt,
         ogImageHeight: VM_ONE.preview.height,
         ogImagePath: VM_ONE.preview.src,
         ogImageWidth: VM_ONE.preview.width,
         ogType: "website",
         path: VM_ONE.path,
-        title: "VM One Booking Platform | Viacheslav Murakhin",
+        title: "VM One for iPhone and iPad | App Store",
     },
     "/flipclock": {
         description: "Download FlipClock Display from the Mac App Store: a privacy-first fullscreen clock for macOS with polished themes, optional weather, and multi-display support.",

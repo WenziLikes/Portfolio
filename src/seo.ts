@@ -302,7 +302,7 @@ const getWebPageSchema = (pathname: string): SchemaNode => {
         }
     }
 
-    if (pathname === FLIP_CLOCK_PRODUCT.productPath) {
+    if (pathname === FLIP_CLOCK_PRODUCT.productPath || pathname === VM_ONE.path) {
         baseSchema.mainEntity = {
             "@id": `${meta.canonicalUrl}#software`,
         }
@@ -351,55 +351,60 @@ const getProjectsSchema = (): SchemaNode => ({
     numberOfItems: PROJECTS_INFO.length,
 })
 
-const getFlipClockSchema = (): SchemaNode => {
-    const preview = FLIP_CLOCK_PROJECT?.image
-
+const getAppStoreSchema = (path: string, product: typeof VM_ONE | typeof FLIP_CLOCK_PRODUCT): SchemaNode => {
+    const meta = getRouteMeta(path)
     return {
         "@context": "https://schema.org",
-        "@id": `${getCanonicalUrl(FLIP_CLOCK_PRODUCT.productPath)}#software`,
+        "@id": `${meta.canonicalUrl}#software`,
         "@type": "SoftwareApplication",
-        applicationCategory: FLIP_CLOCK_PRODUCT.category,
-        applicationSubCategory: "Productivity",
         author: {
             "@id": PERSON_ID,
         },
-        ...(FLIP_CLOCK_PROJECT?.repositoryUrl ? {codeRepository: FLIP_CLOCK_PROJECT.repositoryUrl} : {}),
-        dateModified: FLIP_CLOCK_PRODUCT.versionReleaseDate,
-        datePublished: FLIP_CLOCK_PRODUCT.releaseDate,
-        description: getRouteMeta(FLIP_CLOCK_PRODUCT.productPath).description,
-        downloadUrl: FLIP_CLOCK_PRODUCT.appStoreUrl,
-        image: preview ? {
-            "@type": "ImageObject",
-            caption: preview.alt,
-            height: preview.height,
-            url: getAbsoluteUrl(preview.src),
-            width: preview.width,
-        } : getPrimaryImageObject(),
+        dateModified: product.versionReleaseDate,
+        datePublished: product.releaseDate,
+        description: meta.description,
+        downloadUrl: product.appStoreUrl,
         identifier: [
             {
                 "@type": "PropertyValue",
                 name: "Bundle ID",
-                value: FLIP_CLOCK_PRODUCT.bundleId,
+                value: product.bundleId,
             },
             {
                 "@type": "PropertyValue",
-                name: "Mac App Store ID",
-                value: String(FLIP_CLOCK_PRODUCT.appStoreId),
+                name: `${product.storeName} ID`,
+                value: String(product.appStoreId),
             },
         ],
-        installUrl: FLIP_CLOCK_PRODUCT.appStoreUrl,
+        image: {
+            "@type": "ImageObject",
+            caption: meta.ogImageAlt,
+            height: meta.ogImageHeight,
+            url: meta.ogImageUrl,
+            width: meta.ogImageWidth,
+        },
+        installUrl: product.appStoreUrl,
         isAccessibleForFree: true,
-        name: FLIP_CLOCK_PRODUCT.name,
+        name: product.name,
         offers: {
             "@type": "Offer",
             availability: "https://schema.org/InStock",
             price: "0",
             priceCurrency: "CAD",
-            url: FLIP_CLOCK_PRODUCT.appStoreUrl,
+            url: product.appStoreUrl,
         },
+        softwareVersion: product.version,
+        url: meta.canonicalUrl,
+    }
+}
+
+const getFlipClockSchema = (): SchemaNode => {
+    return {
+        ...getAppStoreSchema(FLIP_CLOCK_PRODUCT.productPath, FLIP_CLOCK_PRODUCT),
+        applicationCategory: FLIP_CLOCK_PRODUCT.category,
+        applicationSubCategory: "Productivity",
+        ...(FLIP_CLOCK_PROJECT?.repositoryUrl ? {codeRepository: FLIP_CLOCK_PROJECT.repositoryUrl} : {}),
         operatingSystem: FLIP_CLOCK_PRODUCT.minimumOsVersion,
-        softwareVersion: FLIP_CLOCK_PRODUCT.version,
-        url: getCanonicalUrl(FLIP_CLOCK_PRODUCT.productPath),
     }
 }
 
@@ -444,6 +449,14 @@ export const getStructuredData = (pathname: string): SchemaNode[] => {
 
     if (normalizedPathname === "/projects") {
         schemas.push(getProjectsSchema())
+    }
+
+    if (normalizedPathname === VM_ONE.path) {
+        schemas.push({
+            ...getAppStoreSchema(VM_ONE.path, VM_ONE),
+            applicationCategory: "BusinessApplication",
+            operatingSystem: [`iOS ${VM_ONE.minimumOsVersion} or later`, `iPadOS ${VM_ONE.minimumOsVersion} or later`],
+        })
     }
 
     if (normalizedPathname === FLIP_CLOCK_PRODUCT.productPath) {

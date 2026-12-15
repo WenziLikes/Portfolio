@@ -50,7 +50,7 @@ The site includes a scroll-synced homepage, dedicated resume and legal pages, re
 - Production-minded frontend architecture instead of a static brochure page.
 - Documented content ownership that keeps homepage copy, resume, website legal pages, product legal pages, footer, and SEO metadata aligned.
 - Regional hiring landing pages that support Canada, USA, and Europe targeting without fragmenting the codebase.
-- A shipped macOS product surface that connects the FlipClock Display portfolio case study, Mac App Store listing, support, privacy, and terms.
+- Product pages for VM One on iPhone and iPad and FlipClock Display on macOS, with App Store destinations and links to product-specific support and policies.
 - Static deployment readiness with prerendered route HTML, `404.html`, manifest, sitemap, and legal/privacy coverage.
 - Automated verification across unit tests, route tests, SEO tests, and Playwright browser coverage.
 
@@ -146,7 +146,7 @@ Install Playwright Chromium with `npm run test:e2e:install` before the first E2E
 | [`/resume`](https://viacheslavmurakhin.com/resume) | Dedicated resume page with browser download and installed-iOS Save/Share behavior |
 | [`/privacy`](https://viacheslavmurakhin.com/privacy), [`/copyright`](https://viacheslavmurakhin.com/copyright) | Legal and production-trust pages |
 | [`/canada`](https://viacheslavmurakhin.com/canada), [`/usa`](https://viacheslavmurakhin.com/usa), [`/europe`](https://viacheslavmurakhin.com/europe) | Regional hiring landing pages with market-specific copy and `hreflang` support |
-| [`/vm-one`](https://viacheslavmurakhin.com/vm-one) | VM One case study with web and mobile booking screens, studio scheduling, and double-booking prevention |
+| [`/vm-one`](https://viacheslavmurakhin.com/vm-one) | VM One for iPhone and iPad, with App Store download, release details, support, policies and a web and mobile booking case study |
 | [`/flipclock`](https://viacheslavmurakhin.com/flipclock) | FlipClock Display product page with a direct Mac App Store download link |
 | [`/flipclock/support`](https://viacheslavmurakhin.com/flipclock/support), [`/flipclock/privacy`](https://viacheslavmurakhin.com/flipclock/privacy), [`/flipclock/terms`](https://viacheslavmurakhin.com/flipclock/terms) | Product support and legal routes for FlipClock Display |
 | `/home` | Legacy route that redirects to `/` |
@@ -157,7 +157,7 @@ Install Playwright Chromium with `npm run test:e2e:install` before the first E2E
 | Path | Responsibility |
 | --- | --- |
 | `src/content/site.ts` | Identity, navigation, about copy, expertise copy, resume data, website privacy/copyright copy, and base route metadata |
-| `src/content/vmOne.ts` | VM One product name, case study route, studio link, stack, and responsive preview |
+| `src/content/vmOne.ts` | VM One identity, release metadata, product route, App Store, support, policy and studio links, stack, and responsive preview |
 | `src/content/flipClock.ts` | Canonical FlipClock Display name, App Store URL, release metadata, and product route |
 | `src/content/projects.ts` | Project cards, proof points, stacks, actions, and responsive image metadata |
 | `src/sections/projects/Projects.tsx` | Default card order, reordering, and browser-local persistence |
@@ -165,6 +165,7 @@ Install Playwright Chromium with `npm run test:e2e:install` before the first E2E
 | `src/components/` | Shared UI such as sidebar, footer, route metadata, consent banner, protected email links, and cards |
 | `src/sections/` | Homepage sections mounted inside the main scrolling portfolio shell |
 | `src/pages/` | Routed pages for resume, website legal content, FlipClock Display support/privacy/terms, regional landing pages, and not-found handling |
+| `src/pages/product/ProductPage.tsx` | Shared product navigation, App Store actions, release details, and support and policy links |
 | `src/hooks/` | Shared media-query and scroll behavior hooks |
 | `src/utils/` | Analytics, contact constants, scrolling helpers, and low-level helpers |
 | `scripts/` | Prerendering, production-like static serving/smoke tests, resume export, and docs-screenshot automation |

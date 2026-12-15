@@ -15,8 +15,8 @@ Use it for:
 
 | Field | Value |
 | --- | --- |
-| Last refreshed | 2026-12-14 (experience, projects, VM One, footer, and resume) |
-| Source state | Local VM One portfolio update. Other captures are from the [FlipClock Display 1.0.6 update](https://github.com/WenziLikes/Portfolio/commit/f298767). |
+| Last refreshed | 2026-12-15 (experience, projects, VM One, FlipClock Display, and resume) |
+| Source state | December captures show the shared product layout, VM One 0.1.81, and FlipClock Display 1.2.0. The footer is from the [VM One portfolio update](https://github.com/WenziLikes/Portfolio/commit/10263bd). The homepage, privacy page, and menu captures are from the [November documentation update](https://github.com/WenziLikes/Portfolio/commit/f298767). |
 | Capture command | `npm run docs:screenshots` |
 | Desktop viewport | 1280 × 800 |
 | Mobile viewport | 390 × 844 |
@@ -43,9 +43,9 @@ These screenshots document the captured portfolio UI. Use the [chat checks in th
 
 ![Projects section desktop](./assets/projects-section-desktop.png)
 
-### VM One case study
+### VM One product page
 
-![VM One web and mobile booking](./assets/vm-one-desktop.png)
+![VM One booking and studio dashboard on desktop](./assets/vm-one-desktop.png)
 
 ### Footer, light theme
 
@@ -76,6 +76,10 @@ These screenshots document the captured portfolio UI. Use the [chat checks in th
 ### Projects on mobile
 
 ![Projects mobile](./assets/projects-mobile.png)
+
+### VM One product page
+
+![VM One product page on mobile](./assets/vm-one-mobile.png)
 
 ## Maintenance
 

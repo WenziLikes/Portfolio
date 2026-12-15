@@ -144,5 +144,9 @@ test("refresh documentation screenshots", async ({browser}) => {
     await mobilePage.locator("[data-project-card-id]").first().evaluate((card) => card.scrollIntoView({block: "center", behavior: "instant"}))
     await captureScreenshot(mobilePage, "projects-mobile.png")
 
+    await mobilePage.goto("/vm-one")
+    await waitForUi(mobilePage)
+    await captureScreenshot(mobilePage, "vm-one-mobile.png")
+
     await mobilePage.context().close()
 })

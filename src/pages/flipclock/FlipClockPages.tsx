@@ -4,7 +4,8 @@ import {Link} from "react-router-dom"
 import flipClockPreview from "../../assets/img/projects/flip-clock-1200.png"
 import flipClockIcon from "../../assets/img/projects/flipclock-icon.png"
 import {FLIP_CLOCK_PRODUCT} from "../../content/flipClock"
-import styles from "./FlipClockPages.module.scss"
+import {ProductActions, ProductLinks, ProductPage, ProductRelease, ProductUpdates} from "../product/ProductPage"
+import styles from "../product/ProductPage.module.scss"
 
 const PRODUCT_PATH = FLIP_CLOCK_PRODUCT.productPath
 const SUPPORT_EMAIL = "support@vmnorth.com"
@@ -12,55 +13,15 @@ const PRIVACY_EMAIL = "privacy@vmnorth.com"
 const LEGAL_EMAIL = "legal@vmnorth.com"
 const LAST_UPDATED = "November 22, 2026"
 
-const PRODUCT_LINKS = [
-    {label: "Overview", path: PRODUCT_PATH},
-    {label: "Support", path: `${PRODUCT_PATH}/support`},
-    {label: "Privacy", path: `${PRODUCT_PATH}/privacy`},
-    {label: "Terms", path: `${PRODUCT_PATH}/terms`},
-] as const
-
-type ProductPath = (typeof PRODUCT_LINKS)[number]["path"]
-
-interface FlipClockShellProps {
-    activePath: ProductPath
-    children: React.ReactNode
+const product = {
+    ...FLIP_CLOCK_PRODUCT,
+    icon: flipClockIcon,
+    path: PRODUCT_PATH,
+    platform: "macOS",
+    supportUrl: `${PRODUCT_PATH}/support`,
+    privacyUrl: `${PRODUCT_PATH}/privacy`,
+    termsUrl: `${PRODUCT_PATH}/terms`,
 }
-
-const FlipClockShell: React.FC<FlipClockShellProps> = ({activePath, children}) => (
-    <div className={styles.page}>
-        <header className={styles.header}>
-            <Link className={styles.brand} to={PRODUCT_PATH} aria-label="FlipClock Display home">
-                <img className={styles.brandMark} src={flipClockIcon} alt="" width="44" height="44"/>
-                <span>
-                    <strong>FlipClock Display</strong>
-                    <small>for macOS</small>
-                </span>
-            </Link>
-
-            <nav className={styles.nav} aria-label="FlipClock Display">
-                {PRODUCT_LINKS.map((item) => (
-                    <Link
-                        className={item.path === activePath ? styles.navLinkActive : styles.navLink}
-                        key={item.path}
-                        to={item.path}
-                    >
-                        {item.label}
-                    </Link>
-                ))}
-                <a
-                    className={styles.storeNavLink}
-                    href={FLIP_CLOCK_PRODUCT.appStoreUrl}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                >
-                    Mac App Store
-                </a>
-            </nav>
-        </header>
-
-        <main>{children}</main>
-    </div>
-)
 
 const DocumentHeader: React.FC<{
     eyebrow: string
@@ -84,28 +45,17 @@ const MailButton: React.FC<{email: string; label: string; subject: string}> = ({
 )
 
 export const FlipClockLandingPage: React.FC = () => (
-    <FlipClockShell activePath={PRODUCT_PATH}>
+    <ProductPage product={product}>
         <section className={styles.hero}>
-            <div className={styles.heroCopy}>
+            <div>
                 <p className={styles.eyebrow}>A focused display for your Mac</p>
                 <h1>Time, weather, and atmosphere—without the noise.</h1>
                 <p className={styles.heroLead}>
                     Open FlipClock Display fullscreen for free on your main display.
-                    Pro adds more themes, optional local weather, and secondary-display selection.
+                    Pro adds more themes, custom backgrounds, optional local weather, and secondary-display selection.
                 </p>
 
-                <div className={styles.actionRow}>
-                    <a
-                        className={styles.primaryAction}
-                        href={FLIP_CLOCK_PRODUCT.appStoreUrl}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                    >
-                        Download on the Mac App Store
-                    </a>
-                    <Link className={styles.secondaryAction} to={`${PRODUCT_PATH}/support`}>Get support</Link>
-                    <Link className={styles.secondaryAction} to={`${PRODUCT_PATH}/privacy`}>Privacy</Link>
-                </div>
+                <ProductActions product={product}/>
 
                 <ul className={styles.trustList}>
                     <li>Apple silicon · macOS 13 or later</li>
@@ -122,15 +72,7 @@ export const FlipClockLandingPage: React.FC = () => (
                     width="1200"
                     height="675"
                 />
-                <div className={styles.previewMeta}>
-                    <span>
-                        Mac App Store · {FLIP_CLOCK_PRODUCT.version} ·{" "}
-                        <time dateTime={FLIP_CLOCK_PRODUCT.versionReleaseDate}>
-                            {FLIP_CLOCK_PRODUCT.versionReleaseDateLabel}
-                        </time>
-                    </span>
-                    <span>React · TypeScript · Rust · Tauri</span>
-                </div>
+                <ProductRelease product={product} stack="React &middot; TypeScript &middot; Rust &middot; Tauri"/>
             </div>
         </section>
 
@@ -152,28 +94,23 @@ export const FlipClockLandingPage: React.FC = () => (
             </article>
         </section>
 
-        <section className={styles.linkPanel}>
-            <div>
-                <p className={styles.eyebrow}>Product information</p>
-                <h2>Clear answers before you use the app.</h2>
-            </div>
-            <div className={styles.linkPanelActions}>
-                <a href={FLIP_CLOCK_PRODUCT.appStoreUrl} target="_blank" rel="noreferrer noopener">
-                    Mac App Store
-                </a>
-                <a href={FLIP_CLOCK_PRODUCT.repositoryUrl} target="_blank" rel="noreferrer noopener">
-                    Source code
-                </a>
-                <Link to={`${PRODUCT_PATH}/support`}>Support</Link>
-                <Link to={`${PRODUCT_PATH}/privacy`}>Privacy Policy</Link>
-                <Link to={`${PRODUCT_PATH}/terms`}>Terms of Use</Link>
-            </div>
-        </section>
-    </FlipClockShell>
+        <ProductUpdates product={product}>
+            <li>Schedule automatic launch by day and time, including overnight schedules and an option to require an external display.</li>
+            <li>Smart exclusions pause automatic launch during detected media playback, calls, screen sharing, and fullscreen apps.</li>
+            <li>OLED protection adds pixel shifting and a pure black option.</li>
+            <li>With Pro, use a gradient, a local photo, or your Mac wallpaper as the clock background.</li>
+        </ProductUpdates>
+
+        <ProductLinks product={product} title="Clear answers before you use the app.">
+            <a href={FLIP_CLOCK_PRODUCT.repositoryUrl} target="_blank" rel="noreferrer noopener">
+                Source code
+            </a>
+        </ProductLinks>
+    </ProductPage>
 )
 
 export const FlipClockSupportPage: React.FC = () => (
-    <FlipClockShell activePath={`${PRODUCT_PATH}/support`}>
+    <ProductPage product={product}>
         <article className={styles.document}>
             <DocumentHeader
                 eyebrow="Support"
@@ -251,11 +188,11 @@ export const FlipClockSupportPage: React.FC = () => (
                 </p>
             </section>
         </article>
-    </FlipClockShell>
+    </ProductPage>
 )
 
 export const FlipClockPrivacyPage: React.FC = () => (
-    <FlipClockShell activePath={`${PRODUCT_PATH}/privacy`}>
+    <ProductPage product={product}>
         <article className={styles.document}>
             <DocumentHeader
                 eyebrow={`Privacy Policy · Updated ${LAST_UPDATED}`}
@@ -445,11 +382,11 @@ export const FlipClockPrivacyPage: React.FC = () => (
                 </p>
             </section>
         </article>
-    </FlipClockShell>
+    </ProductPage>
 )
 
 export const FlipClockTermsPage: React.FC = () => (
-    <FlipClockShell activePath={`${PRODUCT_PATH}/terms`}>
+    <ProductPage product={product}>
         <article className={styles.document}>
             <DocumentHeader
                 eyebrow={`Terms of Use · Updated ${LAST_UPDATED}`}
@@ -562,5 +499,5 @@ export const FlipClockTermsPage: React.FC = () => (
                 </p>
             </section>
         </article>
-    </FlipClockShell>
+    </ProductPage>
 )

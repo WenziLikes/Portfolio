@@ -61,7 +61,7 @@ When reviewing the live site or repository, the strongest signals are:
 ### 10-minute review
 
 1. Review the portfolio homepage.
-2. Open the VM One case study from `/projects` to see both sides of a booking without signing in. Review the VM North site, E42 Store and Portfolio repositories, and the FlipClock Display App Store listing. CRM Dashboard has no public repository link.
+2. Review the VM One and FlipClock Display App Store listings from `/projects`. Open the [VM One case study](https://viacheslavmurakhin.com/vm-one) from the footer to see both sides of a booking without signing in. Review the VM North site and the E42 Store and Portfolio repositories. CRM Dashboard has no public repository link.
 3. Open `/resume`.
 4. Open one of `/canada`, `/usa`, or `/europe` to see market-specific positioning.
 5. Review the [project README](../README.md) for engineering scope and release readiness.

@@ -1,5 +1,7 @@
 import {expect, test} from "@playwright/test"
 
+const VM_ONE_STORE_URL = "https://apps.apple.com/ca/app/vm-one/id6840408615"
+
 test.beforeEach(async ({page}) => {
     await page.route("https://vmnorth.com/chat-embed.js", (route) => route.abort())
 })
@@ -13,6 +15,7 @@ test("home and resume routes render", async ({page}) => {
 
     await expect(page).toHaveURL(/\/resume$/)
     await expect(page.getByRole("heading", {name: /Profile/i})).toBeVisible()
+    await expect(page.getByRole("link", {name: "View on App Store", exact: true})).toHaveAttribute("href", VM_ONE_STORE_URL)
     await expect(page.getByRole("link", {name: "Download PDF"})).toHaveAttribute("download", "Viacheslav-Murakhin-Resume.pdf")
 })
 
@@ -90,7 +93,24 @@ test("legal routes render", async ({page}) => {
 
 test("VM One case study shows web and mobile screens without signing in", async ({page}) => {
     await page.goto("/vm-one")
+    const declineAnalytics = page.getByRole("button", {name: "Decline"})
+    if (await declineAnalytics.isVisible()) {
+        await declineAnalytics.click()
+    }
     await expect(page.getByRole("heading", {name: "VM One", level: 1})).toBeVisible()
+    const navigation = page.getByRole("navigation", {name: "VM One"})
+    await expect(navigation.getByRole("link", {name: "Overview"})).toHaveAttribute("aria-current", "page")
+    await expect(navigation.getByRole("link", {name: "App Store"})).toHaveAttribute("href", VM_ONE_STORE_URL)
+    await expect(navigation.getByRole("link", {name: "Support"})).toHaveAttribute("href", "https://booking.vmnorth.com/support")
+    await expect(navigation.getByRole("link", {name: "Privacy"})).toHaveAttribute("href", "https://booking.vmnorth.com/privacy")
+    await expect(navigation.getByRole("link", {name: "Terms"})).toHaveAttribute(
+        "href",
+        "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    )
+    await expect(page.getByText(/App Store · 0\.1\.81/)).toBeVisible()
+    await expect(page.locator("time[datetime='2026-12-14']")).toHaveText("December 14, 2026 (UTC)")
+    await expect(page.getByRole("heading", {name: /new in 0\.1\.81/i})).toBeVisible()
+    await expect(page.getByRole("link", {name: "Download on the App Store"})).toHaveAttribute("href", VM_ONE_STORE_URL)
     await expect(page.getByRole("link", {name: /studio sign-in/i})).toHaveAttribute("href", "https://booking.vmnorth.com")
     await expect(page.getByRole("link", {name: /all projects/i})).toHaveAttribute("href", "/projects")
 
@@ -105,7 +125,10 @@ test("VM One case study shows web and mobile screens without signing in", async 
     await page.getByRole("link", {name: /all projects/i}).click()
     await expect(page.getByRole("heading", {name: "Projects", exact: true})).toBeInViewport()
     await expect(page).toHaveURL(/\/projects$/)
-    await page.getByRole("link", {name: "View case study"}).click()
+    const storeLink = page.locator('[data-project-card-id="6"]').getByRole("link", {name: /App Store/})
+    await expect(storeLink).toHaveAttribute("href", VM_ONE_STORE_URL)
+    await expect(storeLink).toHaveAttribute("target", "_blank")
+    await page.getByRole("link", {name: "VM One", exact: true}).click()
     await expect(page).toHaveURL(/\/vm-one$/)
 })
 
@@ -118,7 +141,8 @@ test("FlipClock Display route exposes the live Mac App Store listing", async ({p
         "https://apps.apple.com/ca/app/flipclock-display/id6759590290?mt=12"
     )
     await expect(page.getByText(/Apple silicon · macOS 13 or later/i)).toBeVisible()
-    await expect(page.getByText(/Mac App Store · 1\.0\.6/i)).toBeVisible()
+    await expect(page.getByText(/Mac App Store · 1\.2\.0/i)).toBeVisible()
+    await expect(page.locator("time[datetime='2026-11-28']")).toHaveText("November 28, 2026 (UTC)")
 })
 
 test("regional landing pages render directly", async ({page}) => {
@@ -223,7 +247,7 @@ test("mobile home and projects stay inside the viewport", async ({page}, testInf
     expect(projectMetrics.scrollWidth).toBeLessThanOrEqual(projectMetrics.clientWidth + 1)
 
     const featuredCard = page.locator("[data-project-card-id]").first()
-    await expect(featuredCard.getByRole("link", {name: "View case study"})).toHaveAttribute("href", "/vm-one")
+    await expect(featuredCard.getByRole("link", {name: "App Store", exact: true})).toHaveAttribute("href", VM_ONE_STORE_URL)
     const previewFits = await featuredCard.getByRole("img").evaluate((img) => {
         const frame = img.parentElement!.getBoundingClientRect()
         const preview = img.getBoundingClientRect()

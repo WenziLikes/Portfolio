@@ -73,7 +73,7 @@ Use this path when the goal is to publish or audit the site as a static producti
 ### Content-update path
 
 1. Read [Content model](./content-model.md).
-2. Update the relevant source: [`src/content/site.ts`](../src/content/site.ts), [`src/content/flipClock.ts`](../src/content/flipClock.ts), [`src/content/projects.ts`](../src/content/projects.ts), [`src/content/marketPages.ts`](../src/content/marketPages.ts), [`src/utils/contact.ts`](../src/utils/contact.ts), or product-specific copy in [`src/pages/flipclock/FlipClockPages.tsx`](../src/pages/flipclock/FlipClockPages.tsx).
+2. Update the relevant source listed in the [content model](./content-model.md#source-of-truth), including the VM One or FlipClock release metadata when a store listing changes.
 3. Run the verification flow in [Testing](./testing.md).
 4. Refresh the [visual gallery](./visual-gallery.md) if the UI changed meaningfully.
 
@@ -94,7 +94,7 @@ Use this path when the goal is to publish or audit the site as a static producti
 
 - Documentation must describe the current code, not an earlier intention.
 - Commands must match [`package.json`](../package.json), [`vite.config.ts`](../vite.config.ts), the Playwright configs, and scripts in [`scripts/`](../scripts/).
-- Route lists must include the regional landing pages, FlipClock Display product routes, and the `/home` redirect.
+- Route lists must include the regional landing pages, the VM One and FlipClock Display product routes, and the `/home` redirect.
 - Portfolio content documentation must point to [`src/content/`](../src/content/) and [`src/utils/contact.ts`](../src/utils/contact.ts); FlipClock Display support, privacy, and terms copy must point to [`src/pages/flipclock/FlipClockPages.tsx`](../src/pages/flipclock/FlipClockPages.tsx).
 - HR-facing material should stay aligned with the actual resume content, six-project list, market pages, and live routes.
 - Deployment documentation should assume static hosting from `build/` with route folders and `404.html`.

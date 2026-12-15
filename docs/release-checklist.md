@@ -11,6 +11,7 @@ Use this checklist before every meaningful production deployment.
 - [ ] Confirm Canada, USA, and Europe pages match current positioning.
 - [ ] Confirm homepage, footer, route metadata, and resume tell the same professional story.
 - [ ] Confirm FlipClock Display version, App Store URL, weather/location providers, privacy copy, and structured data match the current release.
+- [ ] Confirm VM One's version, release date, minimum iOS/iPadOS, and store URL match its App Store listing and `SoftwareApplication` metadata.
 - [ ] Confirm no temporary, generated test, or unrelated local files are included.
 
 ## 2. Runtime and Locked Install
@@ -83,7 +84,7 @@ Confirm:
 - [ ] Canonical URLs use `https://viacheslavmurakhin.com`.
 - [ ] Titles, descriptions, Open Graph/Twitter data, and JSON-LD are accurate.
 - [ ] Regional `hreflang` alternates use `en-CA`, `en-US`, `en`, and `x-default` as listed in the [SEO guide](./seo-keywords.md#international-seo-guardrails).
-- [ ] `/flipclock/support` stays indexable. Portfolio privacy/copyright, FlipClock privacy/terms, `/home`, and `404.html` remain noindex.
+- [ ] `/vm-one`, `/flipclock`, and `/flipclock/support` stay indexable. Portfolio privacy/copyright, FlipClock privacy/terms, `/home`, and `404.html` remain noindex.
 - [ ] `robots.txt`, `sitemap.xml`, `manifest.json`, favicon assets, and `seo-preview.jpg` are present in `build/`.
 - [ ] `_headers` preserves the resume attachment filename.
 - [ ] `_redirects` preserves the four FlipClock clean-path `200` rewrites.
@@ -107,7 +108,8 @@ Open these through the production-like server or Cloudflare preview:
 - [ ] `/expertise`
 - [ ] `/experience`
 - [ ] `/projects`
-- [ ] `/vm-one` with four demo screenshots and a separate studio sign-in link
+- [ ] `/vm-one` with four demo screenshots, the current version and release date, an App Store link matching the project card and both resume formats, and a separate studio sign-in link
+- [ ] VM One support and privacy open the booking site without signing in, and Terms opens the Apple standard license
 - [ ] `/resume`
 - [ ] `/privacy`
 - [ ] `/copyright`

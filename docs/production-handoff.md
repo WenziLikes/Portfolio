@@ -86,7 +86,9 @@ npm run test:static
 | Change | Also review |
 | --- | --- |
 | `src/content/site.ts` | `src/seo.ts`, `/resume`, footer, privacy/copyright pages, route metadata |
+| `src/content/vmOne.ts` | VM One project card, `/vm-one`, resume link and PDF, `src/seo.ts`, and release notes |
 | `src/content/flipClock.ts` | project card, `/flipclock`, `/resume`, `src/seo.ts`, App Store links, release docs |
+| `src/pages/product/ProductPage.tsx` | Both product overviews and FlipClock support, privacy, and terms navigation |
 | `src/pages/flipclock/FlipClockPages.tsx` | FlipClock support/privacy/terms copy, support/privacy email values, product-specific legal tests |
 | `src/content/projects.ts` | `/projects`, screenshots, `docs/hr-overview.md`, outbound repository links, structured project data |
 | Default project order | `DEFAULT_PROJECT_IDS` in `src/sections/projects/Projects.tsx`, the HR overview, and ordering tests |
@@ -130,7 +132,7 @@ Do not ship without checking:
 - `/home` retains its generated redirect document
 - an unknown route returns the generated page with HTTP `404`
 - indexable and noindex routes have the intended robots metadata
-- FlipClock project/product links and structured data use the canonical App Store URL and current product version
+- VM One and FlipClock store links and structured data use the canonical App Store URLs and current product versions
 - resume file in `public/` and `build/` is current and identical
 - normal download, installed iOS Share/Save, and fallback behavior remain usable
 - mobile menu, desktop sidebar, project ordering, and viewport containment
@@ -146,7 +148,7 @@ Do not ship without checking:
 | VMNorth chat | Eager support widget, iframe, sessions, messages, attachments, presence | Portfolio remains readable, but support chat can fail or degrade |
 | Google Fonts | Typography resources | Browser falls back to available fonts |
 | Google Analytics | Optional consent-gated analytics | Portfolio remains functional; measurement is unavailable |
-| Apple App Store | FlipClock download destination | Product CTA cannot complete its intended handoff |
+| App Store and Mac App Store | VM One and FlipClock download destinations | Product download links lose their destination |
 | GitHub, LinkedIn, email, and telephone handlers | Outbound professional/contact actions | Individual outbound action fails |
 | Playwright Chromium | E2E, docs screenshots, resume export | Release verification or PDF generation cannot complete |
 

@@ -63,17 +63,34 @@ describe("seo configuration", () => {
         expect(xml).not.toContain("/copyright")
     })
 
-    test("links the VM One project to its canonical case study", () => {
+    test("keeps the VM One case study canonical and links downloads to the App Store", () => {
         const meta = getRouteMeta("/vm-one")
         const projects = findSchemaByType(getStructuredData("/projects"), "ItemList")
+        const schemas = getStructuredData("/vm-one")
+        const appStoreUrl = "https://apps.apple.com/ca/app/vm-one/id6840408615"
 
         expect(meta.canonicalUrl).toBe("https://viacheslavmurakhin.com/vm-one")
         expect(meta.ogImageAlt).toContain("VM One")
         expect(meta.ogImageType).toBe("image/webp")
+        expect(findSchemaByType(schemas, "WebPage")?.mainEntity).toEqual({"@id": `${meta.canonicalUrl}#software`})
+        expect(findSchemaByType(schemas, "SoftwareApplication")).toMatchObject({
+            name: "VM One",
+            dateModified: "2026-12-14",
+            datePublished: "2026-12-05",
+            softwareVersion: "0.1.81",
+            operatingSystem: ["iOS 16.4 or later", "iPadOS 16.4 or later"],
+            identifier: [
+                expect.objectContaining({name: "Bundle ID", value: "com.vmurakhin.vmone"}),
+                expect.objectContaining({name: "App Store ID", value: "6840408615"}),
+            ],
+            downloadUrl: appStoreUrl,
+            installUrl: appStoreUrl,
+            url: meta.canonicalUrl,
+        })
         expect(projects?.itemListElement).toEqual(expect.arrayContaining([
             expect.objectContaining({
-                item: expect.objectContaining({name: "VM One", url: meta.canonicalUrl}),
-                url: meta.canonicalUrl,
+                item: expect.objectContaining({name: "VM One", url: appStoreUrl}),
+                url: appStoreUrl,
             }),
         ]))
     })
@@ -102,8 +119,8 @@ describe("seo configuration", () => {
             isAccessibleForFree: true,
             name: "FlipClock Display",
             operatingSystem: "macOS 13.0 or later",
-            softwareVersion: "1.0.6",
-            dateModified: "2026-11-17",
+            softwareVersion: "1.2.0",
+            dateModified: "2026-11-28",
             datePublished: "2026-08-10",
         }))
         expect(webPage).toEqual(expect.objectContaining({
@@ -114,9 +131,8 @@ describe("seo configuration", () => {
         }))
         expect(FLIP_CLOCK_PRODUCT).toEqual(expect.objectContaining({
             releaseDate: "2026-08-10",
-            version: "1.0.6",
-            versionReleaseDate: "2026-11-17",
-            versionReleaseDateLabel: "November 17, 2026 (UTC)",
+            version: "1.2.0",
+            versionReleaseDate: "2026-11-28",
         }))
     })
 

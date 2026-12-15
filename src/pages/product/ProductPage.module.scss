@@ -1,5 +1,6 @@
 .page {
   min-height: 100vh;
+  display: flow-root;
   color: #eef5ff;
   background:
     radial-gradient(circle at 12% -10%, rgba(76, 139, 207, 0.25), transparent 32rem),
@@ -7,9 +8,15 @@
     #070a0f;
 }
 
+.page a:focus-visible {
+  outline: 2px solid #efbb74;
+  outline-offset: 3px;
+}
+
 .header,
 .hero,
 .featureGrid,
+.updates,
 .linkPanel,
 .document {
   width: min(1180px, calc(100% - 2.4rem));
@@ -48,14 +55,12 @@
 
 .brand strong {
   font-size: 1.5rem;
-  letter-spacing: -0.02em;
 }
 
 .brand small {
   margin-top: 0.15rem;
   color: #90a3b8;
   font-size: 1rem;
-  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -105,7 +110,6 @@
   color: #efbb74;
   font-size: 1.05rem;
   font-weight: 800;
-  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
@@ -114,9 +118,8 @@
   margin: 0;
   max-width: 16ch;
   color: #ffffff;
-  font-size: clamp(2.8rem, 6vw, 5.8rem);
-  letter-spacing: -0.065em;
-  line-height: 0.96;
+  font-size: 5.4rem;
+  line-height: 1.03;
 }
 
 .heroLead,
@@ -124,7 +127,7 @@
   max-width: 62ch;
   margin: 1.5rem 0 0;
   color: #a9b9cb;
-  font-size: clamp(1.5rem, 1.8vw, 1.9rem);
+  font-size: 1.9rem;
   line-height: 1.75;
 }
 
@@ -154,6 +157,10 @@
   color: #0b1119;
   background: linear-gradient(145deg, #f6cf91, #d69150);
   box-shadow: 0 1rem 2.8rem rgba(196, 123, 55, 0.2);
+}
+
+.primaryAction:hover {
+  color: #0b1119;
 }
 
 .secondaryAction,
@@ -197,6 +204,7 @@
 
 .previewMeta {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 1rem;
   padding: 0.9rem 1.05rem;
@@ -215,7 +223,7 @@
   min-height: 13rem;
   padding: 1.45rem;
   border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 1.1rem;
+  border-radius: 0.8rem;
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
 }
 
@@ -223,7 +231,6 @@
   color: #efbb74;
   font-size: 1.05rem;
   font-weight: 900;
-  letter-spacing: 0.16em;
 }
 
 .featureGrid h2,
@@ -256,8 +263,7 @@
 .linkPanel h2 {
   max-width: 20ch;
   margin-top: 0;
-  font-size: clamp(1.65rem, 3vw, 2.4rem);
-  letter-spacing: -0.035em;
+  font-size: 2.4rem;
 }
 
 .linkPanelActions {
@@ -277,7 +283,7 @@
 
 .documentHeader h1 {
   max-width: 18ch;
-  font-size: clamp(2.5rem, 6vw, 4.8rem);
+  font-size: 4.8rem;
 }
 
 .documentSection {
@@ -285,11 +291,15 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.085);
 }
 
+.updates {
+  padding-top: 0;
+  margin-bottom: 4rem;
+}
+
 .documentSection h2 {
   margin: 0 0 1rem;
   color: #f7faff;
-  font-size: clamp(1.35rem, 3vw, 1.8rem);
-  letter-spacing: -0.025em;
+  font-size: 1.8rem;
 }
 
 .documentSection h3 {
@@ -344,9 +354,8 @@
 }
 
 .emailAddress {
-  font-size: clamp(1.35rem, 3.5vw, 2rem);
+  font-size: 2rem;
   font-weight: 850;
-  letter-spacing: -0.04em;
 }
 
 .cardLabel {
@@ -433,7 +442,12 @@
 
 @media (max-width: 900px) {
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroLead,
+  .documentLead {
+    font-size: 1.6rem;
   }
 
   .previewCard {
@@ -464,21 +478,47 @@
 
 @media (max-width: 720px) {
   .header {
+    position: relative;
     align-items: flex-start;
     flex-direction: column;
+    gap: 1rem;
+    padding-bottom: 0.9rem;
   }
 
   .nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     width: 100%;
-    justify-content: flex-start;
+  }
+
+  .navLink,
+  .navLinkActive {
+    padding: 0.85rem 0;
+    text-align: center;
+  }
+
+  .storeNavLink {
+    position: absolute;
+    top: 1.85rem;
+    right: 0;
+    padding-block: 0.8rem;
   }
 
   .hero {
-    padding-top: 3.5rem;
+    padding-top: 2.6rem;
   }
 
   .hero h1 {
-    font-size: clamp(2.7rem, 14vw, 4.2rem);
+    font-size: 4.2rem;
+  }
+
+  .heroLead {
+    margin-top: 1rem;
+    line-height: 1.6;
+  }
+
+  .documentHeader h1 {
+    font-size: 3.4rem;
   }
 
   .contactCard {
@@ -493,25 +533,20 @@
 }
 
 @media (max-width: 480px) {
-  .header,
-  .hero,
-  .featureGrid,
-  .linkPanel,
-  .document {
-    width: min(100% - 1.4rem, 1180px);
-  }
-
-  .nav {
+  .actionRow {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .navLink,
-  .navLinkActive {
+  .actionRow .primaryAction {
+    grid-column: 1 / -1;
+  }
+
+  .actionRow a {
+    min-height: 4rem;
     text-align: center;
   }
 
-  .actionRow,
   .linkPanelActions {
     align-items: stretch;
     flex-direction: column;
@@ -529,6 +564,20 @@
 
   .documentHeader h1 {
     font-size: 2.5rem;
+  }
+
+  .emailAddress {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: 3.6rem;
+  }
+
+  .brand strong {
+    font-size: 1.35rem;
   }
 }
 

@@ -104,6 +104,8 @@ That matters for both privacy documentation and performance review.
 
 FlipClock Display's macOS data handling is documented separately in its [product privacy policy](https://viacheslavmurakhin.com/flipclock/privacy). Optional weather in the Mac App Store build uses Apple WeatherKit and Apple geocoding. The Open-Meteo fallback is limited to explicitly enabled non-App-Store diagnostic builds.
 
+The Portfolio page at `/vm-one` is a product overview with demo screenshots. The booking service and native app have their own [VM One privacy policy](https://booking.vmnorth.com/privacy) and [support page](https://booking.vmnorth.com/support), and the App Store app links to [Apple's standard EULA](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/). The overview itself shares the Portfolio's chat and analytics behavior.
+
 ## Legal Change Triggers
 
 Review legal documentation before release if any of the following change:

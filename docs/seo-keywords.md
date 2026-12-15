@@ -54,7 +54,7 @@ These help with project and portfolio-intent searches.
 | `/expertise` | `react typescript developer`, `frontend architecture`, `java spring boot developer`, `remote full stack developer` |
 | `/experience` | `full stack experience`, `react typescript developer`, `frontend developer` |
 | `/projects` | `react developer portfolio`, `typescript portfolio`, `software developer portfolio` |
-| `/vm-one` | `VM One`, `online booking platform`, `Next.js`, `React Native`, `PostgreSQL` |
+| `/vm-one` | `VM One`, `appointment booking`, `studio calendar`, `iPhone`, `iPad` |
 | `/resume` | `full stack developer`, `react developer`, `typescript developer`, `java spring boot developer` |
 | `/flipclock` | `FlipClock Display`, `macOS flip clock`, `fullscreen clock for Mac`, `Mac App Store` |
 | `/flipclock/support` | `FlipClock Display support`, product setup, and troubleshooting |
@@ -74,7 +74,7 @@ These help with project and portfolio-intent searches.
 
 - Keep the public site in clear English-first copy until real localized pages exist.
 - Regional pages emit the same alternate set from [`src/content/marketPages.ts`](../src/content/marketPages.ts). The mappings are `en-CA` → `/canada`, `en-US` → `/usa`, `en` → `/europe`, and `x-default` → `/`. The root document currently has no alternate tags of its own.
-- The sitemap includes `/flipclock/support`. Portfolio privacy/copyright and FlipClock privacy/terms are `noindex,follow`. See the route lists in [`src/seo.ts`](../src/seo.ts).
+- The sitemap includes `/vm-one`, `/flipclock`, and `/flipclock/support`. Portfolio privacy/copyright and FlipClock privacy/terms are `noindex,follow`. See the route lists in [`src/seo.ts`](../src/seo.ts).
 - Prefer truthful international signals such as `areaServed`, contact language support, and visible availability copy over fake location pages.
 - Regional pages should differ in hiring intent and collaboration framing, not invent a different technical profile for each market.
 
@@ -84,6 +84,7 @@ These help with project and portfolio-intent searches.
 - `Expertise` should target stack and capability intent.
 - `Projects` should target portfolio and proof-of-work intent.
 - `Resume` should support hiring and recruiter intent.
+- `/vm-one` supports App Store discovery and portfolio review of the booking flow. Both product overview pages emit `SoftwareApplication` markup.
 - `/flipclock` should support branded product discovery and Mac App Store download intent.
 - `/canada`, `/usa`, and `/europe` should target regional hiring intent while still reinforcing the same core stack and role.
 

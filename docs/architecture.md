@@ -51,7 +51,7 @@ flowchart TD
 | `/expertise` | Deep link to the expertise section |
 | `/experience` | Deep link to the experience section |
 | `/projects` | Deep link to the projects section |
-| `/vm-one` | VM One web and mobile booking case study |
+| `/vm-one` | VM One App Store landing page and web and mobile booking case study |
 | `/resume` | Dedicated resume page |
 | `/privacy` | Privacy notice |
 | `/copyright` | Copyright notice |
@@ -78,7 +78,8 @@ The app uses `BrowserRouter`, but production does not rely on a generic SPA catc
 | `src/components/sideBar/SideBar.tsx` | Desktop navigation, mobile navigation, theme controls, sidebar collapse behavior, and section highlighting |
 | `src/pages/market/MarketLandingPage.tsx` | Regional landing page UI for Canada, USA, and Europe |
 | `src/pages/resume/Resume.tsx` | Resume page, contact block, and PDF download entry point |
-| `src/pages/vmOne/VmOnePage.tsx` | VM One case study with client and studio screenshots |
+| `src/pages/vmOne/VmOnePage.tsx` | VM One App Store landing page with client and studio screenshots |
+| `src/pages/product/ProductPage.tsx` | Shared product navigation, store actions, release details, and support and policy links |
 | `src/pages/flipclock/FlipClockPages.tsx` | FlipClock Display landing, App Store CTA, support, privacy, and terms pages |
 | `src/pages/legal/LegalDocumentPage.tsx` | Shared legal-page layout used by privacy and copyright routes |
 | `src/components/footer/Footer.tsx` | Shared footer, resume CTA, legal links, regional links, and contact entry points |
@@ -120,6 +121,7 @@ Shared copy is centralized in the content modules. Product-specific legal copy, 
 | Source file | Owns |
 | --- | --- |
 | `src/content/site.ts` | Identity, navigation labels, target markets, about copy, expertise copy, experience timeline, resume content, Portfolio privacy/copyright copy, and route metadata |
+| `src/content/vmOne.ts` | VM One App Store metadata, product path, external support and policy links, and preview assets |
 | `src/content/flipClock.ts` | Shared FlipClock Display identity, App Store URL, release metadata, and product route |
 | `src/content/projects.ts` | Project IDs, titles, descriptions, proof points, stack labels, actions, and responsive image metadata |
 | `src/sections/projects/Projects.tsx` | Default display order and persisted custom order |
@@ -178,6 +180,7 @@ The project uses three coordinated metadata layers:
 - sitemap priorities and change frequencies
 - professional audience, language, and market targeting
 - organization, person, website, breadcrumb, and page schemas
+- `SoftwareApplication` metadata for both VM One and FlipClock Display using their shared App Store metadata
 - regional-page alternate links for Canada (`en-CA`), USA (`en-US`), Europe (`en`), and the homepage (`x-default`)
 
 ## Operational Notes

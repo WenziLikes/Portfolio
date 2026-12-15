@@ -3,61 +3,106 @@ import {Link} from "react-router-dom"
 import booking from "../../assets/img/projects/vm-one-booking.webp"
 import calendar from "../../assets/img/projects/vm-one-calendar.webp"
 import dashboard from "../../assets/img/projects/vm-one-dashboard.webp"
+import vmOneIcon from "../../assets/img/projects/vm-one-icon.png"
 import {VM_ONE} from "../../content/vmOne"
-import styles from "./VmOnePage.module.scss"
+import {ProductActions, ProductLinks, ProductPage, ProductRelease, ProductUpdates} from "../product/ProductPage"
+import styles from "../product/ProductPage.module.scss"
+import vm from "./VmOnePage.module.scss"
+
+const product = {
+    ...VM_ONE,
+    icon: vmOneIcon,
+    platform: "iPhone and iPad",
+}
 
 const VmOnePage: React.FC = () => (
-    <article className={styles.page}>
-        <nav className={styles.nav} aria-label="Project links">
-            <Link to="/projects">&larr; All projects</Link>
-            <a href={VM_ONE.studioUrl} target="_blank" rel="noreferrer noopener">Studio sign-in &#8599;</a>
-        </nav>
-        <header className={styles.intro}>
-            <div>
-                <p className={styles.meta}>Full Stack Developer &middot; 2026</p>
-                <h1>{VM_ONE.name}</h1>
-            </div>
-            <div>
-                <p>I built a booking platform for 12 service industries. Clients book online and teams manage the same schedule on the web, iOS and Android.</p>
-                <p className={styles.stack}>{VM_ONE.stack.join(" \u00b7 ")}</p>
-            </div>
-        </header>
+    <ProductPage product={product}>
+        <article>
+            <section className={styles.hero}>
+                <div>
+                    <p className={styles.eyebrow}>Appointments and studio scheduling</p>
+                    <h1>{product.name}</h1>
+                    <p className={styles.heroLead}>
+                        Clients book online. Studio teams manage appointments and waitlists in one calendar.
+                    </p>
 
-        <section className={styles.story}>
-            <div className={styles.screens}>
-                <a href={VM_ONE.preview.src}>
-                    <img {...VM_ONE.preview} sizes="(max-width: 700px) 94vw, (max-width: 1200px) 72vw, 840px"/>
-                </a>
-                <a href={booking}>
-                    <img src={booking} alt="Choosing a service in the VM One mobile app" width="600" height="1304"/>
-                </a>
-            </div>
-            <div className={styles.caption}>
-                <h2>Booking an appointment</h2>
-                <p>Clients open a studio link or scan a QR code, choose a service and find a time with their preferred specialist. The booking page and mobile app both check the studio&rsquo;s calendar.</p>
-            </div>
-        </section>
+                    <ProductActions product={product}/>
 
-        <section className={styles.story}>
-            <div className={styles.screens}>
-                <a href={calendar}>
-                    <img src={calendar} alt="Appointment calendar in the VM One studio workspace" width="1440" height="1000" loading="lazy"/>
-                </a>
-                <a href={dashboard}>
-                    <img src={dashboard} alt="Studio dashboard with upcoming appointments on iOS" width="600" height="1304" loading="lazy"/>
-                </a>
-            </div>
-            <div className={styles.caption}>
-                <h2>Managing the schedule</h2>
-                <p>Staff review requests, manage appointments and see upcoming visits. When a time opens up, Smart Fill emails waitlisted clients whose service and time preferences match.</p>
-            </div>
-        </section>
+                    <ul className={styles.trustList}>
+                        <li>iOS and iPadOS {product.minimumOsVersion} or later</li>
+                        <li>Free with in-app purchases</li>
+                        <li>12 service industries</li>
+                    </ul>
+                </div>
 
-        <section className={styles.caption}>
-            <h2>Preventing double bookings</h2>
-            <p>Two clients can pick the same time before either confirms. I use a PostgreSQL transaction to lock the studio record and recheck availability before saving each booking. A concurrency test verifies that only one request gets the last spot.</p>
-        </section>
-    </article>
+                <div className={styles.previewCard}>
+                    <div className={vm.phones}>
+                        <a href={booking}>
+                            <img src={booking} alt="Choosing a service in the VM One mobile app" width="600" height="1304"/>
+                        </a>
+                        <a href={dashboard}>
+                            <img src={dashboard} alt="Studio dashboard with upcoming appointments on iOS" width="600" height="1304"/>
+                        </a>
+                    </div>
+                    <ProductRelease product={product} stack="React Native &middot; Expo &middot; TypeScript"/>
+                </div>
+            </section>
+
+            <section className={styles.featureGrid} aria-label="VM One highlights">
+                <article>
+                    <span>01</span>
+                    <h2>Book from a link</h2>
+                    <p>Open a studio link or scan its QR code to choose a service, a specialist and an available time.</p>
+                </article>
+                <article>
+                    <span>02</span>
+                    <h2>Plan the day</h2>
+                    <p>Review requests and upcoming visits in one schedule, whether a client booked on the web or in the app.</p>
+                </article>
+                <article>
+                    <span>03</span>
+                    <h2>Fill cancellations</h2>
+                    <p>When a slot opens, Smart Fill emails waitlisted clients whose service and time preferences match.</p>
+                </article>
+            </section>
+
+            <ProductUpdates product={product}>
+                <li>Browse nearby studios by category and compare available appointment times.</li>
+                <li>Recover appointment links on a new device with the email you used to book.</li>
+                <li>Studios can schedule repeat visits, offer packages and set follow-up rules.</li>
+                <li>Studios that accept online deposits can request one for eligible bookings.</li>
+            </ProductUpdates>
+
+            <section className={vm.web}>
+                <p className={styles.eyebrow}>Full Stack Developer &middot; 2026</p>
+                <h2>One calendar across web and mobile</h2>
+                <p>I built the booking platform for web, iOS and Android and published VM One for iPhone and iPad.</p>
+                <p>{VM_ONE.stack.join(" \u00b7 ")}</p>
+                <div className={vm.screens}>
+                    <a href={VM_ONE.preview.src}>
+                        <img {...VM_ONE.preview} sizes="(max-width: 900px) 96vw, (max-width: 1200px) 48vw, 580px" loading="lazy"/>
+                    </a>
+                    <a href={calendar}>
+                        <img src={calendar} alt="Appointment calendar in the VM One studio workspace" width="1440" height="1000" loading="lazy"/>
+                    </a>
+                </div>
+                <h3>Preventing double bookings</h3>
+                <p>
+                    Two clients can pick the same time before either confirms. I use a PostgreSQL transaction to lock
+                    the studio record and recheck availability before saving each booking. A concurrency test verifies
+                    that only one request gets the last spot.
+                </p>
+                <div className={styles.actionRow}>
+                    <Link className={styles.secondaryAction} to="/projects">&larr; All projects</Link>
+                    <a className={styles.secondaryAction} href={product.studioUrl} target="_blank" rel="noreferrer noopener">
+                        Studio sign-in
+                    </a>
+                </div>
+            </section>
+        </article>
+
+        <ProductLinks product={product} title="VM One support and policies"/>
+    </ProductPage>
 )
 
 export default VmOnePage

@@ -18,7 +18,7 @@ The portfolio is deployed as a static site through the Cloudflare Pages GitHub i
 | Published directory | `build` |
 | Repository runtime baseline | Node.js `22.12.0` from `.nvmrc`. Confirm the effective Cloudflare version in the deployment build log. |
 
-GitHub records a successful [Cloudflare Pages check for `f2fa01b`](https://github.com/WenziLikes/Portfolio/runs/137098651544). For current status, check the commit being released and its Cloudflare deployment details. The dashboard and build log are the sources for account-side branch controls, domains, and effective runtime settings.
+Find the release commit in the [GitHub main history](https://github.com/WenziLikes/Portfolio/commits/main/) and open its Cloudflare Pages check. The Cloudflare dashboard and build log are the sources for account-side branch controls, domains, and effective runtime settings.
 
 ## Runtime and Installation
 
@@ -176,7 +176,7 @@ After every production release:
 
 1. open `/`, `/about`, `/expertise`, `/experience`, `/projects`, `/vm-one`, and `/resume` directly
 2. open `/privacy` and `/copyright` directly
-3. open `/flipclock`, `/flipclock/support`, `/flipclock/privacy`, and `/flipclock/terms` directly
+3. open `/flipclock`, `/flipclock/support`, `/flipclock/privacy`, and `/flipclock/terms` directly. Check both products' store listings and VM One's external support, privacy, and terms links.
 4. open `/canada`, `/usa`, and `/europe` directly
 5. verify `/home` moves visitors to `/`
 6. verify an unknown URL returns the not-found page with HTTP `404`

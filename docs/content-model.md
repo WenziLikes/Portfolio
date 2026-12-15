@@ -13,7 +13,7 @@ That is one of the core engineering decisions in the repository: the portfolio i
 | File | What it owns |
 | --- | --- |
 | [`src/content/site.ts`](../src/content/site.ts) | Identity, SEO metadata, target markets, language coverage, navigation labels, about copy, expertise copy, experience data, resume data, portfolio `/privacy` and `/copyright` copy, and base route metadata |
-| [`src/content/vmOne.ts`](../src/content/vmOne.ts) | VM One identity, case study path, studio sign-in URL, stack, and booking preview |
+| [`src/content/vmOne.ts`](../src/content/vmOne.ts) | VM One identity, App Store release details, product path, external links, stack, and booking preview |
 | [`src/content/flipClock.ts`](../src/content/flipClock.ts) | Canonical FlipClock Display product name, App Store URL, release metadata, and product route |
 | [`src/content/projects.ts`](../src/content/projects.ts) | Project identities, descriptions, stack labels, CTA links, proof points, and responsive image metadata |
 | [`src/sections/projects/Projects.tsx`](../src/sections/projects/Projects.tsx) | Default display order and browser-local custom ordering |
@@ -73,6 +73,7 @@ This keeps regional positioning in one place instead of scattering it across hom
 | Surface | Main source |
 | --- | --- |
 | Homepage sections | `src/content/site.ts` and `src/content/projects.ts` |
+| VM One project, product page, resume link, and software schema | `src/content/vmOne.ts`, `src/content/projects.ts`, `src/content/site.ts`, `src/pages/vmOne/VmOnePage.tsx`, and `src/seo.ts` |
 | FlipClock Display project, product page, resume link, and software schema | `src/content/flipClock.ts`, `src/content/projects.ts`, `src/content/site.ts`, `src/pages/flipclock/FlipClockPages.tsx`, and `src/seo.ts` |
 | Footer and contact CTAs | `src/content/site.ts`, `src/content/marketPages.ts`, and `src/utils/contact.ts` |
 | Resume route | `src/content/site.ts`, `src/pages/resume/Resume.tsx`, and `src/utils/contact.ts` |
@@ -173,11 +174,13 @@ Then review:
 
 ### Updating VM One
 
-Keep the public case study at `/vm-one` separate from the studio sign-in link. Update the walkthrough in [VmOnePage.tsx](../src/pages/vmOne/VmOnePage.tsx) and use demo records for all screenshots. Review the card, footer, and resume links, and regenerate the PDF after changing the resume.
+Use `VM_ONE.appStoreUrl` for the card, resume, download button, and application metadata. The footer opens `/vm-one`. On release, check `version`, `versionReleaseDate` (UTC) and `minimumOsVersion` against the App Store. Keep the original `releaseDate` unchanged. The product page and structured data use the same values.
+
+[ProductPage.tsx](../src/pages/product/ProductPage.tsx) provides the shared navigation, download actions, release details and links for VM One and FlipClock Display. VM One links to the studio site's support and privacy pages and Apple's standard license. Keep the studio sign-in separate from the public [booking walkthrough](../src/pages/vmOne/VmOnePage.tsx). Regenerate the PDF after changing the resume.
 
 ### Updating FlipClock Display release metadata
 
-Edit `src/content/flipClock.ts` when the App Store URL, version, minimum macOS version, or release metadata changes.
+Check the [Mac App Store listing](https://apps.apple.com/ca/app/flipclock-display/id6759590290?mt=12) for the public version and compatibility. Edit `src/content/flipClock.ts` when the listing URL, version, minimum macOS version, or release metadata changes. Preserve the original launch date and record the current release date in UTC.
 
 Then review:
 
@@ -224,7 +227,7 @@ For FlipClock Display, edit the product-specific support, privacy, terms, email 
 
 Use this flow after editing content:
 
-1. Update `src/content/site.ts`, `src/content/flipClock.ts`, `src/content/projects.ts`, `src/content/marketPages.ts`, `src/utils/contact.ts`, or `src/pages/flipclock/FlipClockPages.tsx`.
+1. Update the relevant file listed under [Source of Truth](#source-of-truth).
 2. Install Chromium on a clean environment with `npm run test:e2e:install`. If resume wording changed, run `npm run export:resume`.
 3. Run `npm test`.
 4. Run `npm run build` to create the final artifact from the public assets. If the resume was regenerated, the build copies the updated PDF.

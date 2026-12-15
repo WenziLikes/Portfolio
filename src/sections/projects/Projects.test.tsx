@@ -33,11 +33,11 @@ describe("Projects reordering", () => {
         mockMatchMedia(false)
     })
 
-    test("features VM One and links to its public case study by default", () => {
+    test("features VM One and links to the App Store by default", () => {
         renderProjects()
 
         expect(getProjectOrder()).toEqual(["VM One", "VM North", "FlipClock Display", "CRM Dashboard", "E42 Store", "Portfolio"])
-        expect(screen.getByRole("link", {name: "View case study"})).toHaveAttribute("href", "/vm-one")
+        expect(screen.getByRole("link", {name: "View on App Store"})).toHaveAttribute("href", "https://apps.apple.com/ca/app/vm-one/id6840408615")
     })
 
     test("appends VM One without disturbing a previously saved order", () => {
@@ -83,6 +83,7 @@ describe("Projects reordering", () => {
         renderProjects()
 
         expect(screen.queryByRole("link", {name: /explore project/i})).toBeNull()
+        expect(screen.getByRole("link", {name: "App Store"})).toHaveAttribute("href", "https://apps.apple.com/ca/app/vm-one/id6840408615")
         expect(screen.getAllByRole("link", {name: /view repo/i})).toHaveLength(2)
 
         const crmCard = document.querySelector<HTMLElement>('[data-project-card-id="2"]')
