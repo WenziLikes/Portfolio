@@ -58,7 +58,7 @@ The following behaviors matter more than visual polish:
 
 - confirm headings do not wrap into broken line stacks
 - confirm project cards keep readable text overlays
-- confirm the featured project still feels prominent at tablet widths
+- confirm all project cards use the compact layout at tablet portrait width (768 px); check the featured card on wider layouts
 - confirm footer CTAs do not collide or overflow
 - confirm resume sheets and toolbar remain readable without horizontal scroll
 

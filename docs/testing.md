@@ -92,6 +92,17 @@ Keep port 4181 free before running E2E or gallery capture. Playwright starts its
 
 Projects cover desktop Chromium, phone widths `320`, `360`, `375`, `390`, and `430`, plus tablet width `768`. CI uses one worker, retries failures twice, and saves a trace on the first retry.
 
+The matrix at [`d1dffcd`](https://github.com/WenziLikes/Portfolio/commit/d1dffcd) contains 14 scenarios across seven profiles (98 combinations). The expected result is 84 passing combinations and 14 intentional skips. The `test.skip` conditions in [`e2e/app.spec.ts`](../e2e/app.spec.ts) limit certain scenarios to the relevant layouts:
+
+| Scenario group | Profiles skipped | Count |
+| --- | --- | ---: |
+| Mobile header, menu, and viewport containment | Desktop (three scenarios) | 3 |
+| First-viewport hero actions | Desktop, 320 px phone, tablet | 3 |
+| Phone hero without an outer card | Desktop, tablet | 2 |
+| Desktop sidebar layout | Five phones and tablet | 6 |
+
+Update this baseline when scenarios or profiles change. The 320 px phone still runs the viewport-containment check.
+
 If the `phone-320` project-card position check fails intermittently during a parallel run, retry with one worker to match CI concurrency. Investigate persistent failures as layout regressions.
 
 ```bash
@@ -105,8 +116,7 @@ After building and verifying the current artifact, run `PLAYWRIGHT_SKIP_BUILD=1 
 Current browser checks include:
 
 - home-to-resume navigation and standard PDF download metadata
-- installed iOS/PWA-style behavior where **Save PDF** uses the Web Share API with the actual PDF file
-- the regular download link and standalone sharing with stubbed Web Share APIs. Verify the native share sheet and fallback on physical iOS for release.
+- standalone PWA sharing of the PDF using a stubbed Web Share API. Verify the native share sheet and fallback on physical iOS for release.
 - direct deep links and hydrated not-found content. The static smoke test asserts the HTTP `404` status.
 - privacy, copyright, VM One, FlipClock, and regional routes
 - the VM One product and project-card App Store links, four booking screenshots, and return navigation to projects

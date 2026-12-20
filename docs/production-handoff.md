@@ -161,6 +161,7 @@ Do not ship without checking:
 | Resume PDF is stale | Export was skipped, or final artifact predates the public PDF; run export, build, and static smoke |
 | iOS Save PDF does nothing | Check whether the file is still preparing, the browser lacks `navigator.share`, or a failed share switched the next tap to the separate-view fallback |
 | Resume downloads with the wrong filename | `public/_headers` was changed or host rules are not applied |
+| Production HTML contains `/cdn-cgi/l/email-protection` links | Cloudflare email address obfuscation is applied at the edge. Verify the decoded address and that the contact link works in the browser. |
 | GA4 loads before consent | Analytics initialization regression; block release and inspect `src/utils/analytics.ts` |
 | Chat appears despite declined analytics | Expected: GA4 consent does not gate VMNorth chat |
 | Desktop chat hover label is clipped | Check the iframe state message and the hover/fine-pointer launcher override in [Architecture](./architecture.md#external-chat-boundary) |

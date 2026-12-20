@@ -6,22 +6,19 @@ Dates below refer to milestones on the portfolio's `main` branch. VM One and Fli
 
 Future releases should add an entry at the top and may use the [release notes template](./docs/release-notes-template.md) for verification and rollback detail.
 
-## Unreleased
+## 2026-12-15
+
+[`10263bd`](https://github.com/WenziLikes/Portfolio/commit/10263bd) and [`d1dffcd`](https://github.com/WenziLikes/Portfolio/commit/d1dffcd) were published on `main`.
 
 ### Added
 
+- Featured VM One on the projects page and in the resume. The public `/vm-one` case study shows the booking flow and studio calendar on web and mobile with demo data.
 - Linked the VM One card, case study, and both resume formats directly to the App Store listing for iPhone and iPad.
 - Matched the VM One product page to FlipClock Display with shared navigation, release details and download actions. Kept the four booking screenshots and added links to VM One support, privacy and terms.
 
 ### Changed
 
 - Aligned the FlipClock Display version and release date with Mac App Store version 1.2.0 and summarized the release highlights on the product page.
-
-## 2026-12-15
-
-### Added
-
-- Featured VM One on the projects page and in the resume. The public `/vm-one` case study shows the booking flow and studio calendar on web and mobile with demo data ([`10263bd`](https://github.com/WenziLikes/Portfolio/commit/10263bd)).
 
 ### Fixed
 

@@ -83,12 +83,12 @@ http://localhost:3000
 
 ### Optional Google Analytics setup
 
-1. Copy `.env.example` to `.env.local`.
+1. If `.env.local` does not exist, copy `.env.example` to `.env.local`.
 2. Set `VITE_GA_MEASUREMENT_ID` to the real GA4 Measurement ID, or leave it empty to keep analytics disabled.
 3. Restart the dev server.
 
 ```bash
-cp .env.example .env.local
+cp -n .env.example .env.local
 ```
 
 `VITE_GA_MEASUREMENT_ID` is a public build-time value, not a secret. Changing it requires a rebuild and redeploy. It controls GA4 and its consent UI; it does not control the separately loaded VMNorth chat widget.
@@ -164,12 +164,12 @@ Install Playwright Chromium with `npm run test:e2e:install` before the first E2E
 | `src/content/marketPages.ts` | Canada, USA, and Europe landing-page copy plus regional route metadata |
 | `src/components/` | Shared UI such as sidebar, footer, route metadata, consent banner, protected email links, and cards |
 | `src/sections/` | Homepage sections mounted inside the main scrolling portfolio shell |
-| `src/pages/` | Routed pages for resume, website legal content, FlipClock Display support/privacy/terms, regional landing pages, and not-found handling |
+| `src/pages/` | Routed pages for resume, website legal content, VM One, FlipClock Display and its support/privacy/terms pages, regional landing pages, and not-found handling |
 | `src/pages/product/ProductPage.tsx` | Shared product navigation, App Store actions, release details, and support and policy links |
 | `src/hooks/` | Shared media-query and scroll behavior hooks |
 | `src/utils/` | Analytics, contact constants, scrolling helpers, and low-level helpers |
 | `scripts/` | Prerendering, production-like static serving/smoke tests, resume export, and docs-screenshot automation |
-| `public/` | Static assets copied into the build, including icons, manifest, robots, sitemap, and PDF resume |
+| `public/` | Icons, manifest, hosting rules, social preview, and PDF resume. Prerendering replaces the source robots and sitemap files in the build. |
 | `docs/` | HR-facing overview, architecture, content model, testing, deployment, release, and handoff documentation |
 
 ## Documentation Paths

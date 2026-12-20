@@ -170,6 +170,8 @@ Cloudflare must serve generated directory indexes for known routes rather than r
 
 The production-like server used by Playwright (`scripts/serve-build.mjs`) implements the repository's route, header, and rewrite rules locally. Cloudflare may normalize other clean paths with trailing-slash redirects before serving the route document. `/home` is a generated HTML meta-refresh to `/`, with a fallback link, plus a client-side route redirect.
 
+Published HTML may be transformed at the Cloudflare edge. The current production site uses Cloudflare email address obfuscation: email links and visible addresses can be encoded in the response, with a same-origin `/cdn-cgi/scripts/.../cloudflare-static/email-decode.min.js` script that restores them in the browser. The local static server serves the original HTML. Decode these edge-generated email elements when comparing the page content with the local artifact. Compare downloadable PDFs and hashed JavaScript/CSS assets byte for byte.
+
 ## Post-Deploy Validation
 
 After every production release:

@@ -72,6 +72,7 @@ The site privacy surface includes:
 - browser storage for the VMNorth chat session ID/token so a conversation can be restored
 - optional GA4 integration gated by `VITE_GA_MEASUREMENT_ID`
 - Google Fonts requests during normal browsing
+- Cloudflare's email address obfuscation on the production host, which serves a same-origin decoding script when protected email markup is present
 
 Loading the VMNorth embed is not gated by the portfolio analytics choice. The choice controls GA4 only. Before a visitor starts a conversation, VMNorth can receive ordinary script, iframe, configuration, and presence requests together with technical data such as IP address, user-agent/browser details, request time, referring origin, and security or diagnostic logs.
 
@@ -98,7 +99,7 @@ The current app can make external requests to:
 - `fonts.googleapis.com`
 - `fonts.gstatic.com`
 - the GA4 script at `www.googletagmanager.com` and Google Analytics measurement requests after consent in a configured build
-- outbound destinations including GitHub, LinkedIn, the Mac App Store, and VM North, along with `mailto:` and `tel:` actions
+- outbound destinations including GitHub, LinkedIn, the App Store, the Mac App Store, VM North, and VM One support/policy pages, along with `mailto:` and `tel:` actions
 
 That matters for both privacy documentation and performance review.
 

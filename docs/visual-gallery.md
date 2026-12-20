@@ -16,7 +16,7 @@ Use it for:
 | Field | Value |
 | --- | --- |
 | Last refreshed | 2026-12-15 (experience, projects, VM One, FlipClock Display, and resume) |
-| Source state | December captures show the shared product layout, VM One 0.1.81, and FlipClock Display 1.2.0. The footer is from the [VM One portfolio update](https://github.com/WenziLikes/Portfolio/commit/10263bd). The homepage, privacy page, and menu captures are from the [November documentation update](https://github.com/WenziLikes/Portfolio/commit/f298767). |
+| Source state | December captures were published with [the product-page update](https://github.com/WenziLikes/Portfolio/commit/d1dffcd) and show VM One 0.1.81 and FlipClock Display 1.2.0. The footer is from the [VM One portfolio update](https://github.com/WenziLikes/Portfolio/commit/10263bd). The homepage, privacy page, and menu captures are from the [November documentation update](https://github.com/WenziLikes/Portfolio/commit/f298767). |
 | Capture command | `npm run docs:screenshots` |
 | Desktop viewport | 1280 × 800 |
 | Mobile viewport | 390 × 844 |

@@ -8,7 +8,7 @@ This document tracks the current SEO direction for the portfolio so future copy 
 
 ## Reference Date
 
-Strategy snapshot: August 31, 2026.
+Strategy snapshot updated for the December 15, 2026 product-page release.
 
 ## Priority 1
 
