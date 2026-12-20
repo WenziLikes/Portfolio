@@ -20,6 +20,9 @@ That is one of the core engineering decisions in the repository: the portfolio i
 | [`src/content/marketPages.ts`](../src/content/marketPages.ts) | Canada, USA, and Europe landing-page copy plus regional route metadata and alternate links |
 | [`src/utils/contact.ts`](../src/utils/contact.ts) | Public email constants used to render protected `mailto:` links |
 | [`src/pages/flipclock/FlipClockPages.tsx`](../src/pages/flipclock/FlipClockPages.tsx) | FlipClock Display overview, support, privacy, and terms page copy; product-specific support/privacy/legal addresses; and the policy last-updated date |
+| [`src/pages/vmOne/VmOnePage.tsx`](../src/pages/vmOne/VmOnePage.tsx) | VM One product overview, booking case study, and screenshot composition |
+| [`src/pages/product/ProductPage.tsx`](../src/pages/product/ProductPage.tsx) | Shared product navigation, download and support actions, and release-date formatting |
+| [`src/pages/resume/Resume.tsx`](../src/pages/resume/Resume.tsx) | Resume layout, education, and the division of experience entries between its two sheets |
 
 ## `site.ts` Breakdown
 
@@ -51,7 +54,7 @@ Each project entry can define:
 - image sources and responsive asset metadata
 - image presentation behavior such as fit, scale, frame inset, and hover scale
 
-The projects section uses `DEFAULT_PROJECT_IDS` for the initial display order. It restores a custom browser-local order by project ID and appends any new projects that are missing from the saved order.
+The projects section uses `DEFAULT_PROJECT_IDS` for the initial display order. It features VM One first on desktop, followed by VM North, FlipClock Display, CRM Dashboard, E42 Store, and Portfolio. At 820 px or below, all cards use the compact variant. The section restores a custom browser-local order by project ID and appends any new projects that are missing from the saved order.
 
 ## `marketPages.ts` Breakdown
 
@@ -94,7 +97,7 @@ The current app uses one public PDF:
 
 The footer and resume toolbar use the shared [download component](../src/components/resumeDownloadLink/ResumeDownloadLink.tsx). Its standard download, standalone Share/Save, and fallback behavior are described in the [production handoff](./production-handoff.md#resume-download-and-ios-behavior). Regional-page buttons use a regular download link in all contexts.
 
-Recruiter-specific PDF variants belong outside `public/`. The exporter regenerates only the website's general resume.
+Keep recruiter-specific PDF variants outside the repository. The exporter regenerates only the website's general resume.
 
 When resume wording changes:
 

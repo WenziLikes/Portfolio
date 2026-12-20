@@ -112,7 +112,7 @@ The portfolio shell always mounts the following sequence inside the same scroll 
 4. `Experience`
 5. `Projects`
 
-`MainContent.tsx` uses `IntersectionObserver` to determine which section is currently dominant in view and replaces the URL with the matching route. This keeps the homepage feeling like one continuous product surface while preserving section-level deep links.
+`MainContent.tsx` uses an `IntersectionObserver` narrowed to a band at the vertical center of the scroll container. This lets the section route update even when a long project list cannot fit in the viewport. After the 350 ms settle period, the observer replaces the URL with the intersecting section's route. The observation band is recalculated on resize.
 
 ## Content Architecture
 
@@ -128,6 +128,8 @@ Shared copy is centralized in the content modules. Product-specific legal copy, 
 | `src/content/marketPages.ts` | Regional landing-page content, market-specific claims, `hreflang` alternates, and regional route metadata |
 | `src/utils/contact.ts` | Public email constants used by protected email link rendering |
 | `src/pages/flipclock/FlipClockPages.tsx` | FlipClock Display support, privacy, terms, product-specific contacts, and policy date |
+| `src/pages/vmOne/VmOnePage.tsx` | VM One overview, mobile and web booking screenshots, and scheduling case-study copy |
+| `src/pages/product/ProductPage.tsx` | Shared product navigation, CTA labels, and UTC release-date display |
 
 This structure prevents copy drift across:
 
@@ -157,6 +159,7 @@ These Portfolio-owned states are deliberately browser-local, and the Portfolio h
 | Section-level layout styling | `src/sections/sections.module.scss` |
 | Component-level styling | colocated `*.module.scss` files |
 | Shared document-page mixins | `src/styles/_documentPage.scss` |
+| Shared product layout and product-specific booking screens | `src/pages/product/ProductPage.module.scss` and `src/pages/vmOne/VmOnePage.module.scss` |
 
 Rules used by the project:
 
