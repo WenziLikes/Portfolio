@@ -15,7 +15,7 @@ export const VM_ONE = {
     version: "0.1.81",
     versionReleaseDate: "2026-12-14",
     storeName: "App Store",
-    studioUrl: "https://booking.vmnorth.com",
+    studioUrl: "https://booking.vmnorth.com/login",
     stack: ["Next.js", "React Native", "TypeScript", "PostgreSQL", "Expo"],
     preview: {
         alt: "VM One booking page for Willow Studio with services, calendar and booking summary",

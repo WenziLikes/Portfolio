@@ -111,7 +111,9 @@ test("VM One case study shows web and mobile screens without signing in", async 
     await expect(page.locator("time[datetime='2026-12-14']")).toHaveText("December 14, 2026 (UTC)")
     await expect(page.getByRole("heading", {name: /new in 0\.1\.81/i})).toBeVisible()
     await expect(page.getByRole("link", {name: "Download on the App Store"})).toHaveAttribute("href", VM_ONE_STORE_URL)
-    await expect(page.getByRole("link", {name: /studio sign-in/i})).toHaveAttribute("href", "https://booking.vmnorth.com")
+    await expect(page.getByRole("link", {name: /studio sign-in/i})).toHaveAttribute("href", "https://booking.vmnorth.com/login")
+    await expect(page.getByText(/I added WebAuthn passkeys/)).toBeVisible()
+    await expect(page.getByText(/For the next iOS update/)).toBeVisible()
     await expect(page.getByRole("link", {name: /all projects/i})).toHaveAttribute("href", "/projects")
 
     const screens = page.locator("article img")
@@ -260,9 +262,12 @@ test("mobile home and projects stay inside the viewport", async ({page}, testInf
             && preview.top >= frame.top - 1 && preview.bottom <= frame.bottom + 1
     })
     expect(previewFits).toBe(true)
-    const featuredMediaBox = await featuredCard.locator("[data-project-card-media]").boundingBox()
-    const featuredContentBox = await featuredCard.locator("[data-project-card-content]").boundingBox()
-    const featuredCardBox = await featuredCard.boundingBox()
+    // Measure all three boxes in one frame so scrolling cannot shift one reading.
+    const [featuredMediaBox, featuredContentBox, featuredCardBox] = await featuredCard.evaluate((card) => [
+        card.querySelector("[data-project-card-media]")!.getBoundingClientRect().toJSON(),
+        card.querySelector("[data-project-card-content]")!.getBoundingClientRect().toJSON(),
+        card.getBoundingClientRect().toJSON(),
+    ])
     const projectsViewport = page.viewportSize()
 
     expect(featuredMediaBox).not.toBeNull()

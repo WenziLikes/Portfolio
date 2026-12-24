@@ -8,6 +8,8 @@ Future releases should add an entry at the top and may use the [release notes te
 
 ## 2026-12-23
 
+- Updated the VM One case study, project cards and web and PDF resumes with passkey sign-in and specialist alerts. The store version still reflects Apple’s public listing.
+
 - Updated the FlipClock Display case study, project card and both formats of the resume. The released clock uses a 1.2.0 screenshot.
 - Added a separate WeatherKit prototype gallery with rain, sunset and snow, using demo forecasts. The three scenes use a [CC0 photograph by Cam Adams](https://commons.wikimedia.org/wiki/File%3ALake_along_jagged_mountains_%28Unsplash%29.jpg).
 - Identified the public FlipClock repository as project documentation and screenshots. Added mobile gallery coverage.

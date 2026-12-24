@@ -50,10 +50,10 @@ export interface CardInfo {
 export const PROJECTS_INFO: CardInfo[] = [
     {
         actions: [{href: VM_ONE.appStoreUrl, label: "App Store"}],
-        description: "Booking app for iPhone and iPad. Clients book services and track appointments. Studios manage schedules, client records and waitlists.",
+        description: "Clients book on iPhone, iPad or the web. Studio teams share a calendar and can sign in on the web with a passkey.",
         eyebrow: "Shipped iOS app",
         featuredActionLabel: "View on App Store",
-        featuredDescription: "Clients book services on iPhone, iPad or the web. Studio teams manage a shared calendar and notify waitlisted clients when a time opens up.",
+        featuredDescription: "Clients book on iPhone, iPad or the web. Studio teams can sign in with a passkey on the web and offer cancelled slots to clients on the waitlist.",
         id: 6,
         image: {
             ...VM_ONE.preview,

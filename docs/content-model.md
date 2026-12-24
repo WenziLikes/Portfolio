@@ -177,7 +177,7 @@ Then review:
 
 ### Updating VM One
 
-Use `VM_ONE.appStoreUrl` for the card, resume, download button, and application metadata. The footer opens `/vm-one`. On release, check `version`, `versionReleaseDate` (UTC) and `minimumOsVersion` against the App Store. Keep the original `releaseDate` unchanged. The product page and structured data use the same values.
+Use `VM_ONE.appStoreUrl` for the card, resume, download button, and application metadata. The footer opens `/vm-one`. On release, check `version`, `versionReleaseDate` (UTC) and `minimumOsVersion` against the App Store. Keep the original `releaseDate` unchanged. Describe pending iOS work separately from the shipped features. When Apple releases the new version, update the staff alert paragraph and its browser test. The product page and structured data use the same values.
 
 [ProductPage.tsx](../src/pages/product/ProductPage.tsx) provides the shared navigation, download actions, release details and links for VM One and FlipClock Display. VM One links to the studio site's support and privacy pages and Apple's standard license. Keep the studio sign-in separate from the public [booking walkthrough](../src/pages/vmOne/VmOnePage.tsx). Regenerate the PDF after changing the resume.
 

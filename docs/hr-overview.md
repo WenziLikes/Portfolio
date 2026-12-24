@@ -32,7 +32,7 @@ Use it when reviewing the repository for hiring, screening, interview preparatio
 
 | Project | Focus | What it proves |
 | --- | --- | --- |
-| [VM One](https://viacheslavmurakhin.com/vm-one) | Next.js, React Native, Expo, TypeScript, PostgreSQL | Shipped iPhone and iPad app, web and mobile booking for 12 service industries, concurrent booking protection, and waitlist matching |
+| [VM One](https://viacheslavmurakhin.com/vm-one) | Next.js, React Native, Expo, TypeScript, PostgreSQL | Shipped iPhone and iPad app, web and mobile booking for 12 service industries, concurrent booking protection, WebAuthn and role-specific alerts |
 | VM North | React 19, TypeScript, Node.js, PostgreSQL, SSE, WebAuthn, Docker | Multilingual product-platform delivery, real-time visitor chat, project intake, passkey-first administration, and production operations |
 | FlipClock Display | React, TypeScript, Tauri, Rust, Canvas 2D | [Mac App Store release and WeatherKit prototype](https://viacheslavmurakhin.com/flipclock) with scheduled launch, OLED protection and a separate interactive forecast preview |
 | CRM Dashboard | React, TypeScript, Spring Boot | Internal tooling, admin UX, reporting flows, and maintainable operations interfaces |

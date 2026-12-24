@@ -246,7 +246,7 @@ export const EXPERTISE_ITEMS = [
 export const EXPERIENCE_TIMELINE: ExperienceTimelineItem[] = [
     {
         company: "Independent Product Work",
-        description: "Published VM One for iPhone and iPad on the App Store and FlipClock Display on the Mac App Store. Built the VM One web booking platform and VM North's real-time chat and admin tools.",
+        description: "Published VM One for iPhone and iPad on the App Store and FlipClock Display on the Mac App Store. Built VM One’s booking calendar, passkey sign-in and staff alerts, plus VM North’s real-time chat and admin tools.",
         period: "2024 - Present",
         role: "Full Stack Developer",
     },
@@ -305,9 +305,9 @@ export const RESUME_EXPERIENCE: ResumeExperienceItem[] = [
     {
         bullets: [
             "Published VM One for iPhone and iPad on the App Store using React Native, Expo and TypeScript.",
-            "Built a shared booking platform for 12 service industries across Next.js, iOS and Android.",
-            "Prevented double bookings with PostgreSQL transactions and row locks, tested with concurrent requests for the same slot.",
-            "Built Smart Fill to match newly available times to waitlisted clients and notify them by email.",
+            "Built a Next.js booking calendar for 12 industries with WebAuthn passkeys and email sign-in.",
+            "Prevented double bookings with PostgreSQL row locks and tested concurrent requests for the last slot.",
+            "Routed push alerts to each specialist’s schedule and matched cancellations to waitlisted clients.",
         ],
         link: {
             href: VM_ONE.appStoreUrl,
@@ -577,7 +577,7 @@ export const ROUTE_META: Record<string, RouteMetaEntry> = {
         title: SITE_META.title,
     },
     [VM_ONE.path]: {
-        description: "Download VM One for iPhone and iPad on the App Store. Explore online booking, studio calendars and waitlist matching on web and mobile.",
+        description: "Download VM One for iPhone and iPad on the App Store. Explore online booking, waitlists and studio calendars with passkey sign-in on the web.",
         keywords: ["VM One", "App Store", "iPhone", "iPad", "online booking platform", "Next.js", "React Native", "PostgreSQL"],
         ogImageAlt: VM_ONE.preview.alt,
         ogImageHeight: VM_ONE.preview.height,

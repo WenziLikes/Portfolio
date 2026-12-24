@@ -23,7 +23,7 @@ const VmOnePage: React.FC = () => (
                     <p className={styles.eyebrow}>Appointments and studio scheduling</p>
                     <h1>{product.name}</h1>
                     <p className={styles.heroLead}>
-                        Clients book online. Studio teams manage appointments and waitlists in one calendar.
+                        Choose a service and book a time. Studio teams manage appointments, staff schedules and waitlists in one calendar.
                     </p>
 
                     <ProductActions product={product}/>
@@ -91,6 +91,16 @@ const VmOnePage: React.FC = () => (
                     Two clients can pick the same time before either confirms. I use a PostgreSQL transaction to lock
                     the studio record and recheck availability before saving each booking. A concurrency test verifies
                     that only one request gets the last spot.
+                </p>
+                <h3>Signing in and finding the right appointment</h3>
+                <p>
+                    I added WebAuthn passkeys to the studio workspace. On the web, team members can sign in with a
+                    passkey or request an email code. A passkey belongs to the person across all their studios.
+                </p>
+                <p>
+                    For the next iOS update, I built a shortcut from a booking alert to the assigned specialist’s
+                    schedule. It opens the day of the visit in the studio’s time zone and highlights the appointment.
+                    Owners and managers can open the booking directly.
                 </p>
                 <div className={styles.actionRow}>
                     <Link className={styles.secondaryAction} to="/projects">&larr; All projects</Link>

@@ -146,7 +146,7 @@ Install Playwright Chromium with `npm run test:e2e:install` before the first E2E
 | [`/resume`](https://viacheslavmurakhin.com/resume) | Dedicated resume page with browser download and installed-iOS Save/Share behavior |
 | [`/privacy`](https://viacheslavmurakhin.com/privacy), [`/copyright`](https://viacheslavmurakhin.com/copyright) | Legal and production-trust pages |
 | [`/canada`](https://viacheslavmurakhin.com/canada), [`/usa`](https://viacheslavmurakhin.com/usa), [`/europe`](https://viacheslavmurakhin.com/europe) | Regional hiring landing pages with market-specific copy and `hreflang` support |
-| [`/vm-one`](https://viacheslavmurakhin.com/vm-one) | VM One for iPhone and iPad, with App Store download, release details, support, policies and a web and mobile booking case study |
+| [`/vm-one`](https://viacheslavmurakhin.com/vm-one) | VM One for iPhone and iPad, with App Store download, release details, support, policies and a case study covering booking concurrency, WebAuthn and staff alerts |
 | [`/flipclock`](https://viacheslavmurakhin.com/flipclock) | FlipClock Display product page with a direct Mac App Store download link |
 | [`/flipclock/support`](https://viacheslavmurakhin.com/flipclock/support), [`/flipclock/privacy`](https://viacheslavmurakhin.com/flipclock/privacy), [`/flipclock/terms`](https://viacheslavmurakhin.com/flipclock/terms) | Product support and legal routes for FlipClock Display |
 | `/home` | Legacy route that redirects to `/` |
