@@ -140,6 +140,11 @@ test("FlipClock Display route exposes the live Mac App Store listing", async ({p
         "href",
         "https://apps.apple.com/ca/app/flipclock-display/id6759590290?mt=12"
     )
+    await expect(page.getByRole("link", {name: "Project and screenshots"})).toHaveAttribute("href", "https://github.com/WenziLikes/FlipClock")
+    const preview = page.getByRole("region", {name: /forecast you can see/i})
+    await expect(preview.getByText(/not included in the current Mac App Store release/i)).toBeVisible()
+    await preview.getByRole("button", {name: "Snow"}).click()
+    await expect(preview.getByRole("img")).toHaveAttribute("alt", /Snow over the lake/)
     await expect(page.getByText(/Apple silicon · macOS 13 or later/i)).toBeVisible()
     await expect(page.getByText(/Mac App Store · 1\.2\.0/i)).toBeVisible()
     await expect(page.locator("time[datetime='2026-11-28']")).toHaveText("November 28, 2026 (UTC)")

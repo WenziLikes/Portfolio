@@ -6,6 +6,12 @@ Dates below refer to milestones on the portfolio's `main` branch. VM One and Fli
 
 Future releases should add an entry at the top and may use the [release notes template](./docs/release-notes-template.md) for verification and rollback detail.
 
+## 2026-12-23
+
+- Updated the FlipClock Display case study, project card and both formats of the resume. The released clock uses a 1.2.0 screenshot.
+- Added a separate WeatherKit prototype gallery with rain, sunset and snow, using demo forecasts. The three scenes use a [CC0 photograph by Cam Adams](https://commons.wikimedia.org/wiki/File%3ALake_along_jagged_mountains_%28Unsplash%29.jpg).
+- Identified the public FlipClock repository as project documentation and screenshots. Added mobile gallery coverage.
+
 ## 2026-12-15
 
 [`10263bd`](https://github.com/WenziLikes/Portfolio/commit/10263bd) and [`d1dffcd`](https://github.com/WenziLikes/Portfolio/commit/d1dffcd) were published on `main`.

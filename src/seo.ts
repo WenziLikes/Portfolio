@@ -93,7 +93,6 @@ const SOCIAL_PROFILE_URLS = SOCIAL_LINKS
 const AUDIENCE_TYPES = ["Recruiters and hiring managers", "Founders, product teams, and startups"] as const
 const MARKET_PAGE_PATH_SET = new Set<string>(MARKET_PAGE_PATHS)
 const PROGRAMMING_LANGUAGE_LABELS = new Set(["Java", "JavaScript", "TypeScript", "Rust"])
-const FLIP_CLOCK_PROJECT = PROJECTS_INFO.find((project) => project.title === FLIP_CLOCK_PRODUCT.name)
 
 const escapeXml = (value: string): string => value
     .replaceAll("&", "&amp;")
@@ -403,7 +402,7 @@ const getFlipClockSchema = (): SchemaNode => {
         ...getAppStoreSchema(FLIP_CLOCK_PRODUCT.productPath, FLIP_CLOCK_PRODUCT),
         applicationCategory: FLIP_CLOCK_PRODUCT.category,
         applicationSubCategory: "Productivity",
-        ...(FLIP_CLOCK_PROJECT?.repositoryUrl ? {codeRepository: FLIP_CLOCK_PROJECT.repositoryUrl} : {}),
+        subjectOf: { "@type": "WebPage", url: FLIP_CLOCK_PRODUCT.repositoryUrl },
         operatingSystem: FLIP_CLOCK_PRODUCT.minimumOsVersion,
     }
 }

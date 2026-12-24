@@ -148,5 +148,9 @@ test("refresh documentation screenshots", async ({browser}) => {
     await waitForUi(mobilePage)
     await captureScreenshot(mobilePage, "vm-one-mobile.png")
 
+    await mobilePage.goto("/flipclock")
+    await waitForUi(mobilePage)
+    await captureScreenshot(mobilePage, "flipclock-mobile.png")
+
     await mobilePage.context().close()
 })

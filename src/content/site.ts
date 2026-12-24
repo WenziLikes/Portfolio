@@ -349,10 +349,10 @@ export const RESUME_EXPERIENCE: ResumeExperienceItem[] = [
     },
     {
         bullets: [
-            "Built and published FlipClock Display for macOS with React, TypeScript, Tauri v2, and a Rust-backed desktop runtime.",
-            "Implemented a deterministic Canvas 2D rendering engine with live settings updates and stable runtime behavior without canvas re-mounts.",
-            "Added privacy-first optional weather, premium themes, multi-display support, night dimming, idle controls, and a dedicated settings window.",
-            "Shipped the production app through App Store Connect with StoreKit entitlements, release automation, support, privacy, and legal surfaces.",
+            "Published FlipClock Display on the Mac App Store using React, TypeScript, Tauri v2, Rust and Swift.",
+            "Built a Canvas 2D clock that applies layout and theme changes without restarting the animation.",
+            "Shipped scheduled launches, playback and call detection, OLED protection and local backgrounds. Integrated StoreKit and WeatherKit.",
+            "Prototyped a movable forecast panel and a mountain scene that adapts to daylight, rainfall and wind gusts.",
         ],
         link: {
             href: FLIP_CLOCK_PRODUCT.appStoreUrl,
@@ -588,7 +588,7 @@ export const ROUTE_META: Record<string, RouteMetaEntry> = {
         title: "VM One for iPhone and iPad | App Store",
     },
     "/flipclock": {
-        description: "Download FlipClock Display from the Mac App Store: a privacy-first fullscreen clock for macOS with polished themes, optional weather, and multi-display support.",
+        description: "Download FlipClock Display for Mac. Schedule a fullscreen clock, protect OLED displays and add optional local weather or custom backgrounds with Pro.",
         keywords: [
             "FlipClock Display",
             "macOS flip clock",
@@ -597,7 +597,7 @@ export const ROUTE_META: Record<string, RouteMetaEntry> = {
             "privacy-first weather clock",
         ],
         ogImageAlt: "FlipClock Display fullscreen clock preview",
-        ogImageHeight: 675,
+        ogImageHeight: 750,
         ogImagePath: flipClockPreview,
         ogImageWidth: 1200,
         ogType: "website",

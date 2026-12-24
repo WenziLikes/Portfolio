@@ -10,6 +10,7 @@ Use this checklist before every meaningful production deployment.
 - [ ] Confirm project descriptions, ordering, evidence, and every outbound link.
 - [ ] Confirm Canada, USA, and Europe pages match current positioning.
 - [ ] Confirm homepage, footer, route metadata, and resume tell the same professional story.
+- [ ] Check the three weather scenes on desktop and mobile. Keep the prototype label and demonstration data separate from the released app metadata.
 - [ ] Confirm FlipClock Display version, App Store URL, weather/location providers, privacy copy, and structured data match the current release.
 - [ ] Confirm VM One's version, release date, minimum iOS/iPadOS, and store URL match its App Store listing and `SoftwareApplication` metadata.
 - [ ] Confirm no temporary, generated test, or unrelated local files are included.

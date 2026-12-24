@@ -15,8 +15,8 @@ Use it for:
 
 | Field | Value |
 | --- | --- |
-| Last refreshed | 2026-12-15 (experience, projects, VM One, FlipClock Display, and resume) |
-| Source state | December captures were published with [the product-page update](https://github.com/WenziLikes/Portfolio/commit/d1dffcd) and show VM One 0.1.81 and FlipClock Display 1.2.0. The footer is from the [VM One portfolio update](https://github.com/WenziLikes/Portfolio/commit/10263bd). The homepage, privacy page, and menu captures are from the [November documentation update](https://github.com/WenziLikes/Portfolio/commit/f298767). |
+| Last refreshed | 2026-12-23 (FlipClock Display desktop and mobile), 2026-12-15 (experience, projects, VM One and resume) |
+| Source state | The new FlipClock captures show the 1.2.0 product page. Earlier December captures were published with [the product-page update](https://github.com/WenziLikes/Portfolio/commit/d1dffcd) and show VM One 0.1.81 and FlipClock Display 1.2.0. The footer is from the [VM One portfolio update](https://github.com/WenziLikes/Portfolio/commit/10263bd). The homepage, privacy page, and menu captures are from the [November documentation update](https://github.com/WenziLikes/Portfolio/commit/f298767). |
 | Capture command | `npm run docs:screenshots` |
 | Desktop viewport | 1280 × 800 |
 | Mobile viewport | 390 × 844 |
@@ -80,6 +80,10 @@ These screenshots document the captured portfolio UI. Use the [chat checks in th
 ### VM One product page
 
 ![VM One product page on mobile](./assets/vm-one-mobile.png)
+
+### FlipClock Display on mobile
+
+![FlipClock Display on a phone](./assets/flipclock-mobile.png)
 
 ## Maintenance
 

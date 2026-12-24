@@ -2,6 +2,9 @@ import React from "react"
 import {Link} from "react-router-dom"
 
 import flipClockPreview from "../../assets/img/projects/flip-clock-1200.png"
+import rain from "../../assets/img/projects/flipclock-rain.jpg"
+import dusk from "../../assets/img/projects/flipclock-dusk.jpg"
+import snow from "../../assets/img/projects/flipclock-snow.jpg"
 import flipClockIcon from "../../assets/img/projects/flipclock-icon.png"
 import {FLIP_CLOCK_PRODUCT} from "../../content/flipClock"
 import {ProductActions, ProductLinks, ProductPage, ProductRelease, ProductUpdates} from "../product/ProductPage"
@@ -44,6 +47,43 @@ const MailButton: React.FC<{email: string; label: string; subject: string}> = ({
     </a>
 )
 
+const scenes = [
+    {name: "Rain", image: rain, alt: "Rain falling over the lake in Banff with current conditions and a small flip clock"},
+    {name: "Sunset", image: dusk, alt: "Evening sunlight over the mountains behind the forecast panel"},
+    {name: "Snow", image: snow, alt: "Snow over the lake and a forecast panel showing the chance of snow"},
+]
+
+const WeatherPreview: React.FC = () => {
+    const [scene, setScene] = React.useState(scenes[0])
+    return (
+        <section className={styles.weatherPreview} aria-labelledby="weather-preview">
+            <div>
+                <p className={styles.eyebrow}>In development · WeatherKit</p>
+                <h2 id="weather-preview">A forecast you can see across the room</h2>
+                <p>I built a prototype that uses sunrise and sunset times to light a scene in Banff.
+                    Rainfall changes the density of the drops. Wind and gusts change their angle.</p>
+                <p>Move or resize the panel to see current conditions, hourly forecasts or the next five days.
+                    Optional sounds follow rain, wind and thunder.</p>
+                <small>Demo data. This view is not included in the current Mac App Store release.</small>
+            </div>
+            <figure>
+                <a href={scene.image} target="_blank" rel="noreferrer">
+                    <img loading="lazy" width="1280" height="720" src={scene.image} alt={scene.alt}/>
+                </a>
+                <figcaption>
+                    <div role="group" aria-label="Weather preview">
+                        {scenes.map(item => (
+                            <button key={item.name} type="button" aria-pressed={scene === item}
+                                    onClick={() => setScene(item)}>{item.name}</button>
+                        ))}
+                    </div>
+                    <small>Photo by Cam Adams · CC0</small>
+                </figcaption>
+            </figure>
+        </section>
+    )
+}
+
 export const FlipClockLandingPage: React.FC = () => (
     <ProductPage product={product}>
         <section className={styles.hero}>
@@ -51,8 +91,8 @@ export const FlipClockLandingPage: React.FC = () => (
                 <p className={styles.eyebrow}>A focused display for your Mac</p>
                 <h1>Time, weather, and atmosphere—without the noise.</h1>
                 <p className={styles.heroLead}>
-                    Open FlipClock Display fullscreen for free on your main display.
-                    Pro adds more themes, custom backgrounds, optional local weather, and secondary-display selection.
+                    Set a schedule for your fullscreen clock. It waits during calls, screen sharing and media playback.
+                    Pro adds local weather, custom backgrounds and a choice of display.
                 </p>
 
                 <ProductActions product={product}/>
@@ -70,7 +110,7 @@ export const FlipClockLandingPage: React.FC = () => (
                     src={flipClockPreview}
                     alt="FlipClock Display fullscreen clock preview"
                     width="1200"
-                    height="675"
+                    height="750"
                 />
                 <ProductRelease product={product} stack="React &middot; TypeScript &middot; Rust &middot; Tauri"/>
             </div>
@@ -101,9 +141,11 @@ export const FlipClockLandingPage: React.FC = () => (
             <li>With Pro, use a gradient, a local photo, or your Mac wallpaper as the clock background.</li>
         </ProductUpdates>
 
+        <WeatherPreview/>
+
         <ProductLinks product={product} title="Clear answers before you use the app.">
             <a href={FLIP_CLOCK_PRODUCT.repositoryUrl} target="_blank" rel="noreferrer noopener">
-                Source code
+                Project and screenshots
             </a>
         </ProductLinks>
     </ProductPage>
@@ -195,7 +237,7 @@ export const FlipClockPrivacyPage: React.FC = () => (
     <ProductPage product={product}>
         <article className={styles.document}>
             <DocumentHeader
-                eyebrow={`Privacy Policy · Updated ${LAST_UPDATED}`}
+                eyebrow={`Privacy Policy · Updated December 23, 2026`}
                 title="Privacy Policy for FlipClock Display"
                 lead="This policy applies specifically to the FlipClock Display macOS application. The core clock works locally; weather and location are optional."
             />
@@ -211,6 +253,10 @@ export const FlipClockPrivacyPage: React.FC = () => (
 
             <section className={styles.documentSection}>
                 <h2>1. Data processed on your Mac</h2>
+                <p>Smart exclusions check activity signals on your Mac to decide when to delay launch.
+                    FlipClock does not record your screen, camera or microphone or send these signals to a server.</p>
+                <p>In Custom background, choose Remove to clear the local copy. Resetting shared settings
+                    also removes it. Your original photo stays in place.</p>
                 <p>The app can store the following information locally on your Mac:</p>
                 <ul>
                     <li>Clock, theme, sound, display, idle-time, and accessibility preferences.</li>
@@ -219,6 +265,7 @@ export const FlipClockPrivacyPage: React.FC = () => (
                         exact latitude and longitude, depending on the mode you choose.
                     </li>
                     <li>Location save timestamps, cached Apple Weather responses, and cached city/region labels.</li>
+                    <li>A local copy of a photo or Mac wallpaper you select as the clock background.</li>
                     <li>App Store entitlement state needed to unlock Pro features.</li>
                 </ul>
                 <p>
