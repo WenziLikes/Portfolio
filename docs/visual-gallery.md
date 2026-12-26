@@ -1,5 +1,12 @@
 # Visual Gallery
 
+## December 26 · App screenshots inside the case studies
+
+- **VM One 0.1.82** · [Desktop](assets/vm-one-alerts-desktop.png) · [Phone](assets/vm-one-alerts-mobile.png). The first image shows passkey and email options. A simulated notification selects a fictional consultation in My schedule.
+- **FlipClock 1.1.0 preview** · [Desktop](assets/flipclock-devices-desktop.png) · [Phone](assets/flipclock-devices-mobile.png). The app images come from iPhone and iPad simulators. The portrait iPad has settings below the clock. The website still links to the Mac 1.2.0 release.
+
+Run `npm run docs:screenshots` to recapture the web layouts. The embedded app images are separate assets. Replace those from a verified application build when the interface changes.
+
 [← Back to documentation hub](./README.md)
 
 This gallery contains dated repository snapshots across desktop, mobile, theme, content, and legal surfaces. The images support release review and visual comparison; they are not continuous proof of the currently deployed site's state.

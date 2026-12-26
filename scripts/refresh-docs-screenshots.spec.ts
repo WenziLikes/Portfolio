@@ -92,6 +92,9 @@ test("refresh documentation screenshots", async ({browser}) => {
     await captureScreenshot(desktopDarkPage, "vm-one-desktop.png")
     await desktopDarkPage.getByRole("heading", {name: /new in 0\.1\.82/i}).evaluate((heading) => heading.closest("section")?.scrollIntoView({block: "center", behavior: "instant"}))
     await captureScreenshot(desktopDarkPage, "vm-one-updates-desktop.png")
+    await desktopDarkPage.locator("#studio-alerts").evaluate((node) => node.scrollIntoView({block: "center", behavior: "instant"}))
+    await desktopDarkPage.locator("#studio-alerts img").evaluateAll((imgs) => Promise.all(imgs.map((img) => (img as HTMLImageElement).decode())))
+    await captureScreenshot(desktopDarkPage, "vm-one-alerts-desktop.png")
 
     await desktopDarkPage.goto("/privacy")
     await waitForUi(desktopDarkPage)
@@ -102,6 +105,9 @@ test("refresh documentation screenshots", async ({browser}) => {
     await captureScreenshot(desktopDarkPage, "flipclock-desktop.png")
     await desktopDarkPage.locator("#weather-preview").evaluate((heading) => heading.closest("section")?.scrollIntoView({block: "center", behavior: "instant"}))
     await captureScreenshot(desktopDarkPage, "flipclock-preview-desktop.png")
+    await desktopDarkPage.locator("#mobile-preview").evaluate((node) => node.scrollIntoView({block: "center", behavior: "instant"}))
+    await desktopDarkPage.locator("#mobile-preview img").evaluateAll((imgs) => Promise.all(imgs.map((img) => (img as HTMLImageElement).decode())))
+    await captureScreenshot(desktopDarkPage, "flipclock-devices-desktop.png")
 
     await desktopDarkPage.goto("/resume")
     await waitForUi(desktopDarkPage)
@@ -157,12 +163,18 @@ test("refresh documentation screenshots", async ({browser}) => {
     await captureScreenshot(mobilePage, "vm-one-mobile.png")
     await mobilePage.getByRole("heading", {name: /new in 0\.1\.82/i}).evaluate((heading) => heading.closest("section")?.scrollIntoView({block: "start", behavior: "instant"}))
     await captureScreenshot(mobilePage, "vm-one-updates-mobile.png")
+    await mobilePage.locator("#studio-alerts").evaluate((node) => node.scrollIntoView({block: "center", behavior: "instant"}))
+    await mobilePage.locator("#studio-alerts img").evaluateAll((imgs) => Promise.all(imgs.map((img) => (img as HTMLImageElement).decode())))
+    await captureScreenshot(mobilePage, "vm-one-alerts-mobile.png")
 
     await mobilePage.goto("/flipclock")
     await waitForUi(mobilePage)
     await captureScreenshot(mobilePage, "flipclock-mobile.png")
     await mobilePage.locator("#weather-preview").evaluate((heading) => heading.closest("section")?.scrollIntoView({block: "start", behavior: "instant"}))
     await captureScreenshot(mobilePage, "flipclock-preview-mobile.png")
+    await mobilePage.locator("#mobile-preview").evaluate((node) => node.scrollIntoView({block: "center", behavior: "instant"}))
+    await mobilePage.locator("#mobile-preview img").evaluateAll((imgs) => Promise.all(imgs.map((img) => (img as HTMLImageElement).decode())))
+    await captureScreenshot(mobilePage, "flipclock-devices-mobile.png")
 
     await mobilePage.context().close()
 })

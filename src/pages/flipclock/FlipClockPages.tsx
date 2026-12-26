@@ -1,3 +1,5 @@
+import phoneShot from "../../assets/img/projects/flipclock-iphone.webp"
+import tabletShot from "../../assets/img/projects/flipclock-ipad.webp"
 import React from "react"
 import {Link} from "react-router-dom"
 
@@ -146,9 +148,20 @@ export const FlipClockLandingPage: React.FC = () => (
 
         <WeatherPreview/>
 
-        <section className={styles.documentSection}>
+        <section id="mobile-preview" className={styles.mobilePreview}>
             <h2>iPhone and iPad · Preview</h2>
-            <p>Version 1.1 for iOS and iPadOS 18 or later is in preview. On iPad, resize the window to move settings beside or below the clock. Add a Home Screen widget on iPad or use StandBy on iPhone.</p>
+            <p>Version 1.1.0 for iOS and iPadOS 18 or later is in preview. On iPad, resize the window to move settings beside or below the clock. Add a Home Screen widget on iPad or use StandBy on iPhone.</p>
+            <div className={styles.devicePair}>
+                <figure>
+                    <a href={phoneShot}><img loading="lazy" src={phoneShot} width="1320" height="2868" alt="Clock appearance controls below the iPhone clock"/></a>
+                    <figcaption>iPhone · Clock settings</figcaption>
+                </figure>
+                <figure className={styles.tablet}>
+                    <a href={tabletShot}><img loading="lazy" src={tabletShot} width="2064" height="2752" alt="iPad in portrait orientation with the settings panel below the clock"/></a>
+                    <figcaption>iPad · Portrait layout</figcaption>
+                </figure>
+            </div>
+            <p>Simulator screenshots from the mobile preview. The store link above opens the Mac version.</p>
         </section>
         <ProductLinks product={product} title="Clear answers before you use the app.">
             <a href={FLIP_CLOCK_PRODUCT.repositoryUrl} target="_blank" rel="noreferrer noopener">
@@ -199,7 +212,7 @@ export const FlipClockSupportPage: React.FC = () => (
                 <div className={styles.supportGrid}>
                     <div>
                         <h3>Set up sync in 1.4</h3>
-                        <p><a href={syncPreview} target="_blank" rel="noreferrer">View General with iCloud enabled</a></p>
+                        <p><a href={syncPreview} target="_blank" rel="noreferrer">View General with iCloud enabled (simulated sync)</a></p>
                         <p>Use the same Apple Account and enable iCloud Keychain on both compatible devices. In Settings → General, select the iCloud row below Language on the device whose settings you want to share, then on the second device. Change Date size to check both directions. The active app checks every second. Delivery depends on iCloud.</p>
                     </div>
                     <div>
@@ -477,6 +490,7 @@ export const FlipClockTermsPage: React.FC = () => (
             />
 
             <section className={styles.documentSection}>
+                <p>These terms cover the Mac release. For the iPhone and iPad preview, see <Link to="/flipclock/support#iphone">mobile help</Link> and <Link to="/flipclock/privacy#iphone">privacy controls</Link>.</p>
                 <h2>1. Agreement and license</h2>
                 <p>
                     By downloading or using FlipClock Display, you agree to these terms. You receive

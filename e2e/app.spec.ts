@@ -117,7 +117,8 @@ test("VM One case study shows web and mobile screens without signing in", async 
     await expect(page.getByRole("link", {name: /all projects/i})).toHaveAttribute("href", "/projects")
 
     const screens = page.locator("article img")
-    await expect(screens).toHaveCount(4)
+    await expect(screens).toHaveCount(6)
+    await expect(page.locator("#studio-alerts img")).toHaveCount(2)
     for (const screen of await screens.all()) {
         await screen.scrollIntoViewIfNeeded()
         await expect.poll(() => screen.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
@@ -396,4 +397,16 @@ test("desktop sections and footer stay inside the viewport with the sidebar open
     expect(resumeSheetBox).not.toBeNull()
     expect(resumeSheetBox!.x).toBeGreaterThanOrEqual(0)
     expect(resumeSheetBox!.x + resumeSheetBox!.width).toBeLessThanOrEqual(viewport!.width + 1)
+})
+
+test("FlipClock mobile preview shows both layouts and identifies simulated sync", async ({page}) => {
+    await page.goto("/flipclock")
+    const devices = page.locator("#mobile-preview img")
+    await expect(devices).toHaveCount(2)
+    for (const device of await devices.all()) {
+        await device.scrollIntoViewIfNeeded()
+        await expect.poll(() => device.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+    }
+    await page.goto("/flipclock/support")
+    await expect(page.getByRole("link", {name: /simulated sync/i})).toBeVisible()
 })

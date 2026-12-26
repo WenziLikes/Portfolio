@@ -1,3 +1,5 @@
+import signIn from "../../assets/img/projects/vm-one-passkey.webp"
+import alertExample from "../../assets/img/projects/vm-one-alert.webp"
 import React from "react"
 import {Link} from "react-router-dom"
 import booking from "../../assets/img/projects/vm-one-booking.webp"
@@ -93,7 +95,8 @@ const VmOnePage: React.FC = () => (
                     the studio record and recheck availability before saving each booking. A concurrency test verifies
                     that only one request gets the last spot.
                 </p>
-                <h3>Signing in and finding the right appointment</h3>
+                <section id="studio-alerts" aria-labelledby="studio-alerts-title">
+                <h3 id="studio-alerts-title">Signing in and finding the right appointment</h3>
                 <p>
                     I added WebAuthn passkeys to the studio workspace. On the web and supported iPhones and iPads, team members can use a
                     passkey or request an email code. A passkey belongs to the person across all their studios.
@@ -102,6 +105,18 @@ const VmOnePage: React.FC = () => (
                     Tapping an assigned booking alert opens the day of the visit in the studio’s time zone and highlights the appointment.
                     Owners and managers can open the booking directly.
                 </p>
+                <div className={styles.devicePair}>
+                    <figure>
+                        <a href={signIn}><img src={signIn} width="1320" height="2868" loading="lazy" alt="Enlarge the iPhone screen showing passkey and email options"/></a>
+                        <figcaption>Sign in to your studio</figcaption>
+                    </figure>
+                    <figure>
+                        <a href={alertExample}><img src={alertExample} width="1320" height="2868" loading="lazy" alt="My schedule with the assigned consultation outlined"/></a>
+                        <figcaption>Find the assigned visit</figcaption>
+                    </figure>
+                </div>
+                <p>iPhone simulator · Version 0.1.82. A sample booking shows the selection after a simulated alert.</p>
+                </section>
                 <div className={styles.actionRow}>
                     <Link className={styles.secondaryAction} to="/projects">&larr; All projects</Link>
                     <a className={styles.secondaryAction} href={product.studioUrl} target="_blank" rel="noreferrer noopener">

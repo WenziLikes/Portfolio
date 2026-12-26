@@ -8,6 +8,9 @@ Future releases should add an entry at the top and may use the [release notes te
 
 ## 2026-12-26
 
+- Added iPhone sign-in and schedule examples to VM One and iPhone and iPad previews to FlipClock. Added repeatable desktop and phone captures and tests for both galleries.
+- Identified the simulated iCloud connection and linked the Mac terms to mobile help and privacy controls.
+
 - Refreshed the VM One case, Projects, metadata and tests for the December 24 release of 0.1.82 (152). Specialists can open assigned visits from alerts and use passkeys or email codes on supported devices.
 - Added iPhone and iPad help and privacy sections for the FlipClock preview. Documented local widget storage, optional iCloud sync and removal controls. Updated desktop and mobile screenshots using local builds.
 
