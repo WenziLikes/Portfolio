@@ -107,13 +107,13 @@ test("VM One case study shows web and mobile screens without signing in", async 
         "href",
         "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
     )
-    await expect(page.getByText(/App Store · 0\.1\.81/)).toBeVisible()
-    await expect(page.locator("time[datetime='2026-12-14']")).toHaveText("December 14, 2026 (UTC)")
-    await expect(page.getByRole("heading", {name: /new in 0\.1\.81/i})).toBeVisible()
+    await expect(page.getByText(/App Store · 0\.1\.82/)).toBeVisible()
+    await expect(page.locator("time[datetime='2026-12-24']")).toHaveText("December 24, 2026 (UTC)")
+    await expect(page.getByRole("heading", {name: /new in 0\.1\.82/i})).toBeVisible()
     await expect(page.getByRole("link", {name: "Download on the App Store"})).toHaveAttribute("href", VM_ONE_STORE_URL)
     await expect(page.getByRole("link", {name: /studio sign-in/i})).toHaveAttribute("href", "https://booking.vmnorth.com/login")
     await expect(page.getByText(/I added WebAuthn passkeys/)).toBeVisible()
-    await expect(page.getByText(/For the next iOS update/)).toBeVisible()
+    await expect(page.getByText(/Tapping an assigned booking alert/)).toBeVisible()
     await expect(page.getByRole("link", {name: /all projects/i})).toHaveAttribute("href", "/projects")
 
     const screens = page.locator("article img")

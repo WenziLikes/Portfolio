@@ -90,6 +90,8 @@ test("refresh documentation screenshots", async ({browser}) => {
     await desktopDarkPage.goto("/vm-one")
     await waitForUi(desktopDarkPage)
     await captureScreenshot(desktopDarkPage, "vm-one-desktop.png")
+    await desktopDarkPage.getByRole("heading", {name: /new in 0\.1\.82/i}).evaluate((heading) => heading.closest("section")?.scrollIntoView({block: "center", behavior: "instant"}))
+    await captureScreenshot(desktopDarkPage, "vm-one-updates-desktop.png")
 
     await desktopDarkPage.goto("/privacy")
     await waitForUi(desktopDarkPage)
@@ -98,6 +100,12 @@ test("refresh documentation screenshots", async ({browser}) => {
     await desktopDarkPage.goto("/flipclock")
     await waitForUi(desktopDarkPage)
     await captureScreenshot(desktopDarkPage, "flipclock-desktop.png")
+    await desktopDarkPage.locator("#weather-preview").evaluate((heading) => heading.closest("section")?.scrollIntoView({block: "center", behavior: "instant"}))
+    await captureScreenshot(desktopDarkPage, "flipclock-preview-desktop.png")
+
+    await desktopDarkPage.goto("/resume")
+    await waitForUi(desktopDarkPage)
+    await captureScreenshot(desktopDarkPage, "resume-desktop.png")
 
     await desktopDarkPage.context().close()
 
@@ -147,10 +155,14 @@ test("refresh documentation screenshots", async ({browser}) => {
     await mobilePage.goto("/vm-one")
     await waitForUi(mobilePage)
     await captureScreenshot(mobilePage, "vm-one-mobile.png")
+    await mobilePage.getByRole("heading", {name: /new in 0\.1\.82/i}).evaluate((heading) => heading.closest("section")?.scrollIntoView({block: "start", behavior: "instant"}))
+    await captureScreenshot(mobilePage, "vm-one-updates-mobile.png")
 
     await mobilePage.goto("/flipclock")
     await waitForUi(mobilePage)
     await captureScreenshot(mobilePage, "flipclock-mobile.png")
+    await mobilePage.locator("#weather-preview").evaluate((heading) => heading.closest("section")?.scrollIntoView({block: "start", behavior: "instant"}))
+    await captureScreenshot(mobilePage, "flipclock-preview-mobile.png")
 
     await mobilePage.context().close()
 })

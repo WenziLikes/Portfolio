@@ -305,7 +305,7 @@ export const RESUME_EXPERIENCE: ResumeExperienceItem[] = [
     {
         bullets: [
             "Published VM One for iPhone and iPad on the App Store using React Native, Expo and TypeScript.",
-            "Built a Next.js booking calendar for 12 industries with WebAuthn passkeys and email sign-in.",
+            "Built booking for 12 industries with passkeys and email codes on web, iPhone and iPad.",
             "Prevented double bookings with PostgreSQL row locks and tested concurrent requests for the last slot.",
             "Routed push alerts to each specialist’s schedule and matched cancellations to waitlisted clients.",
         ],
@@ -352,7 +352,7 @@ export const RESUME_EXPERIENCE: ResumeExperienceItem[] = [
             "Published FlipClock Display on the Mac App Store using React, TypeScript, Tauri v2, Rust and Swift.",
             "Built a Canvas 2D clock that applies layout and theme changes without restarting the animation.",
             "Shipped scheduled launches, playback and call detection, OLED protection and local backgrounds. Integrated StoreKit and WeatherKit.",
-            "Prototyped a movable forecast panel and a mountain scene that adapts to daylight, rainfall and wind gusts.",
+            "Built a movable forecast panel with animated weather and two-way sync for 11 display settings via iCloud Keychain.",
         ],
         link: {
             href: FLIP_CLOCK_PRODUCT.appStoreUrl,
@@ -577,7 +577,7 @@ export const ROUTE_META: Record<string, RouteMetaEntry> = {
         title: SITE_META.title,
     },
     [VM_ONE.path]: {
-        description: "Download VM One for iPhone and iPad on the App Store. Explore online booking, waitlists and studio calendars with passkey sign-in on the web.",
+        description: "Download VM One for iPhone and iPad on the App Store. Book appointments, sign in with a passkey or email code and open assigned visits from alerts.",
         keywords: ["VM One", "App Store", "iPhone", "iPad", "online booking platform", "Next.js", "React Native", "PostgreSQL"],
         ogImageAlt: VM_ONE.preview.alt,
         ogImageHeight: VM_ONE.preview.height,
@@ -605,11 +605,11 @@ export const ROUTE_META: Record<string, RouteMetaEntry> = {
         title: "FlipClock Display for macOS | Mac App Store",
     },
     "/flipclock/privacy": {
-        description: "Privacy Policy for FlipClock Display, including optional location, weather providers, IP and request data, retention, controls, and local deletion.",
+        description: "FlipClock Display privacy on Mac, iPhone and iPad, including location, Apple Weather, optional iCloud sync, widget storage and local data removal.",
         keywords: [
             "FlipClock Display privacy",
             "FlipClock privacy policy",
-            "macOS location privacy",
+            "location and iCloud privacy on Mac, iPhone and iPad",
             "weather data privacy",
         ],
         ogType: "website",
@@ -618,11 +618,11 @@ export const ROUTE_META: Record<string, RouteMetaEntry> = {
         title: "Privacy Policy | FlipClock Display",
     },
     "/flipclock/support": {
-        description: "Official support and contact information for the FlipClock Display macOS app.",
+        description: "Get help with FlipClock Display for Mac and the iPhone and iPad preview. Find setup, weather, iCloud sync and purchase guidance.",
         keywords: [
             "FlipClock Display support",
             "FlipClock support email",
-            "macOS clock help",
+            "Mac, iPhone and iPad clock help",
         ],
         ogType: "website",
         path: "/flipclock/support",

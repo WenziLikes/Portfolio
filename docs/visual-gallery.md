@@ -11,12 +11,16 @@ Use it for:
 - design comparisons
 - content verification
 
+[Desktop résumé](./assets/resume-desktop.png) · [Current PDF](../public/documents/viacheslav-murakhin-resume.pdf)
+
+[What’s new in VM One 0.1.82 on desktop](./assets/vm-one-updates-desktop.png) · [Mobile](./assets/vm-one-updates-mobile.png)
+
 ## Refresh Metadata
 
 | Field | Value |
 | --- | --- |
-| Last refreshed | 2026-12-23 (experience, projects, VM One, resume and FlipClock Display) |
-| Source state | The VM One captures show the published 0.1.81 listing alongside the updated project and resume. FlipClock Display shows 1.2.0. The footer is from the [VM One portfolio update](https://github.com/WenziLikes/Portfolio/commit/10263bd). The homepage, privacy page, and menu captures are from the [November documentation update](https://github.com/WenziLikes/Portfolio/commit/f298767). |
+| Last refreshed | 2026-12-26 · VM One case, Projects, FlipClock Display and résumé |
+| Source state | VM One 0.1.82 (152) was released on December 24. FlipClock Display is available at 1.2.0 on Mac. The expanded Pro forecast is a 1.4.0 preview. FlipClock 1.1 for iPhone and iPad is also in preview. The experience view dates from December 23. Earlier home, footer and navigation captures are retained for comparison. |
 | Capture command | `npm run docs:screenshots` |
 | Desktop viewport | 1280 × 800 |
 | Mobile viewport | 390 × 844 |
@@ -59,6 +63,8 @@ These screenshots document the captured portfolio UI. Use the [chat checks in th
 
 ![FlipClock Display product page](./assets/flipclock-desktop.png)
 
+[See the expanded Pro forecast on desktop](./assets/flipclock-preview-desktop.png)
+
 ## Mobile
 
 ### Homepage hero
@@ -84,6 +90,8 @@ These screenshots document the captured portfolio UI. Use the [chat checks in th
 ### FlipClock Display on mobile
 
 ![FlipClock Display on a phone](./assets/flipclock-mobile.png)
+
+[See the expanded Pro forecast on mobile](./assets/flipclock-preview-mobile.png)
 
 ## Maintenance
 

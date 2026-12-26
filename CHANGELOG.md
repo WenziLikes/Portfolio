@@ -6,6 +6,14 @@ Dates below refer to milestones on the portfolio's `main` branch. VM One and Fli
 
 Future releases should add an entry at the top and may use the [release notes template](./docs/release-notes-template.md) for verification and rollback detail.
 
+## 2026-12-26
+
+- Refreshed the VM One case, Projects, metadata and tests for the December 24 release of 0.1.82 (152). Specialists can open assigned visits from alerts and use passkeys or email codes on supported devices.
+- Added iPhone and iPad help and privacy sections for the FlipClock preview. Documented local widget storage, optional iCloud sync and removal controls. Updated desktop and mobile screenshots using local builds.
+
+- Updated the FlipClock case study, project card, gallery and both résumé formats to cover the Mac 1.4.0 preview. The download still points to version 1.2.0.
+- Added iCloud setup and privacy guidance. Sync for 11 display settings is optional and free. The expanded WeatherKit forecast requires Pro.
+
 ## 2026-12-23
 
 - Updated the VM One case study, project cards and web and PDF resumes with passkey sign-in and specialist alerts. The store version still reflects Apple’s public listing.

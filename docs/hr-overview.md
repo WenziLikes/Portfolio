@@ -32,9 +32,9 @@ Use it when reviewing the repository for hiring, screening, interview preparatio
 
 | Project | Focus | What it proves |
 | --- | --- | --- |
-| [VM One](https://viacheslavmurakhin.com/vm-one) | Next.js, React Native, Expo, TypeScript, PostgreSQL | Shipped iPhone and iPad app, web and mobile booking for 12 service industries, concurrent booking protection, WebAuthn and role-specific alerts |
+| [VM One](https://viacheslavmurakhin.com/vm-one) | Next.js, React Native, Expo, TypeScript, PostgreSQL | Released 0.1.82 for iPhone and iPad with passkey sign-in, email codes and alerts that highlight the assigned visit. PostgreSQL prevents double bookings across 12 service industries. |
 | VM North | React 19, TypeScript, Node.js, PostgreSQL, SSE, WebAuthn, Docker | Multilingual product-platform delivery, real-time visitor chat, project intake, passkey-first administration, and production operations |
-| FlipClock Display | React, TypeScript, Tauri, Rust, Canvas 2D | [Mac App Store release and WeatherKit prototype](https://viacheslavmurakhin.com/flipclock) with scheduled launch, OLED protection and a separate interactive forecast preview |
+| FlipClock Display | React, TypeScript, Tauri, Rust, Canvas 2D | [Mac App Store 1.2.0](https://viacheslavmurakhin.com/flipclock) with scheduled launch and OLED protection. The [1.4.0 preview](./visual-gallery.md#flipclock-display-product-page) adds free iCloud Keychain sync for 11 settings and an expanded Pro forecast. Version 1.1.0 for iPhone and iPad is in preview. |
 | CRM Dashboard | React, TypeScript, Spring Boot | Internal tooling, admin UX, reporting flows, and maintainable operations interfaces |
 | E42 Store | React, TypeScript, Java, Spring Boot | Full-stack commerce delivery, auth, catalog, cart, checkout, and backend integration |
 | Portfolio | React, TypeScript, Vite, Playwright, Vitest | Personal branding, SEO, responsive design, release readiness, and documentation quality |

@@ -36,6 +36,8 @@ describe("privacy disclosures", () => {
         expect(screen.getByText(/not active in the Mac App Store version/i)).toBeInTheDocument()
         expect(screen.getByText(/Forecasts refresh every 30 or 60 minutes/i)).toBeInTheDocument()
         expect(screen.getByText(/Turn Use saved location off in Weather settings/i)).toBeInTheDocument()
+        expect(screen.getByRole("heading", {name: /Optional iCloud Keychain sync/i})).toBeInTheDocument()
+        expect(screen.getByText(/shared item remains in iCloud Keychain/i)).toBeInTheDocument()
         expect(screen.queryByText(/Nominatim/i)).not.toBeInTheDocument()
     })
 })

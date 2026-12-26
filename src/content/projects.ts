@@ -50,10 +50,10 @@ export interface CardInfo {
 export const PROJECTS_INFO: CardInfo[] = [
     {
         actions: [{href: VM_ONE.appStoreUrl, label: "App Store"}],
-        description: "Clients book on iPhone, iPad or the web. Studio teams share a calendar and can sign in on the web with a passkey.",
+        description: "Clients book on iPhone, iPad or the web. Staff use a passkey or an email code. Alerts open the assigned appointment in the specialist’s schedule.",
         eyebrow: "Shipped iOS app",
         featuredActionLabel: "View on App Store",
-        featuredDescription: "Clients book on iPhone, iPad or the web. Studio teams can sign in with a passkey on the web and offer cancelled slots to clients on the waitlist.",
+        featuredDescription: "Clients book on iPhone, iPad or the web. Staff use a passkey or an email code. Alerts open the assigned appointment in the specialist’s schedule.",
         id: 6,
         image: {
             ...VM_ONE.preview,
@@ -188,10 +188,10 @@ export const PROJECTS_INFO: CardInfo[] = [
                 label: "Mac App Store",
             },
         ],
-        description: "A fullscreen Mac clock that opens on a schedule and waits during calls or playback. Includes OLED protection and optional WeatherKit forecasts.",
+        description: "A fullscreen Mac clock that opens on a schedule and waits during calls or playback. Includes OLED protection and optional WeatherKit forecasts. The 1.4 preview adds iCloud Keychain sync.",
         eyebrow: "Shipped Mac app",
         featuredActionLabel: "View on Mac App Store",
-        featuredDescription: "Schedule a fullscreen clock and protect OLED displays with pixel shifting. Pro adds local backgrounds, weather and a second display.",
+        featuredDescription: "Schedule a fullscreen clock and protect OLED displays with pixel shifting. Pro adds local backgrounds, weather and a second display. The 1.4 preview adds optional settings sync.",
         id: 4,
         image: {
             alt: "FlipClock Display fullscreen clock preview",

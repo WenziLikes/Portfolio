@@ -75,9 +75,9 @@ describe("seo configuration", () => {
         expect(findSchemaByType(schemas, "WebPage")?.mainEntity).toEqual({"@id": `${meta.canonicalUrl}#software`})
         expect(findSchemaByType(schemas, "SoftwareApplication")).toMatchObject({
             name: "VM One",
-            dateModified: "2026-12-14",
+            dateModified: "2026-12-24",
             datePublished: "2026-12-05",
-            softwareVersion: "0.1.81",
+            softwareVersion: "0.1.82",
             operatingSystem: ["iOS 16.4 or later", "iPadOS 16.4 or later"],
             identifier: [
                 expect.objectContaining({name: "Bundle ID", value: "com.vmurakhin.vmone"}),

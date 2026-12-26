@@ -2,6 +2,7 @@ import React from "react"
 import {Link} from "react-router-dom"
 
 import flipClockPreview from "../../assets/img/projects/flip-clock-1200.png"
+import syncPreview from "../../assets/img/projects/flipclock-sync.jpg"
 import rain from "../../assets/img/projects/flipclock-rain.jpg"
 import dusk from "../../assets/img/projects/flipclock-dusk.jpg"
 import snow from "../../assets/img/projects/flipclock-snow.jpg"
@@ -58,12 +59,14 @@ const WeatherPreview: React.FC = () => {
     return (
         <section className={styles.weatherPreview} aria-labelledby="weather-preview">
             <div>
-                <p className={styles.eyebrow}>In development · WeatherKit</p>
+                <p className={styles.eyebrow}>Mac 1.4 preview · Pro weather</p>
                 <h2 id="weather-preview">A forecast you can see across the room</h2>
-                <p>I built a prototype that uses sunrise and sunset times to light a scene in Banff.
+                <p>I used sunrise and sunset times to light a scene in Banff.
                     Rainfall changes the density of the drops. Wind and gusts change their angle.</p>
                 <p>Move or resize the panel to see current conditions, hourly forecasts or the next five days.
                     Optional sounds follow rain, wind and thunder.</p>
+                <p>In 1.4, the redesigned Settings window lets you collapse the sidebar, adjust the glass tint and preview the clock or weather. Free iCloud Keychain sync shares 11 display preferences. The Mac App Store currently offers 1.2.0.</p>
+                <p><Link to="/flipclock/support">Set up sync in 1.4 →</Link></p>
                 <small>Demo data. This view is not included in the current Mac App Store release.</small>
             </div>
             <figure>
@@ -143,6 +146,10 @@ export const FlipClockLandingPage: React.FC = () => (
 
         <WeatherPreview/>
 
+        <section className={styles.documentSection}>
+            <h2>iPhone and iPad · Preview</h2>
+            <p>Version 1.1 for iOS and iPadOS 18 or later is in preview. On iPad, resize the window to move settings beside or below the clock. Add a Home Screen widget on iPad or use StandBy on iPhone.</p>
+        </section>
         <ProductLinks product={product} title="Clear answers before you use the app.">
             <a href={FLIP_CLOCK_PRODUCT.repositoryUrl} target="_blank" rel="noreferrer noopener">
                 Project and screenshots
@@ -166,7 +173,7 @@ export const FlipClockSupportPage: React.FC = () => (
                     <a className={styles.emailAddress} href={`mailto:${SUPPORT_EMAIL}`}>
                         {SUPPORT_EMAIL}
                     </a>
-                    <p>Support for FlipClock Display is handled through the VM North custom-domain mailbox.</p>
+                    <p>For Mac, iPhone and iPad questions, contact VM North.</p>
                 </div>
                 <MailButton
                     email={SUPPORT_EMAIL}
@@ -178,9 +185,9 @@ export const FlipClockSupportPage: React.FC = () => (
             <section className={styles.documentSection}>
                 <h2>What to include</h2>
                 <ul>
-                    <li>FlipClock Display version, shown in Settings → About / Links.</li>
-                    <li>Your macOS version and Mac model.</li>
-                    <li>What you expected, what happened, and steps that reproduce the issue.</li>
+                    <li>Your FlipClock Display version. On Mac, see Settings → About / Links.</li>
+                    <li>Your device model and version of macOS, iOS or iPadOS.</li>
+                    <li>Steps to reproduce the issue. On iPhone or iPad, include the screen orientation and whether you were using the app, a widget or StandBy.</li>
                     <li>A screenshot if it helps. Please remove personal or sensitive information first.</li>
                     <li>For purchase issues, never send passwords or full payment-card details.</li>
                 </ul>
@@ -188,7 +195,17 @@ export const FlipClockSupportPage: React.FC = () => (
 
             <section className={styles.documentSection}>
                 <h2>Quick checks</h2>
+                <p>The Mac 1.4 preview includes free sync for 11 display settings and an expanded Pro forecast.</p>
                 <div className={styles.supportGrid}>
+                    <div>
+                        <h3>Set up sync in 1.4</h3>
+                        <p><a href={syncPreview} target="_blank" rel="noreferrer">View General with iCloud enabled</a></p>
+                        <p>Use the same Apple Account and enable iCloud Keychain on both compatible devices. In Settings → General, select the iCloud row below Language on the device whose settings you want to share, then on the second device. Change Date size to check both directions. The active app checks every second. Delivery depends on iCloud.</p>
+                    </div>
+                    <div>
+                        <h3>Weather and sound in 1.4 · Pro</h3>
+                        <p>Double-click the forecast to see the lake in Banff. Switch between Now, Hourly and 5 days. Drag the panel or resize it from a corner. Double-click the small clock to return. Weather sounds start off. In Weather you can preview rain, wind and thunder and set a separate volume.</p>
+                    </div>
                     <div>
                         <h3>Weather or location</h3>
                         <p>
@@ -221,6 +238,12 @@ export const FlipClockSupportPage: React.FC = () => (
                 </div>
             </section>
 
+            <section className={styles.documentSection} id="iphone">
+                <h2>iPhone and iPad · Preview</h2>
+                <p>On iPadOS 18 or later, resize the window to place settings alongside the clock. Add the FlipClock widget to the Home Screen.</p>
+                <p>On iPhone with iOS 18 or later, tap the clock to show controls. Turn the phone sideways for desk mode. For StandBy, charge the locked phone in landscape and add the widget. Open Weather in the app to refresh the forecast. In General, use Restore Purchases with the Apple Account used for the purchase.</p>
+            </section>
+
             <section className={styles.documentSection}>
                 <h2>Privacy and legal questions</h2>
                 <p>
@@ -237,9 +260,9 @@ export const FlipClockPrivacyPage: React.FC = () => (
     <ProductPage product={product}>
         <article className={styles.document}>
             <DocumentHeader
-                eyebrow={`Privacy Policy · Updated December 23, 2026`}
+                eyebrow={`Privacy Policy · Updated December 26, 2026`}
                 title="Privacy Policy for FlipClock Display"
-                lead="This policy applies specifically to the FlipClock Display macOS application. The core clock works locally; weather and location are optional."
+                lead="This policy covers FlipClock Display for Mac. The iPhone and iPad preview has a separate section below. Weather and location are optional."
             />
 
             <section className={styles.callout}>
@@ -251,6 +274,18 @@ export const FlipClockPrivacyPage: React.FC = () => (
                 </p>
             </section>
 
+            <section className={styles.documentSection}>
+                <h2>Optional iCloud Keychain sync · 1.4 preview</h2>
+                <p>Sync is off by default. Your Apple Account can share 11 settings across compatible devices. They cover the clock format, seconds, theme, date and weekday display, date format, size and position, OLED pixel shift, temperature units and colored weather icons. Photos, location, city name, forecasts, sounds and purchases stay out of this exchange.</p>
+                <p>FlipClock uses a local copy of the previous settings to merge changes. Turn off sync under General on each device to clear that copy and stop exchanges. The shared item remains in iCloud Keychain. The developer cannot access it.</p>
+            </section>
+
+            <section className={styles.documentSection} id="iphone">
+                <h2>iPhone and iPad · Preview</h2>
+                <p>Photos stay on the device. If you enable weather, the app uses the location you choose to request a forecast from Apple. Widgets read a local snapshot. The optional iCloud Keychain exchange covers the same 11 preferences listed above. It excludes photos, location, forecasts and purchases. Turn off sync in General and manage location permission in iOS Settings.</p>
+                <p>The app and widget share a local Keychain entry on your device. It can include the clock format, language, date colors, city, temperature unit and forecast. Coordinates stay out of the widget. Removing the saved location or disabling weather clears the widget’s weather data.</p>
+                <p>Remove a custom background to clear its local copy. Your original photo stays in Photos. Purchase and restore requests go through Apple. Syncing display settings does not transfer a purchase.</p>
+            </section>
             <section className={styles.documentSection}>
                 <h2>1. Data processed on your Mac</h2>
                 <p>Smart exclusions check activity signals on your Mac to decide when to delay launch.

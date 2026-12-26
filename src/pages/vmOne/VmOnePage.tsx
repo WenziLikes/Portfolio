@@ -67,10 +67,8 @@ const VmOnePage: React.FC = () => (
             </section>
 
             <ProductUpdates product={product}>
-                <li>Browse nearby studios by category and compare available appointment times.</li>
-                <li>Recover appointment links on a new device with the email you used to book.</li>
-                <li>Studios can schedule repeat visits, offer packages and set follow-up rules.</li>
-                <li>Studios that accept online deposits can request one for eligible bookings.</li>
+                <li>Sign in to your studio with a passkey on supported iPhones and iPads or request a code by email.</li>
+                <li>Specialists can enable alerts in My schedule and tap a notification to find their assigned appointment.</li>
             </ProductUpdates>
 
             <section className={vm.web}>
@@ -86,6 +84,9 @@ const VmOnePage: React.FC = () => (
                         <img src={calendar} alt="Appointment calendar in the VM One studio workspace" width="1440" height="1000" loading="lazy"/>
                     </a>
                 </div>
+                <h3>Booking and repeat visits</h3>
+                <p>Clients can browse by category and recover booking links by email on a new device.
+                    Studios can plan repeat visits, offer packages, set follow-up rules and request deposits for eligible bookings.</p>
                 <h3>Preventing double bookings</h3>
                 <p>
                     Two clients can pick the same time before either confirms. I use a PostgreSQL transaction to lock
@@ -94,12 +95,11 @@ const VmOnePage: React.FC = () => (
                 </p>
                 <h3>Signing in and finding the right appointment</h3>
                 <p>
-                    I added WebAuthn passkeys to the studio workspace. On the web, team members can sign in with a
+                    I added WebAuthn passkeys to the studio workspace. On the web and supported iPhones and iPads, team members can use a
                     passkey or request an email code. A passkey belongs to the person across all their studios.
                 </p>
                 <p>
-                    For the next iOS update, I built a shortcut from a booking alert to the assigned specialist’s
-                    schedule. It opens the day of the visit in the studio’s time zone and highlights the appointment.
+                    Tapping an assigned booking alert opens the day of the visit in the studio’s time zone and highlights the appointment.
                     Owners and managers can open the booking directly.
                 </p>
                 <div className={styles.actionRow}>
