@@ -49,7 +49,17 @@ describe("seo configuration", () => {
     })
 
     test("renders sitemap with public portfolio routes only", () => {
-        const xml = getSitemapXml("2026-04-07")
+        const xml = getSitemapXml()
+        const pages = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g))
+        expect(pages).toHaveLength(12)
+        const dates = new Map(pages.map(([, url, date]) => [new URL(url).pathname, date]))
+        expect(dates.size).toBe(12)
+        for (const date of dates.values()) {
+            expect(new Date(date).toISOString().slice(0, 10)).toBe(date)
+        }
+        expect(new Set(dates.values()).size).toBeGreaterThan(1)
+        expect(dates.get("/vm-one")).toBe("2026-12-26")
+        expect(dates.get("/experience")).toBe("2026-12-23")
 
         expect(xml).toContain("<loc>https://viacheslavmurakhin.com/</loc>")
         expect(xml).toContain("<loc>https://viacheslavmurakhin.com/resume</loc>")

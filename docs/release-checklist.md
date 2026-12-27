@@ -1,5 +1,7 @@
 # Release Checklist
 
+For substantial content changes, update the [sitemap dates](seo-keywords.md#when-a-page-changes) for the affected pages. Compare the generated and deployed XML after the build.
+
 [Back to documentation hub](./README.md)
 
 Use this checklist before every meaningful production deployment.

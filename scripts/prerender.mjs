@@ -153,7 +153,6 @@ const {
 } = await import(pathToFileURL(entryPath).href)
 
 const template = await readFile(path.join(distDir, "index.html"), "utf8")
-const lastModified = new Date().toISOString().slice(0, 10)
 
 for (const pathname of [...PRERENDER_ROUTE_PATHS, NOT_FOUND_PATH]) {
     const appHtml = renderRoute(pathname)
@@ -177,6 +176,6 @@ await writeFile(legacyHomeOutputPath, buildLegacyHomeRedirectHtml({
     template,
 }))
 
-await writeFile(path.join(distDir, "sitemap.xml"), getSitemapXml(lastModified))
+await writeFile(path.join(distDir, "sitemap.xml"), getSitemapXml())
 await writeFile(path.join(distDir, "robots.txt"), getRobotsTxt())
 await rm(serverDir, {force: true, recursive: true})

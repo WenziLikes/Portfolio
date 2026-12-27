@@ -64,24 +64,26 @@ interface ResolvedRouteMeta {
 }
 
 interface SitemapRouteConfig {
+    lastModified: `${number}-${number}-${number}`
     changefreq: "monthly" | "weekly"
     path: (typeof INDEXABLE_ROUTE_PATHS)[number]
     priority: `${number}.${number}`
 }
 
+// Record the date of a meaningful page edit in Toronto. A rebuild alone does not change it.
 const SITEMAP_ROUTES: SitemapRouteConfig[] = [
-    {changefreq: "weekly", path: "/", priority: "1.0"},
-    {changefreq: "monthly", path: "/about", priority: "0.8"},
-    {changefreq: "monthly", path: "/expertise", priority: "0.8"},
-    {changefreq: "monthly", path: "/experience", priority: "0.8"},
-    {changefreq: "monthly", path: "/projects", priority: "0.9"},
-    {changefreq: "weekly", path: "/resume", priority: "0.9"},
-    {changefreq: "monthly", path: VM_ONE.path, priority: "0.8"},
-    {changefreq: "monthly", path: "/flipclock", priority: "0.8"},
-    {changefreq: "monthly", path: "/flipclock/support", priority: "0.6"},
-    {changefreq: "monthly", path: "/canada", priority: "0.8"},
-    {changefreq: "monthly", path: "/usa", priority: "0.8"},
-    {changefreq: "monthly", path: "/europe", priority: "0.8"},
+    {changefreq: "weekly", path: "/", lastModified: "2026-12-14", priority: "1.0"},
+    {changefreq: "monthly", path: "/about", lastModified: "2026-12-14", priority: "0.8"},
+    {changefreq: "monthly", path: "/expertise", lastModified: "2026-12-14", priority: "0.8"},
+    {changefreq: "monthly", path: "/experience", lastModified: "2026-12-23", priority: "0.8"},
+    {changefreq: "monthly", path: "/projects", lastModified: "2026-12-26", priority: "0.9"},
+    {changefreq: "weekly", path: "/resume", lastModified: "2026-12-26", priority: "0.9"},
+    {changefreq: "monthly", path: VM_ONE.path, lastModified: "2026-12-26", priority: "0.8"},
+    {changefreq: "monthly", path: "/flipclock", lastModified: "2026-12-26", priority: "0.8"},
+    {changefreq: "monthly", path: "/flipclock/support", lastModified: "2026-12-26", priority: "0.6"},
+    {changefreq: "monthly", path: "/canada", lastModified: "2026-12-14", priority: "0.8"},
+    {changefreq: "monthly", path: "/usa", lastModified: "2026-12-14", priority: "0.8"},
+    {changefreq: "monthly", path: "/europe", lastModified: "2026-12-14", priority: "0.8"},
 ]
 
 const WEBSITE_ID = `${SITE_META.url}#website`
@@ -471,11 +473,11 @@ export const getStructuredData = (pathname: string): SchemaNode[] => {
 
 export const getStructuredDataJson = (pathname: string): string => JSON.stringify(getStructuredData(pathname))
 
-export const getSitemapXml = (lastModified: string): string => `<?xml version="1.0" encoding="UTF-8"?>
+export const getSitemapXml = (): string => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${SITEMAP_ROUTES.map((route) => `  <url>
     <loc>${escapeXml(getCanonicalUrl(route.path))}</loc>
-    <lastmod>${lastModified}</lastmod>
+    <lastmod>${route.lastModified}</lastmod>
     <changefreq>${route.changefreq}</changefreq>
     <priority>${route.priority}</priority>
   </url>`).join("\n")}

@@ -1,5 +1,11 @@
 # SEO Keywords
 
+## When a page changes
+
+Set `lastModified` in [SITEMAP_ROUTES](../src/seo.ts) for each indexed page whose primary content or meaningful metadata changed. Use the Toronto calendar date of the edit. Keep app release dates in the product records. Deployment, test reruns and edits to repository documentation leave the sitemap unchanged.
+
+The initial dates come from the available Git history. December 14 is the earliest preserved content snapshot for the home, about, expertise and three regional pages (`10263bd`). The experience timeline changed December 23 (`f4a5fbe`). Projects, the résumé, VM One, FlipClock and its support page changed December 26 (`70c2408`, `2b97d45`, `4f75e52`). Update the date assertions in [SEO tests](../src/seo.test.ts) when revising the pages covered by them.
+
 [← Back to documentation hub](./README.md)
 
 ## Purpose

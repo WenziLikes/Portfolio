@@ -101,6 +101,12 @@ const verifyBuildFiles = async () => {
     const manifest = JSON.parse(manifestSource)
     assert.ok(manifest.name || manifest.short_name, "The web manifest is missing an application name")
     assert.match(robotsSource, new RegExp(`${productionOrigin.replaceAll(".", "\\.")}\/sitemap\\.xml`))
+    const sitemapDates = [...sitemapSource.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(([, date]) => date)
+    assert.equal(sitemapDates.length, 12)
+    assert.ok(new Set(sitemapDates).size > 1, "A single deployment date would hide independent page edits")
+    for (const date of sitemapDates) {
+        assert.equal(new Date(date).toISOString().slice(0, 10), date)
+    }
     assert.match(sitemapSource, new RegExp(`${productionOrigin.replaceAll(".", "\\.")}\/`))
 
     const previewStats = await stat(path.join(buildDir, "seo-preview.jpg"))

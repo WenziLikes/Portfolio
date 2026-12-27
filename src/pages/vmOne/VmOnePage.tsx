@@ -115,7 +115,7 @@ const VmOnePage: React.FC = () => (
                         <figcaption>Find the assigned visit</figcaption>
                     </figure>
                 </div>
-                <p>iPhone simulator · Version 0.1.82. A sample booking shows the selection after a simulated alert.</p>
+                <p>VM One 0.1.82 (152) on iPhone simulators. The sign-in screen comes from the release build. A simulated alert selects a sample booking.</p>
                 </section>
                 <div className={styles.actionRow}>
                     <Link className={styles.secondaryAction} to="/projects">&larr; All projects</Link>
