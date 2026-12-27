@@ -352,7 +352,7 @@ export const RESUME_EXPERIENCE: ResumeExperienceItem[] = [
             "Published FlipClock Display on the Mac App Store using React, TypeScript, Tauri v2, Rust and Swift.",
             "Built a Canvas 2D clock that applies layout and theme changes without restarting the animation.",
             "Shipped scheduled launches, playback and call detection, OLED protection and local backgrounds. Integrated StoreKit and WeatherKit.",
-            "Built a movable forecast panel with animated weather and two-way sync for 11 display settings via iCloud Keychain.",
+            "Built the 1.4.0 preview with a movable weather panel and two-way iCloud Keychain sync for 11 display settings.",
         ],
         link: {
             href: FLIP_CLOCK_PRODUCT.appStoreUrl,

@@ -112,6 +112,8 @@ test("refresh documentation screenshots", async ({browser}) => {
     await desktopDarkPage.goto("/resume")
     await waitForUi(desktopDarkPage)
     await captureScreenshot(desktopDarkPage, "resume-desktop.png")
+    await desktopDarkPage.getByText("Built the 1.4.0 preview", {exact: false}).first().evaluate(node => node.scrollIntoView({block: "center", behavior: "instant"}))
+    await captureScreenshot(desktopDarkPage, "resume-flipclock-desktop.png")
 
     await desktopDarkPage.context().close()
 
@@ -146,6 +148,8 @@ test("refresh documentation screenshots", async ({browser}) => {
     await mobilePage.goto("/resume")
     await waitForUi(mobilePage)
     await captureScreenshot(mobilePage, "resume-mobile.png")
+    await mobilePage.getByText("Built the 1.4.0 preview", {exact: false}).first().evaluate(node => node.scrollIntoView({block: "center", behavior: "instant"}))
+    await captureScreenshot(mobilePage, "resume-flipclock-mobile.png")
 
     await mobilePage.goto("/about")
     await waitForUi(mobilePage)

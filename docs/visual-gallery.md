@@ -20,6 +20,8 @@ Use it for:
 
 [Desktop résumé](./assets/resume-desktop.png) · [Current PDF](../public/documents/viacheslav-murakhin-resume.pdf)
 
+The FlipClock entry labels the movable forecast and iCloud Keychain sync as a 1.4.0 preview. [Desktop detail](./assets/resume-flipclock-desktop.png) · [Phone detail](./assets/resume-flipclock-mobile.png). The [General settings image](../src/assets/img/projects/flipclock-sync.jpg) shows the Mac, iPhone and iPad label with simulated sync.
+
 [What’s new in VM One 0.1.82 on desktop](./assets/vm-one-updates-desktop.png) · [Mobile](./assets/vm-one-updates-mobile.png)
 
 ## Refresh Metadata
