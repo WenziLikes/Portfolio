@@ -1,6 +1,6 @@
 # Visual Gallery
 
-**December 27 · FlipClock Pro preview.** [Support gallery](https://viacheslavmurakhin.com/flipclock/support#pro-preview) · [Desktop](./assets/flipclock-pro-desktop.png) · [Phone](./assets/flipclock-pro-mobile.png). The images show plan selection with sample prices. The development build introduces sustained wind audio at 15 km/h and stronger gusts from 25 km/h. The public Mac release remains 1.2.0.
+**December 27 · FlipClock Pro preview.** [Support gallery](https://viacheslavmurakhin.com/flipclock/support#pro-preview) · [Desktop](./assets/flipclock-pro-desktop.png) · [Phone](./assets/flipclock-pro-mobile.png). Five screenshots show annual plans on Mac, iPad and iPhone, lifetime access on iPhone and the landscape layout. Prices are examples. The development build introduces sustained wind audio at 15 km/h and stronger gusts from 25 km/h. The public Mac release remains 1.2.0.
 
 ## December 26 · App screenshots inside the case studies
 

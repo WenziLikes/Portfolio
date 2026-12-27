@@ -1,6 +1,8 @@
 import proMac from "../../assets/img/projects/flipclock-pro-mac.webp"
 import proiPad from "../../assets/img/projects/flipclock-pro-ipad.webp"
 import proiPhone from "../../assets/img/projects/flipclock-pro-iphone.webp"
+import proLifetime from "../../assets/img/projects/flipclock-pro-iphone-lifetime.png"
+import proLandscape from "../../assets/img/projects/flipclock-pro-iphone-landscape.png"
 import phoneShot from "../../assets/img/projects/flipclock-iphone.webp"
 import tabletShot from "../../assets/img/projects/flipclock-ipad.webp"
 import React from "react"
@@ -267,7 +269,9 @@ export const FlipClockSupportPage: React.FC = () => (
                 <div className={styles.proScreens}>
                   <a href={proMac} target="_blank" rel="noreferrer"><img src={proMac} width="1440" height="1000" loading="lazy" alt="FlipClock Pro · Mac" /></a>
                   <a href={proiPad} target="_blank" rel="noreferrer"><img src={proiPad} width="2388" height="1668" loading="lazy" alt="FlipClock Pro · iPad" /></a>
-                  <a href={proiPhone} target="_blank" rel="noreferrer"><img src={proiPhone} width="786" height="1704" loading="lazy" alt="FlipClock Pro · iPhone" /></a>
+                  <a href={proiPhone} target="_blank" rel="noreferrer"><img src={proiPhone} width="786" height="1704" loading="lazy" alt="FlipClock Pro · iPhone · Annual plan" /></a>
+                  <a href={proLifetime} target="_blank" rel="noreferrer"><img src={proLifetime} width="786" height="1704" loading="lazy" alt="FlipClock Pro · iPhone · Lifetime purchase" /></a>
+                  <a href={proLandscape} target="_blank" rel="noreferrer"><img src={proLandscape} width="1334" height="750" loading="lazy" alt="FlipClock Pro · iPhone · Landscape view" /></a>
                 </div>
                 <p>Development previews with sample prices. Mac in English, iPhone and iPad in Russian. Open an image to enlarge it.</p>
             </section>
