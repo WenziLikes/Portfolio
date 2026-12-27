@@ -1,5 +1,7 @@
 # Visual Gallery
 
+**December 27 · FlipClock Pro preview.** [Support gallery](https://viacheslavmurakhin.com/flipclock/support#pro-preview) · [Desktop](./assets/flipclock-pro-desktop.png) · [Phone](./assets/flipclock-pro-mobile.png). The images show plan selection with sample prices. The development build introduces sustained wind audio at 15 km/h and stronger gusts from 25 km/h. The public Mac release remains 1.2.0.
+
 ## December 26 · App screenshots inside the case studies
 
 - **VM One 0.1.82** · [Desktop](assets/vm-one-alerts-desktop.png) · [Phone](assets/vm-one-alerts-mobile.png). The [sign-in screen](../src/assets/img/projects/vm-one-passkey.webp) shows passkey and email options in the 0.1.82 (152) Release build on an iPhone 16 Pro Max simulator. A simulated notification selects a fictional consultation in My schedule.
@@ -28,7 +30,7 @@ The FlipClock entry labels the movable forecast and iCloud Keychain sync as a 1.
 
 | Field | Value |
 | --- | --- |
-| Last refreshed | 2026-12-26 · VM One case, Projects, FlipClock Display and résumé |
+| Last refreshed | 2026-12-27 · FlipClock Pro support. 2026-12-26 · VM One case, Projects, FlipClock Display and résumé |
 | Source state | VM One 0.1.82 (152) was released on December 24. FlipClock Display is available at 1.2.0 on Mac. The expanded Pro forecast is a 1.4.0 preview. FlipClock 1.1 for iPhone and iPad is also in preview. The experience view dates from December 23. Earlier home, footer and navigation captures are retained for comparison. |
 | Capture command | `npm run docs:screenshots` |
 | Desktop viewport | 1280 × 800 |

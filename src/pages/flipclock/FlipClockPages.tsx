@@ -1,3 +1,6 @@
+import proMac from "../../assets/img/projects/flipclock-pro-mac.webp"
+import proiPad from "../../assets/img/projects/flipclock-pro-ipad.webp"
+import proiPhone from "../../assets/img/projects/flipclock-pro-iphone.webp"
 import phoneShot from "../../assets/img/projects/flipclock-iphone.webp"
 import tabletShot from "../../assets/img/projects/flipclock-ipad.webp"
 import React from "react"
@@ -218,6 +221,7 @@ export const FlipClockSupportPage: React.FC = () => (
                     <div>
                         <h3>Weather and sound in 1.4 · Pro</h3>
                         <p>Double-click the forecast to see the lake in Banff. Switch between Now, Hourly and 5 days. Drag the panel or resize it from a corner. Double-click the small clock to return. Weather sounds start off. In Weather you can preview rain, wind and thunder and set a separate volume.</p>
+                        <p>In the latest development preview, steady wind becomes audible at 15 km/h. Gusts start at 25 km/h when stronger than the steady wind. Rain and thunder can still play in calm weather.</p>
                     </div>
                     <div>
                         <h3>Weather or location</h3>
@@ -255,6 +259,17 @@ export const FlipClockSupportPage: React.FC = () => (
                 <h2>iPhone and iPad · Preview</h2>
                 <p>On iPadOS 18 or later, resize the window to place settings alongside the clock. Add the FlipClock widget to the Home Screen.</p>
                 <p>On iPhone with iOS 18 or later, tap the clock to show controls. Turn the phone sideways for desk mode. For StandBy, charge the locked phone in landscape and add the widget. Open Weather in the app to refresh the forecast. In General, use Restore Purchases with the Apple Account used for the purchase.</p>
+            </section>
+
+            <section className={styles.documentSection} id="pro-preview">
+                <h2>Pro on Mac, iPhone and iPad · Preview</h2>
+                <p>Choose Yearly or Lifetime, then confirm the selected plan. Both are designed to unlock Pro on all three devices with the same Apple Account. If Pro is missing, use Restore Purchases. A three-day trial appears only if Apple confirms eligibility. The yearly plan renews automatically unless cancelled. Lifetime is a single payment.</p>
+                <div className={styles.proScreens}>
+                  <a href={proMac} target="_blank" rel="noreferrer"><img src={proMac} width="1440" height="1000" loading="lazy" alt="FlipClock Pro · Mac" /></a>
+                  <a href={proiPad} target="_blank" rel="noreferrer"><img src={proiPad} width="2388" height="1668" loading="lazy" alt="FlipClock Pro · iPad" /></a>
+                  <a href={proiPhone} target="_blank" rel="noreferrer"><img src={proiPhone} width="786" height="1704" loading="lazy" alt="FlipClock Pro · iPhone" /></a>
+                </div>
+                <p>Development previews with sample prices. Mac in English, iPhone and iPad in Russian. Open an image to enlarge it.</p>
             </section>
 
             <section className={styles.documentSection}>

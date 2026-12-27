@@ -80,7 +80,7 @@ const SITEMAP_ROUTES: SitemapRouteConfig[] = [
     {changefreq: "weekly", path: "/resume", lastModified: "2026-12-26", priority: "0.9"},
     {changefreq: "monthly", path: VM_ONE.path, lastModified: "2026-12-26", priority: "0.8"},
     {changefreq: "monthly", path: "/flipclock", lastModified: "2026-12-26", priority: "0.8"},
-    {changefreq: "monthly", path: "/flipclock/support", lastModified: "2026-12-26", priority: "0.6"},
+    {changefreq: "monthly", path: "/flipclock/support", lastModified: "2026-12-27", priority: "0.6"},
     {changefreq: "monthly", path: "/canada", lastModified: "2026-12-14", priority: "0.8"},
     {changefreq: "monthly", path: "/usa", lastModified: "2026-12-14", priority: "0.8"},
     {changefreq: "monthly", path: "/europe", lastModified: "2026-12-14", priority: "0.8"},

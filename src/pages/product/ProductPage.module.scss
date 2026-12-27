@@ -654,3 +654,34 @@
   p { margin: 1.2rem 0; max-width: 75ch; color: #bbcadb; font-size: 1.55rem; line-height: 1.55; }
   p:last-child { font-size: 1.35rem; color: #a9b9cb; }
 }
+
+.proScreens {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .32fr);
+  align-items: center;
+  gap: 1rem;
+  margin: 1.4rem 0;
+}
+
+.proScreens a {
+  display: block;
+  min-width: 0;
+}
+
+.proScreens img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .65rem;
+}
+
+@media (max-width: 620px) {
+  .proScreens {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .32fr);
+    gap: .65rem;
+  }
+
+  .proScreens a:first-child {
+    grid-column: 1 / -1;
+  }
+}
