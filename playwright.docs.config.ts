@@ -1,4 +1,5 @@
-import {defineConfig, devices} from "@playwright/test"
+import {existsSync} from "node:fs"
+import {chromium, defineConfig, devices} from "@playwright/test"
 
 delete process.env.NO_COLOR
 
@@ -15,6 +16,11 @@ export default defineConfig({
     use: {
         ...devices["Desktop Chrome"],
         baseURL: PLAYWRIGHT_BASE_URL,
+        // Keep Playwright's bundled browser when available. Macs can also use installed Chrome.
+        ...(process.platform === "darwin" && !existsSync(chromium.executablePath()) &&
+            existsSync("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+            ? {channel: "chrome" as const}
+            : {}),
         trace: "off",
     },
     projects: [

@@ -1,6 +1,6 @@
 # Viacheslav Murakhin Portfolio
 
-**Documentation update · December 26, 2026.** [VM One 0.1.82 and FlipClock Display](docs/visual-gallery.md) · [Résumé](public/documents/viacheslav-murakhin-resume.pdf). The Mac download remains 1.2.0. The expanded Pro forecast and optional iCloud sync are shown in the 1.4.0 preview.
+**Documentation update · December 27, 2026.** [Five FlipClock Pro previews](https://viacheslavmurakhin.com/flipclock/support#pro-preview) · [VM One 0.1.82 and FlipClock Display](docs/visual-gallery.md) · [Résumé](public/documents/viacheslav-murakhin-resume.pdf). The Mac download remains 1.2.0. The expanded Pro forecast and optional iCloud sync are shown in the 1.4.0 preview.
 
 [![CI](https://github.com/WenziLikes/Portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/WenziLikes/Portfolio/actions/workflows/ci.yml)
 

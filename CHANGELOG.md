@@ -6,6 +6,12 @@ Dates below refer to milestones on the portfolio's `main` branch. VM One and Fli
 
 Future releases should add an entry at the top and may use the [release notes template](./docs/release-notes-template.md) for verification and rollback detail.
 
+## 2026-12-27
+
+- Added five [FlipClock Pro screenshots](https://viacheslavmurakhin.com/flipclock/support#pro-preview) showing annual plans on Mac, iPad and iPhone, a lifetime purchase on iPhone and the landscape layout. The development preview uses sample prices.
+- Explained how to restore purchases. Updated weather help for the development build. Steady wind audio starts at 15 km/h and stronger gusts become audible from 25 km/h.
+- Added a repeatable [desktop and mobile capture](docs/visual-gallery.md) that checks the five previews and their full-size links before saving the gallery.
+
 ## 2026-12-26
 
 - Added iPhone sign-in and schedule examples to VM One and iPhone and iPad previews to FlipClock. Added repeatable desktop and phone captures and tests for both galleries.

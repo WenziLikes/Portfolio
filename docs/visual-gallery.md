@@ -2,6 +2,8 @@
 
 **December 27 · FlipClock Pro preview.** [Support gallery](https://viacheslavmurakhin.com/flipclock/support#pro-preview) · [Desktop](./assets/flipclock-pro-desktop.png) · [Phone](./assets/flipclock-pro-mobile.png). Five screenshots show annual plans on Mac, iPad and iPhone, lifetime access on iPhone and the landscape layout. Prices are examples. The development build introduces sustained wind audio at 15 km/h and stronger gusts from 25 km/h. The public Mac release remains 1.2.0.
 
+Run `npm run docs:screenshots -- --grep "five FlipClock Pro"` to refresh just these two files. The full command includes the same check. On macOS the documentation run can use installed Chrome when Playwright Chromium is missing. It opens the support page in dark mode at widths of 1280 and 390 pixels, waits for all five images to decode and checks their links. The capture covers the whole gallery section, including content below the first screen.
+
 ## December 26 · App screenshots inside the case studies
 
 - **VM One 0.1.82** · [Desktop](assets/vm-one-alerts-desktop.png) · [Phone](assets/vm-one-alerts-mobile.png). The [sign-in screen](../src/assets/img/projects/vm-one-passkey.webp) shows passkey and email options in the 0.1.82 (152) Release build on an iPhone 16 Pro Max simulator. A simulated notification selects a fictional consultation in My schedule.
