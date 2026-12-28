@@ -1,6 +1,6 @@
 # Viacheslav Murakhin Portfolio
 
-**Documentation update · December 27, 2026.** [Five FlipClock Pro previews](https://viacheslavmurakhin.com/flipclock/support#pro-preview) · [VM One 0.1.82 and FlipClock Display](docs/visual-gallery.md) · [Résumé](public/documents/viacheslav-murakhin-resume.pdf). The Mac download remains 1.2.0. The expanded Pro forecast and optional iCloud sync are shown in the 1.4.0 preview.
+**Product pages · December 28, 2026 UTC.** [Five FlipClock Pro previews](https://viacheslavmurakhin.com/flipclock/support#pro-preview) · [VM One 0.1.83 and FlipClock Display](docs/visual-gallery.md) · [Résumé](public/documents/viacheslav-murakhin-resume.pdf). VM One now opens the matching appointment from older booking alerts. [Studio pages and portfolio share the product catalog](./PRODUCTS.md). The Mac download remains 1.2.0. The expanded Pro forecast and optional iCloud sync are shown in the 1.4.0 preview.
 
 [![CI](https://github.com/WenziLikes/Portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/WenziLikes/Portfolio/actions/workflows/ci.yml)
 
@@ -159,8 +159,9 @@ Install Playwright Chromium with `npm run test:e2e:install` before the first E2E
 | Path | Responsibility |
 | --- | --- |
 | `src/content/site.ts` | Identity, navigation, about copy, expertise copy, resume data, website privacy/copyright copy, and base route metadata |
-| `src/content/vmOne.ts` | VM One identity, release metadata, product route, App Store, support, policy and studio links, stack, and responsive preview |
-| `src/content/flipClock.ts` | Canonical FlipClock Display name, App Store URL, release metadata, and product route |
+| [`src/products`](./src/products/) | Product catalog, localized release notes, galleries and layout used by both sites |
+| `src/content/vmOne.ts` | VM One booking preview and shared product fields |
+| `src/content/flipClock.ts` | FlipClock technology list and shared product fields |
 | `src/content/projects.ts` | Project cards, proof points, stacks, actions, and responsive image metadata |
 | `src/sections/projects/Projects.tsx` | Default card order, reordering, and browser-local persistence |
 | `src/content/marketPages.ts` | Canada, USA, and Europe landing-page copy plus regional route metadata |

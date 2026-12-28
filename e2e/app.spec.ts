@@ -107,15 +107,19 @@ test("VM One case study shows web and mobile screens without signing in", async 
         "href",
         "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
     )
-    await expect(page.getByText(/App Store · 0\.1\.82/)).toBeVisible()
-    await expect(page.locator("time[datetime='2026-12-24']")).toHaveText("December 24, 2026 (UTC)")
-    await expect(page.getByRole("heading", {name: /new in 0\.1\.82/i})).toBeVisible()
-    await expect(page.getByRole("link", {name: "Download on the App Store"})).toHaveAttribute("href", VM_ONE_STORE_URL)
+    await expect(page.getByText(/App Store · 0\.1\.83/)).toBeVisible()
+    await expect(page.locator("time[datetime='2026-12-28']")).toHaveText("December 28, 2026 (UTC)")
+    await expect(page.getByRole("heading", {name: /new in 0\.1\.83/i})).toBeVisible()
+    await expect(page.getByRole("link", {name: "Download for iPhone and iPad"})).toHaveAttribute("href", VM_ONE_STORE_URL)
     await expect(page.getByRole("link", {name: /studio sign-in/i})).toHaveAttribute("href", "https://booking.vmnorth.com/login")
     await expect(page.getByText(/I added WebAuthn passkeys/)).toBeVisible()
     await expect(page.getByText(/Tapping an assigned booking alert/)).toBeVisible()
-    await expect(page.getByRole("link", {name: /all projects/i})).toHaveAttribute("href", "/projects")
+    const returnLinks = page.getByRole("link", {name: /back to projects/i})
+    await expect(returnLinks).toHaveCount(2)
+    await expect(returnLinks.first()).toHaveAttribute("href", "/projects")
 
+    await expect(page.getByText(/tapping an older booking notification/i)).toBeVisible()
+    await expect(page.locator("#studio-alerts")).toContainText("0.1.82 (152)")
     const screens = page.locator("article img")
     await expect(screens).toHaveCount(6)
     await expect(page.locator("#studio-alerts img")).toHaveCount(2)
@@ -125,7 +129,7 @@ test("VM One case study shows web and mobile screens without signing in", async 
         await expect(screen).toBeInViewport({ratio: 0.95})
     }
 
-    await page.getByRole("link", {name: /all projects/i}).click()
+    await returnLinks.last().click()
     await expect(page.getByRole("heading", {name: "Projects", exact: true})).toBeInViewport()
     await expect(page).toHaveURL(/\/projects$/)
     const storeLink = page.locator('[data-project-card-id="6"]').getByRole("link", {name: /App Store/})
@@ -143,7 +147,7 @@ test("FlipClock Display route exposes the live Mac App Store listing", async ({p
         "href",
         "https://apps.apple.com/ca/app/flipclock-display/id6759590290?mt=12"
     )
-    await expect(page.getByRole("link", {name: "Project and screenshots"})).toHaveAttribute("href", "https://github.com/WenziLikes/FlipClock")
+    await expect(page.getByRole("link", {name: "View on GitHub"})).toHaveAttribute("href", "https://github.com/WenziLikes/FlipClock")
     const preview = page.getByRole("region", {name: /forecast you can see/i})
     await expect(preview.getByText(/not included in the current Mac App Store release/i)).toBeVisible()
     await preview.getByRole("button", {name: "Snow"}).click()
@@ -151,6 +155,30 @@ test("FlipClock Display route exposes the live Mac App Store listing", async ({p
     await expect(page.getByText(/Apple silicon · macOS 13 or later/i)).toBeVisible()
     await expect(page.getByText(/Mac App Store · 1\.2\.0/i)).toBeVisible()
     await expect(page.locator("time[datetime='2026-11-28']")).toHaveText("November 28, 2026 (UTC)")
+})
+
+test("product pages return to Projects and restore the portfolio theme", async ({page}) => {
+    await page.addInitScript(() => {
+        localStorage.setItem("theme", "light")
+        localStorage.setItem("vm-analytics-consent", "denied")
+        Object.defineProperty(navigator, "language", {value: "ru-RU", configurable: true})
+    })
+    await page.goto("/projects")
+    for (const [route, name] of [["/flipclock", "FlipClock Display"], ["/vm-one", "VM One"]]) {
+        await expect(page.getByRole("heading", {name: "Projects", exact: true})).toBeInViewport()
+        await page.getByRole("link", {name: "View project — " + name}).click()
+        await expect(page).toHaveURL(route)
+        await expect(page.locator("html")).toHaveAttribute("data-theme", "dark")
+        await expect(page.getByRole("region", {name: "How I built " + name})).toBeVisible()
+        const back = page.getByRole("link", {name: "Назад к проектам"})
+        await expect(back.first()).toBeInViewport()
+        await expect(back.last()).toHaveAttribute("href", "/projects")
+        await back.first().click()
+        await expect(page).toHaveURL("/projects")
+        await expect(page.locator("html")).toHaveAttribute("data-theme", "light")
+        expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe("light")
+    }
+    await expect(page.getByRole("heading", {name: "Projects", exact: true})).toBeInViewport()
 })
 
 test("regional landing pages render directly", async ({page}) => {

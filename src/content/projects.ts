@@ -7,7 +7,7 @@ import portfolioPreview720 from "../assets/img/projects/portfolio-720.webp"
 import portfolioPreview1200 from "../assets/img/projects/portfolio-1200.webp"
 import vmNorthPreview720 from "../assets/img/projects/vmnorth-homepage-720.jpg"
 import vmNorthPreview1280 from "../assets/img/projects/vmnorth-homepage-1280.jpg"
-import {FLIP_CLOCK_PRODUCT} from "./flipClock"
+import {FLIP_CLOCK_PRODUCT, FLIP_CLOCK_STACK} from "./flipClock"
 import {VM_ONE} from "./vmOne"
 
 export interface CardImage {
@@ -49,7 +49,10 @@ export interface CardInfo {
 
 export const PROJECTS_INFO: CardInfo[] = [
     {
-        actions: [{href: VM_ONE.appStoreUrl, label: "App Store"}],
+        actions: [
+            {href: VM_ONE.appStoreUrl, label: "App Store"},
+            {href: VM_ONE.path, label: "View project"},
+        ],
         description: "Clients book on iPhone, iPad or the web. Staff use a passkey or an email code. Alerts open the assigned appointment in the specialist’s schedule.",
         eyebrow: "Shipped iOS app",
         featuredActionLabel: "View on App Store",
@@ -187,11 +190,12 @@ export const PROJECTS_INFO: CardInfo[] = [
                 href: FLIP_CLOCK_PRODUCT.appStoreUrl,
                 label: "Mac App Store",
             },
+            {href: FLIP_CLOCK_PRODUCT.productPath, label: "View project"},
         ],
-        description: "A fullscreen Mac clock that opens on a schedule and waits during calls or playback. Includes OLED protection and optional WeatherKit forecasts. The 1.4 preview adds iCloud Keychain sync.",
+        description: `A fullscreen Mac clock that opens on a schedule and waits during calls or playback. Includes OLED protection and optional WeatherKit forecasts. The ${FLIP_CLOCK_PRODUCT.preview.mac} preview adds iCloud Keychain sync.`,
         eyebrow: "Shipped Mac app",
         featuredActionLabel: "View on Mac App Store",
-        featuredDescription: "Schedule a fullscreen clock and protect OLED displays with pixel shifting. Pro adds local backgrounds, weather and a second display. The 1.4 preview adds optional settings sync.",
+        featuredDescription: `Schedule a fullscreen clock and protect OLED displays with pixel shifting. Pro adds local backgrounds, weather and a second display. The ${FLIP_CLOCK_PRODUCT.preview.mac} preview adds optional settings sync.`,
         id: 4,
         image: {
             alt: "FlipClock Display fullscreen clock preview",
@@ -208,7 +212,7 @@ export const PROJECTS_INFO: CardInfo[] = [
         productUrl: FLIP_CLOCK_PRODUCT.appStoreUrl,
         proofPoints: ["Live on the Mac App Store", "Privacy-first optional weather", "Multi-display support"],
         scope: "macOS / App Store",
-        stack: ["React", "TypeScript", "Tauri v2", "Rust", "Swift", "WeatherKit", "StoreKit", "Canvas 2D"],
+        stack: FLIP_CLOCK_STACK,
         title: FLIP_CLOCK_PRODUCT.name,
         year: "2026",
     },

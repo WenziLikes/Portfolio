@@ -4,9 +4,12 @@
 
 Run `npm run docs:screenshots -- --grep "five FlipClock Pro"` to refresh just these two files. The full command includes the same check. On macOS the documentation run can use installed Chrome when Playwright Chromium is missing. It opens the support page in dark mode at widths of 1280 and 390 pixels, waits for all five images to decode and checks their links. The capture covers the whole gallery section, including content below the first screen.
 
-## December 26 · App screenshots inside the case studies
+## December 28 UTC · Portfolio case studies
 
-- **VM One 0.1.82** · [Desktop](assets/vm-one-alerts-desktop.png) · [Phone](assets/vm-one-alerts-mobile.png). The [sign-in screen](../src/assets/img/projects/vm-one-passkey.webp) shows passkey and email options in the 0.1.82 (152) Release build on an iPhone 16 Pro Max simulator. A simulated notification selects a fictional consultation in My schedule.
+The [FlipClock Display](https://viacheslavmurakhin.com/flipclock) and [VM One](https://viacheslavmurakhin.com/vm-one) pages share their galleries with VMNorth. Use **View project** on either card, then **Back to projects** at the top or bottom of the page. The return link reads **Назад к проектам** in Russian browsers.
+
+
+- **VM One 0.1.83** · [Desktop](assets/vm-one-alerts-desktop.png) · [Phone](assets/vm-one-alerts-mobile.png). The [sign-in screen](../src/assets/img/projects/vm-one-passkey.webp) shows passkey and email options in the 0.1.82 (152) Release build on an iPhone 16 Pro Max simulator. A simulated notification selects a fictional consultation in My schedule.
 - **FlipClock 1.1.0 preview** · [Desktop](assets/flipclock-devices-desktop.png) · [Phone](assets/flipclock-devices-mobile.png). The app images come from iPhone and iPad simulators. The portrait iPad has settings below the clock. The website still links to the Mac 1.2.0 release.
 
 Run `npm run docs:screenshots` to recapture the web layouts. The embedded app images are separate assets. Replace those from a verified application build when the interface changes.
@@ -26,14 +29,14 @@ Use it for:
 
 The FlipClock entry labels the movable forecast and iCloud Keychain sync as a 1.4.0 preview. [Desktop detail](./assets/resume-flipclock-desktop.png) · [Phone detail](./assets/resume-flipclock-mobile.png). The [General settings image](../src/assets/img/projects/flipclock-sync.jpg) shows the Mac, iPhone and iPad label with simulated sync.
 
-[What’s new in VM One 0.1.82 on desktop](./assets/vm-one-updates-desktop.png) · [Mobile](./assets/vm-one-updates-mobile.png)
+[What’s new in VM One 0.1.83 on desktop](./assets/vm-one-updates-desktop.png) · [Mobile](./assets/vm-one-updates-mobile.png)
 
 ## Refresh Metadata
 
 | Field | Value |
 | --- | --- |
-| Last refreshed | 2026-12-27 · FlipClock Pro support. 2026-12-26 · VM One case, Projects, FlipClock Display and résumé |
-| Source state | VM One 0.1.82 (152) was released on December 24. FlipClock Display is available at 1.2.0 on Mac. The expanded Pro forecast is a 1.4.0 preview. FlipClock 1.1 for iPhone and iPad is also in preview. The experience view dates from December 23. Earlier home, footer and navigation captures are retained for comparison. |
+| Last refreshed | 2026-12-28 UTC · Projects, VM One and FlipClock Display. 2026-12-26 · Résumé |
+| Source state | VM One 0.1.83 (153) was released on December 28 UTC. Tapping an older booking alert now shows the appointment. FlipClock Display is available at 1.2.0 on Mac. The expanded Pro forecast is a 1.4.0 preview. FlipClock 1.1 for iPhone and iPad is also in preview. The experience view dates from December 23. Earlier home, footer and navigation captures are retained for comparison. |
 | Capture command | `npm run docs:screenshots` |
 | Desktop viewport | 1280 × 800 |
 | Mobile viewport | 390 × 844 |

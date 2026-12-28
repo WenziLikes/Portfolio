@@ -58,7 +58,7 @@ describe("seo configuration", () => {
             expect(new Date(date).toISOString().slice(0, 10)).toBe(date)
         }
         expect(new Set(dates.values()).size).toBeGreaterThan(1)
-        expect(dates.get("/vm-one")).toBe("2026-12-26")
+        expect(dates.get("/vm-one")).toBe("2026-12-28")
         expect(dates.get("/experience")).toBe("2026-12-23")
 
         expect(xml).toContain("<loc>https://viacheslavmurakhin.com/</loc>")
@@ -85,9 +85,9 @@ describe("seo configuration", () => {
         expect(findSchemaByType(schemas, "WebPage")?.mainEntity).toEqual({"@id": `${meta.canonicalUrl}#software`})
         expect(findSchemaByType(schemas, "SoftwareApplication")).toMatchObject({
             name: "VM One",
-            dateModified: "2026-12-24",
+            dateModified: "2026-12-28",
             datePublished: "2026-12-05",
-            softwareVersion: "0.1.82",
+            softwareVersion: "0.1.83",
             operatingSystem: ["iOS 16.4 or later", "iPadOS 16.4 or later"],
             identifier: [
                 expect.objectContaining({name: "Bundle ID", value: "com.vmurakhin.vmone"}),

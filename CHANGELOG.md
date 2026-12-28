@@ -6,6 +6,13 @@ Dates below refer to milestones on the portfolio's `main` branch. VM One and Fli
 
 Future releases should add an entry at the top and may use the [release notes template](./docs/release-notes-template.md) for verification and rollback detail.
 
+## 2026-12-28 UTC
+
+- Added links to both case studies from Projects, return links above and below each overview, and developer notes for [FlipClock Display](https://viacheslavmurakhin.com/flipclock#developer-notes) and [VM One](https://viacheslavmurakhin.com/vm-one#developer-notes).
+- Shared the [catalog and layout](./PRODUCTS.md) with the studio. Both pages use a dark palette and restore the visitor's theme on return.
+- Updated VM One to 0.1.83 (153). Older booking alerts now show the matching appointment. The simulator examples retain their capture version.
+- Refreshed desktop and mobile screenshots of the project list and both product pages.
+
 ## 2026-12-27
 
 - Added five [FlipClock Pro screenshots](https://viacheslavmurakhin.com/flipclock/support#pro-preview) showing annual plans on Mac, iPad and iPhone, a lifetime purchase on iPhone and the landscape layout. The development preview uses sample prices.

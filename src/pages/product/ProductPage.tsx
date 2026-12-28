@@ -1,11 +1,14 @@
 import React from "react"
 import {Link, useLocation} from "react-router-dom"
+import {getSectionPath} from "../../constants/navigation"
 import styles from "./ProductPage.module.scss"
+import personal from "./PortfolioDetails.module.scss"
 
 interface Product {
     name: string
     icon: string
     platform: string
+    studioUrl?: string
     path: string
     supportUrl: string
     privacyUrl: string
@@ -22,8 +25,29 @@ const ProductLink: React.FC<React.PropsWithChildren<{href: string; className?: s
     ? <Link className={className} to={href} aria-current={active ? "page" : undefined}>{children}</Link>
     : <a className={className} href={href} target="_blank" rel="noreferrer noopener">{children}</a>
 
+const BackToProjects = () => {
+    const ru = typeof navigator !== "undefined" && /^ru(-|$)/i.test(navigator.language)
+    return (
+        <Link to={getSectionPath("projects")} className={personal.back} lang={ru ? "ru" : "en"}>
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M17 10H3m6-6-6 6 6 6" stroke="currentColor" strokeWidth="1.6"
+                      strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+            {ru ? "Назад к проектам" : "Back to projects"}
+        </Link>
+    )
+}
+
 export const ProductPage: React.FC<React.PropsWithChildren<{product: Product}>> = ({product, children}) => {
-    const path = useLocation().pathname.replace(/\/+$/, "")
+    const {hash, pathname} = useLocation()
+    const path = pathname.replace(/\/+$/, "").toLowerCase()
+    const overview = path === product.path
+    React.useEffect(() => {
+        if (overview && !hash && document.scrollingElement) {
+            document.scrollingElement.scrollTop = 0
+        }
+    }, [overview, path, hash])
+
     const links = [
         {label: "Overview", href: product.path},
         {label: "Support", href: product.supportUrl},
@@ -32,7 +56,8 @@ export const ProductPage: React.FC<React.PropsWithChildren<{product: Product}>> 
     ]
 
     return (
-        <div className={styles.page}>
+        <div className={overview ? styles.page + " " + personal.overview : styles.page}>
+            {overview && <div className={personal.returnRow}><BackToProjects/></div>}
             <header className={styles.header}>
                 <Link className={styles.brand} to={product.path} aria-label={`${product.name} home`}>
                     <img className={styles.brandMark} src={product.icon} alt="" width="44" height="44"/>
@@ -58,6 +83,7 @@ export const ProductPage: React.FC<React.PropsWithChildren<{product: Product}>> 
                 </nav>
             </header>
             {children}
+            {overview && <div className={personal.endRow}><BackToProjects/></div>}
         </div>
     )
 }
@@ -65,32 +91,12 @@ export const ProductPage: React.FC<React.PropsWithChildren<{product: Product}>> 
 export const ProductActions: React.FC<{product: Product}> = ({product}) => (
     <div className={styles.actionRow}>
         <ProductLink className={styles.primaryAction} href={product.appStoreUrl}>
-            Download on the {product.storeName}
+            {product.studioUrl ? "Download for iPhone and iPad" : "Download on the " + product.storeName}
         </ProductLink>
-        <ProductLink className={styles.secondaryAction} href={product.supportUrl}>Get support</ProductLink>
-        <ProductLink className={styles.secondaryAction} href={product.privacyUrl}>Privacy</ProductLink>
+        {product.studioUrl && <ProductLink className={styles.secondaryAction} href={product.studioUrl}>Studio sign-in</ProductLink>}
+        <ProductLink className={styles.secondaryAction} href={product.supportUrl}>Support</ProductLink>
+        {!product.studioUrl && <ProductLink className={styles.secondaryAction} href={product.privacyUrl}>Privacy</ProductLink>}
     </div>
-)
-
-const releaseDate = new Intl.DateTimeFormat("en-US", {dateStyle: "long", timeZone: "UTC"})
-
-export const ProductRelease: React.FC<{product: Product; stack: string}> = ({product, stack}) => (
-    <div className={styles.previewMeta}>
-        <span>
-            {product.storeName} &middot; {product.version} &middot;{" "}
-            <time dateTime={product.versionReleaseDate}>
-                {releaseDate.format(new Date(product.versionReleaseDate))} (UTC)
-            </time>
-        </span>
-        <span>{stack}</span>
-    </div>
-)
-
-export const ProductUpdates: React.FC<React.PropsWithChildren<{product: Product}>> = ({product, children}) => (
-    <section className={`${styles.documentSection} ${styles.updates}`}>
-        <h2>What&rsquo;s new in {product.version}</h2>
-        <ul>{children}</ul>
-    </section>
 )
 
 export const ProductLinks: React.FC<React.PropsWithChildren<{product: Product; title: string}>> = ({

@@ -230,10 +230,12 @@
       (() => {
         try {
           const savedTheme = localStorage.getItem("theme")
-          const theme = savedTheme === "light" ? "light" : "dark"
+          const product = /^\/(flipclock|vm-one)\/*$/i.test(location.pathname)
+          document.documentElement.toggleAttribute("data-product-page", product)
+          const theme = !product && savedTheme === "light" ? "light" : "dark"
           const isLight = theme === "light"
-          const themeColor = isLight ? "#D9E3EA" : "#14171B"
-          const backgroundColor = isLight ? "#D4DDE5" : "#080B10"
+          const themeColor = product ? "#070a0f" : isLight ? "#D9E3EA" : "#14171B"
+          const backgroundColor = product ? "#070a0f" : isLight ? "#D4DDE5" : "#080B10"
           const statusBarStyle = isLight ? "default" : "black-translucent"
 
           document.documentElement.setAttribute("data-theme", theme)

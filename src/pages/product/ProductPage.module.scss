@@ -1,15 +1,27 @@
+.page,
+:global(html[data-product-page]) {
+  --product-base: #070a0f;
+  --product-surface: #111721;
+  --product-text: #eef5ff;
+  --product-muted: #a9b9cb;
+  --product-gold: #efbb74;
+  --product-action: linear-gradient(145deg, #f6cf91, #d69150);
+  --product-ink: #0b1119;
+  color-scheme: dark;
+}
+
 .page {
   min-height: 100vh;
   display: flow-root;
-  color: #eef5ff;
+  color: var(--product-text);
   background:
     radial-gradient(circle at 12% -10%, rgba(76, 139, 207, 0.25), transparent 32rem),
     radial-gradient(circle at 88% 12%, rgba(234, 170, 88, 0.14), transparent 28rem),
-    #070a0f;
+    var(--product-base);
 }
 
 .page a:focus-visible {
-  outline: 2px solid #efbb74;
+  outline: 2px solid var(--product-gold);
   outline-offset: 3px;
 }
 
@@ -107,7 +119,7 @@
 .eyebrow,
 .cardLabel {
   margin: 0 0 0.9rem;
-  color: #efbb74;
+  color: var(--product-gold);
   font-size: 1.05rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -126,7 +138,7 @@
 .documentLead {
   max-width: 62ch;
   margin: 1.5rem 0 0;
-  color: #a9b9cb;
+  color: var(--product-muted);
   font-size: 1.9rem;
   line-height: 1.75;
 }
@@ -154,19 +166,19 @@
 }
 
 .primaryAction {
-  color: #0b1119;
-  background: linear-gradient(145deg, #f6cf91, #d69150);
+  color: var(--product-ink);
+  background: var(--product-action);
   box-shadow: 0 1rem 2.8rem rgba(196, 123, 55, 0.2);
 }
 
 .primaryAction:hover {
-  color: #0b1119;
+  color: var(--product-ink);
 }
 
 .secondaryAction,
 .linkPanelActions a {
   border: 1px solid rgba(255, 255, 255, 0.13);
-  color: #eef5ff;
+  color: var(--product-text);
   background: rgba(255, 255, 255, 0.055);
 }
 
@@ -191,7 +203,7 @@
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 1.5rem;
-  background: #111721;
+  background: var(--product-surface);
   box-shadow: 0 2.5rem 6rem rgba(0, 0, 0, 0.45);
   transform: rotate(1deg);
 }
@@ -228,7 +240,7 @@
 }
 
 .featureGrid article > span {
-  color: #efbb74;
+  color: var(--product-gold);
   font-size: 1.05rem;
   font-weight: 900;
 }
@@ -312,7 +324,7 @@
 .documentSection li,
 .contactCard p,
 .callout p {
-  color: #a9b9cb;
+  color: var(--product-muted);
   font-size: 1.4rem;
   line-height: 1.78;
 }
@@ -421,7 +433,7 @@
 }
 
 .providerTable td {
-  color: #a9b9cb;
+  color: var(--product-muted);
   font-size: 1.25rem;
   line-height: 1.65;
 }
@@ -615,14 +627,14 @@
   gap: clamp(2rem, 5vw, 6rem);
   h2 { margin: 0; font-size: clamp(2.6rem, 3vw, 4rem); line-height: 1.12; }
   p:not(.eyebrow) { margin: 1.2rem 0; color: #bbcadb; font-size: 1.6rem; line-height: 1.6; }
-  small { color: #a9b9cb; font-size: 1.25rem; line-height: 1.5; }
+  small { color: var(--product-muted); font-size: 1.25rem; line-height: 1.5; }
   figure { margin: 0; }
   img { display: block; width: 100%; height: auto; border-radius: 1.5rem; }
   figcaption, [role="group"] { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; }
   figcaption { justify-content: space-between; margin-top: 1.3rem; }
-  button { border: 1px solid #56647a; background: transparent; color: #eef5ff; cursor: pointer;
+  button { border: 1px solid #56647a; background: transparent; color: var(--product-text); cursor: pointer;
     border-radius: 2rem; font-size: 1.35rem; padding: .9rem 1.4rem; min-height: 4rem; }
-  button[aria-pressed="true"] { color: #161619; background: #efbb74; border-color: #efbb74; }
+  button[aria-pressed="true"] { color: #161619; background: var(--product-gold); border-color: var(--product-gold); }
   button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
   @media (max-width: 820px) { grid-template-columns: 1fr; }
 }
@@ -652,7 +664,7 @@
   border-top: 1px solid #ffffff20;
   h2 { margin: 0; font-size: clamp(2.4rem, 3vw, 3.5rem); line-height: 1.14; }
   p { margin: 1.2rem 0; max-width: 75ch; color: #bbcadb; font-size: 1.55rem; line-height: 1.55; }
-  p:last-child { font-size: 1.35rem; color: #a9b9cb; }
+  p:last-child { font-size: 1.35rem; color: var(--product-muted); }
 }
 
 .proScreens {
@@ -693,4 +705,63 @@
   .proScreens a:last-child {
     grid-column: 1 / -1;
   }
+}
+
+.selectors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  padding: 1.2rem 1.2rem .4rem;
+  button {
+    padding: .8rem 1.3rem;
+    color: #edf4ff;
+    border: 1px solid #536076;
+    background: transparent;
+    border-radius: 2rem;
+    font-family: inherit; font-weight: 600; line-height: 1.45;
+    font-size: 1.3rem;
+    cursor: pointer;
+  }
+  button[aria-pressed=true] { color: #15171d; background: var(--product-gold); border-color: var(--product-gold); }
+  button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+}
+.film {
+  margin-top: 2rem;
+  summary { color: var(--product-gold); font-size: 1.5rem; cursor: pointer; }
+  video { display: block; width: min(960px,100%); height: auto; margin: 1.5rem auto; }
+}
+.page { overflow-wrap: anywhere; }
+.page [id] { scroll-margin-top: 10rem; }
+.page .previewMeta { color: var(--product-muted); font-size: 1.2rem; }
+.page .trustList { padding: 0; margin-top: 1.6rem; font-size: 1.25rem; }
+.page .eyebrow { margin-bottom: .9rem; }
+.page .primaryAction, .page .secondaryAction { min-height: 4.2rem; }
+.page .featureGrid h2 { margin-block: .8rem; }
+.page .featureGrid p { font-size: 1.5rem; }
+.page .mobilePreview strong { color: #fff; }
+.page .updates ul { padding-inline-start: 1.4em; }
+@media (max-width: 720px) {
+  .page .header { align-items: flex-start; }
+  .page .nav {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: .25rem;
+  }
+  .page .nav a { padding-inline: .6rem; overflow-wrap: normal; }
+  .page .brand { padding-right: 10.2rem; }
+  .page .brand strong { line-height: 1.2; }
+  .page .hero h1 { font-size: clamp(3.2rem, 9vw, 4.6rem); }
+  .page .heroLead { font-size: 1.7rem; line-height: 1.55; }
+  .page .nav a { min-height: 3.8rem; }
+}
+
+@media (max-width: 410px) {
+  .page .nav a { padding-inline: .25rem; font-size: 1.15rem; }
+  .page .brand { padding-right: 9rem; }
+  .page .actionRow a { padding-inline: .45rem; overflow-wrap: normal; }
+}
+@media (max-width: 370px) {
+  .page .nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page .brand { padding-right: 8.8rem; }
+  .page .nav .storeNavLink { padding-inline: .6rem; }
 }

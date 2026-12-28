@@ -92,6 +92,16 @@ describe("Projects reordering", () => {
         expect(within(crmCard!).queryAllByRole("link")).toHaveLength(0)
     })
 
+    test.each([
+        ["FlipClock Display", "/flipclock"],
+        ["VM One", "/vm-one"],
+    ])("links the %s card to the local case study", (name, path) => {
+        renderProjects()
+        const link = screen.getByRole("link", {name: "View project — " + name})
+        expect(link).toHaveAttribute("href", path)
+        expect(link).not.toHaveAttribute("target")
+    })
+
     test("links FlipClock Display to the Mac App Store", () => {
         renderProjects()
 

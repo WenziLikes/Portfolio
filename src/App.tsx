@@ -3,6 +3,7 @@ import {BrowserRouter, Navigate, Route, Routes, useLocation} from "react-router-
 import {AnalyticsConsentBanner, Footer, RouteMeta, ScrollToSection, SideBar} from "./components"
 import {MARKET_PAGE_PATHS} from "./content/marketPages"
 import {MAIN_SECTIONS} from "./content/site"
+import {FLIP_CLOCK_PRODUCT} from "./content/flipClock"
 import {VM_ONE} from "./content/vmOne"
 import {
     CopyrightPage,
@@ -42,16 +43,17 @@ const getStoredTheme = (): Theme => {
     }
 }
 
-const applyBrowserTheme = (theme: Theme) => {
+const applyBrowserTheme = (theme: Theme, product: boolean) => {
     const {themeColor, backgroundColor, statusBarStyle} = THEME_CHROME[theme]
+    document.documentElement.toggleAttribute("data-product-page", product)
 
     document.documentElement.setAttribute("data-theme", theme)
     document.documentElement.style.colorScheme = theme
-    document.documentElement.style.backgroundColor = backgroundColor
-    document.body.style.backgroundColor = backgroundColor
+    document.documentElement.style.backgroundColor = product ? "var(--product-base)" : backgroundColor
+    document.body.style.backgroundColor = document.documentElement.style.backgroundColor
 
     const themeColorMeta = document.querySelector('meta[name="theme-color"]')
-    themeColorMeta?.setAttribute("content", themeColor)
+    themeColorMeta?.setAttribute("content", product ? "#070a0f" : themeColor)
 
     const statusBarMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')
     statusBarMeta?.setAttribute("content", statusBarStyle)
@@ -103,8 +105,15 @@ export const AppContent: React.FC<AppContentProps> = ({initialTheme = "dark"}) =
     const [analyticsConsent, setAnalyticsConsent] = useState<AnalyticsConsentStatus>(() => getStoredAnalyticsConsent())
     const [theme, setTheme] = useState<Theme>(initialTheme)
 
+    const {pathname} = useLocation()
+    const path = pathname.replace(/\/+$/, "").toLowerCase()
+    const product = path === FLIP_CLOCK_PRODUCT.productPath || path === VM_ONE.path
+
     useEffect(() => {
-        applyBrowserTheme(theme)
+        applyBrowserTheme(product ? "dark" : theme, product)
+    }, [theme, product])
+
+    useEffect(() => {
         try {
             localStorage.setItem("theme", theme)
         } catch {
@@ -143,7 +152,7 @@ export const AppContent: React.FC<AppContentProps> = ({initialTheme = "dark"}) =
         },
         {
             element: <FlipClockLandingPage/>,
-            path: "/flipclock",
+            path: FLIP_CLOCK_PRODUCT.productPath,
         },
         {
             element: <FlipClockSupportPage/>,

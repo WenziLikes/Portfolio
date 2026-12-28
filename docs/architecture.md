@@ -121,8 +121,9 @@ Shared copy is centralized in the content modules. Product-specific legal copy, 
 | Source file | Owns |
 | --- | --- |
 | `src/content/site.ts` | Identity, navigation labels, target markets, about copy, expertise copy, experience timeline, resume content, Portfolio privacy/copyright copy, and route metadata |
-| `src/content/vmOne.ts` | VM One App Store metadata, product path, external support and policy links, and preview assets |
-| `src/content/flipClock.ts` | Shared FlipClock Display identity, App Store URL, release metadata, and product route |
+| [Product catalog](../src/products/catalog.ts) | Both apps’ versions, dates, URLs and system requirements. See the [sync workflow](../PRODUCTS.md). |
+| `src/content/vmOne.ts` | VM One booking preview and shared catalog fields |
+| `src/content/flipClock.ts` | FlipClock technology list and shared catalog fields |
 | `src/content/projects.ts` | Project IDs, titles, descriptions, proof points, stack labels, actions, and responsive image metadata |
 | `src/sections/projects/Projects.tsx` | Default display order and persisted custom order |
 | `src/content/marketPages.ts` | Regional landing-page content, market-specific claims, `hreflang` alternates, and regional route metadata |

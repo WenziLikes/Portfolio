@@ -60,6 +60,19 @@ describe("App routing", () => {
         expect(document.querySelectorAll('a[href="mailto:hello@viacheslavmurakhin.com"]').length).toBeGreaterThan(0)
     })
 
+    test.each([
+        ["/vm-one", "VM One", "PostgreSQL"],
+        ["/flipclock", "FlipClock Display", "Canvas 2D"],
+    ])("links %s to the project list and describes the developer’s work", (path, name, technology) => {
+        renderAt(path)
+        const links = screen.getAllByRole("link", {name: "Back to projects"})
+        expect(links).toHaveLength(2)
+        links.forEach(link => expect(link).toHaveAttribute("href", "/projects"))
+        const notes = screen.getByRole("region", {name: "How I built " + name})
+        expect(within(notes).getByText(technology)).toBeInTheDocument()
+        expect(document.documentElement).toHaveAttribute("data-product-page")
+    })
+
     test("renders the resume page on /resume", () => {
         renderAt("/resume")
 

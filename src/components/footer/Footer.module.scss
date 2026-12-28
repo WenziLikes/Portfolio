@@ -260,3 +260,19 @@
     display: none;
   }
 }
+
+:global(html[data-product-page]) .footer {
+  --light-blue: var(--product-gold);
+  --muted-text: var(--product-muted);
+  --text-color: var(--product-text);
+  background: var(--product-base);
+  color: var(--product-text);
+
+  .primaryCta {
+    background: var(--product-action);
+    border-color: transparent;
+    color: var(--product-ink);
+  }
+
+  .secondaryCta:hover { border-color: var(--product-gold); }
+}

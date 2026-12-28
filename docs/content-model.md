@@ -13,8 +13,9 @@ That is one of the core engineering decisions in the repository: the portfolio i
 | File | What it owns |
 | --- | --- |
 | [`src/content/site.ts`](../src/content/site.ts) | Identity, SEO metadata, target markets, language coverage, navigation labels, about copy, expertise copy, experience data, resume data, portfolio `/privacy` and `/copyright` copy, and base route metadata |
-| [`src/content/vmOne.ts`](../src/content/vmOne.ts) | VM One identity, App Store release details, product path, external links, stack, and booking preview |
-| [`src/content/flipClock.ts`](../src/content/flipClock.ts) | Canonical FlipClock Display product name, App Store URL, release metadata, and product route |
+| [Product catalog](../src/products/catalog.ts) | Both apps’ versions, dates, URLs and system requirements. See the [sync workflow](../PRODUCTS.md). |
+| [`src/content/vmOne.ts`](../src/content/vmOne.ts) | VM One booking preview and shared catalog fields |
+| [`src/content/flipClock.ts`](../src/content/flipClock.ts) | FlipClock technology list and shared catalog fields |
 | [`src/content/projects.ts`](../src/content/projects.ts) | Project identities, descriptions, stack labels, CTA links, proof points, and responsive image metadata |
 | [`src/sections/projects/Projects.tsx`](../src/sections/projects/Projects.tsx) | Default display order and browser-local custom ordering |
 | [`src/content/marketPages.ts`](../src/content/marketPages.ts) | Canada, USA, and Europe landing-page copy plus regional route metadata and alternate links |
@@ -82,7 +83,7 @@ This keeps regional positioning in one place instead of scattering it across hom
 | Resume route | `src/content/site.ts`, `src/pages/resume/Resume.tsx`, and `src/utils/contact.ts` |
 | Downloadable resume PDF | `/resume` route rendered through `scripts/export-resume.mjs` |
 | Portfolio `/privacy` and `/copyright` pages | `src/content/site.ts` |
-| `/flipclock/support`, `/flipclock/privacy`, and `/flipclock/terms` | `src/pages/flipclock/FlipClockPages.tsx`; canonical product metadata remains in `src/content/flipClock.ts` |
+| `/flipclock/support`, `/flipclock/privacy`, and `/flipclock/terms` | `src/pages/flipclock/FlipClockPages.tsx`; canonical product metadata remains in `src/products/catalog.ts` |
 | Regional landing pages | `src/content/marketPages.ts` and `src/content/site.ts` |
 | Route metadata and schema | `src/content/site.ts`, `src/content/marketPages.ts`, and `src/seo.ts` |
 
@@ -177,13 +178,13 @@ Then review:
 
 ### Updating VM One
 
-Use `VM_ONE.appStoreUrl` for the card, resume, download button, and application metadata. The footer opens `/vm-one`. On release, check `version`, `versionReleaseDate` (UTC) and `minimumOsVersion` against the App Store. Keep the original `releaseDate` unchanged. Describe pending iOS work separately from the shipped features. When Apple releases the new version, update the staff alert paragraph and its browser test. The product page and structured data use the same values.
+Use `VM_ONE.appStoreUrl` for the card, resume, download button, and application metadata. The footer and **View project** open `/vm-one`. In `src/products/catalog.ts`, check `version`, `versionReleaseDate` (UTC) and `minimumOsVersion` against the App Store. Keep the original `releaseDate` unchanged. Describe pending iOS work separately from the shipped features. When Apple releases the new version, update all four translations in `src/products/storyCopy.ts` and the corresponding tests. The product page and structured data use the same values.
 
 [ProductPage.tsx](../src/pages/product/ProductPage.tsx) provides the shared navigation, download actions, release details and links for VM One and FlipClock Display. VM One links to the studio site's support and privacy pages and Apple's standard license. Keep the studio sign-in separate from the public [booking walkthrough](../src/pages/vmOne/VmOnePage.tsx). Regenerate the PDF after changing the resume.
 
 ### Updating FlipClock Display release metadata
 
-Check the [Mac App Store listing](https://apps.apple.com/ca/app/flipclock-display/id6759590290?mt=12) for the public version and compatibility. Edit `src/content/flipClock.ts` when the listing URL, version, minimum macOS version, or release metadata changes. Preserve the original launch date and record the current release date in UTC.
+Check the [Mac App Store listing](https://apps.apple.com/ca/app/flipclock-display/id6759590290?mt=12) for the public version and compatibility. Edit `src/products/catalog.ts` when the listing URL, version, minimum macOS version, or release metadata changes. Preserve the original launch date and record the current release date in UTC.
 
 Then review:
 
@@ -223,7 +224,7 @@ For FlipClock Display, edit the product-specific support, privacy, terms, email 
 - `/flipclock/support`
 - `/flipclock/privacy`
 - `/flipclock/terms`
-- `src/content/flipClock.ts` if the product version, release date, App Store link, or other canonical metadata also changed
+- `src/products/catalog.ts` if the product version, release date, App Store link, or other canonical metadata also changed
 - `docs/legal-and-brand.md`
 
 ## Content Change Checklist

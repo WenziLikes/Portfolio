@@ -1,3 +1,4 @@
+import {Link} from "react-router-dom"
 import React from "react"
 import styles from "./Card.module.scss"
 import type {CardInfo} from "../../content/projects"
@@ -151,12 +152,21 @@ const Card: React.FC<CardProps> = ({
                             const actionClassName = `${styles.card__button} ${isPrimaryAction ? styles.card__buttonPrimary : styles.card__buttonGhost}`
                             const actionLabel = isPrimaryAction ? featuredActionLabel ?? action.label : action.label
 
+                            if (action.href.startsWith("/")) {
+                                return (
+                                    <Link key={action.href} className={actionClassName} to={action.href}
+                                          aria-label={actionLabel + " — " + title}>
+                                        {actionLabel}
+                                    </Link>
+                                )
+                            }
+
                             return (
                                 <a
                                     className={actionClassName}
                                     href={action.href}
                                     key={action.label}
-                                    target={action.href.startsWith("/") ? undefined : "_blank"}
+                                    target="_blank"
                                     rel="noreferrer noopener"
                                 >
                                     {actionLabel}
