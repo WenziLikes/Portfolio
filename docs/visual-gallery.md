@@ -1,5 +1,7 @@
 # Visual Gallery
 
+**December 28 · FlipClock on iPhone and iPad 1.1.0 (15).** [Desktop comparison](assets/flipclock-themes-desktop.png) · [Mobile comparison](assets/flipclock-themes-mobile.png). The [four theme examples](https://viacheslavmurakhin.com/flipclock#pro-themes) show Free and active Pro side by side. The five plan examples remain separate. The Mac 1.4.0 preview has a new [poster](../src/assets/img/projects/flipclock-poster-140.png) and [20-second recording](../src/assets/img/projects/flipclock-preview-140.mp4) from the development interface.
+
 **December 28 · FlipClock for Mac 1.4.0 Preview.** [Clock](../src/assets/img/projects/flipclock-clock-140-c69c481a.png) · [Schedule](../src/assets/img/projects/flipclock-schedule-140-903470e6.png) · [Background · Pro](../src/assets/img/projects/flipclock-background-140-ddec4aba.png). Captured in the development interface with simulated macOS capabilities and Pro access. The Mac App Store download remains 1.2.0.
 
 **December 27 · FlipClock Pro preview.** [Support gallery](https://viacheslavmurakhin.com/flipclock/support#pro-preview) · [Desktop](./assets/flipclock-pro-desktop.png) · [Phone](./assets/flipclock-pro-mobile.png). Five screenshots show annual plans on Mac, iPad and iPhone, lifetime access on iPhone and the landscape layout. Prices are examples. The development build introduces sustained wind audio at 15 km/h and stronger gusts from 25 km/h. The public Mac release remains 1.2.0.
@@ -11,7 +13,7 @@ Run `npm run docs:screenshots -- --grep "five FlipClock Pro"` to refresh just th
 The [FlipClock Display](https://viacheslavmurakhin.com/flipclock) and [VM One](https://viacheslavmurakhin.com/vm-one) pages share their galleries with VMNorth. Use **View project** on either card, then **Back to projects** at the top or bottom of the page. The return link reads **Назад к проектам** in Russian browsers.
 
 
-- **VM One 0.1.83** · [Desktop](assets/vm-one-alerts-desktop.png) · [Phone](assets/vm-one-alerts-mobile.png). The [sign-in screen](../src/assets/img/projects/vm-one-passkey.webp) shows passkey and email options in the 0.1.82 (152) Release build on an iPhone 16 Pro Max simulator. A simulated notification selects a fictional consultation in My schedule.
+- **VM One 0.1.83** · [Desktop](assets/vm-one-alerts-desktop.png) · [Phone](assets/vm-one-alerts-mobile.png). The [sign-in screen](../src/assets/img/projects/vm-one-passkey-153.webp) shows passkey and email options in the 0.1.83 (153) Release build on an iPhone 16 Pro Max simulator. The [second screen](../src/assets/img/projects/vm-one-alert-153.webp) shows a fictional consultation in My schedule. A simulator-only permission prompt and a local test server enabled the notification test.
 - **FlipClock 1.1.0 preview** · [Desktop](assets/flipclock-devices-desktop.png) · [Phone](assets/flipclock-devices-mobile.png). The app images come from iPhone and iPad simulators. The portrait iPad has settings below the clock. The website still links to the Mac 1.2.0 release.
 
 Run `npm run docs:screenshots` to recapture the web layouts. The embedded app images are separate assets. Replace those from a verified application build when the interface changes.

@@ -6,6 +6,13 @@ Dates below refer to milestones on the portfolio's `main` branch. VM One and Fli
 
 Future releases should add an entry at the top and may use the [release notes template](./docs/release-notes-template.md) for verification and rollback detail.
 
+## 2026-12-29 UTC
+
+- Compared free and unlocked themes on iPhone and iPad in the FlipClock case study and support page. Updated the Mac 1.4.0 preview video and poster.
+- Replaced both VM One studio examples with captures from 0.1.83 (153). The appointment uses sample data.
+- Restored the Projects heading immediately when returning from a case study.
+- Added browser checks for all four theme images and their links, the five pricing screens, and the preview video.
+
 ## 2026-12-28 UTC
 
 - Added links to both case studies from Projects, return links above and below each overview, and developer notes for [FlipClock Display](https://viacheslavmurakhin.com/flipclock#developer-notes) and [VM One](https://viacheslavmurakhin.com/vm-one#developer-notes).

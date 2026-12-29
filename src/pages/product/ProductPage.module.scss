@@ -667,6 +667,28 @@
   p:last-child { font-size: 1.35rem; color: var(--product-muted); }
 }
 
+.themePairs {
+  display: grid;
+  grid-template-columns: 1fr 1.63fr;
+  gap: clamp(18px, 3vw, 42px);
+  margin: 2.2rem auto;
+  max-width: 1080px;
+}
+.themePair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-content: start;
+  figure { margin: 0; }
+  a { display: block; cursor: zoom-in; }
+  img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  figcaption { margin-top: 10px; font-size: 1.35rem; line-height: 1.4; text-align: center; }
+}
+@media (max-width: 760px) {
+  .themePairs { grid-template-columns: minmax(0, 1fr); }
+  .themePair:first-child { max-width: 410px; margin: auto; }
+}
+
 .proScreens {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 3fr);

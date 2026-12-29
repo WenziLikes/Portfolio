@@ -32,7 +32,7 @@ export const VM_ONE_PRODUCT = {
     termsUrl: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
     releaseDate: "2026-12-05",
     build: 153,
-    simulatorCapture: "0.1.82 (152)",
+    simulatorCapture: "0.1.83 (153)",
     version: "0.1.83",
     versionReleaseDate: "2026-12-28",
     storeName: "App Store",

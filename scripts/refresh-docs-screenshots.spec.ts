@@ -105,6 +105,18 @@ test("capture all five FlipClock Pro previews on desktop and mobile", async ({br
                 animations: "disabled",
                 caret: "hide",
             })
+            const themes = page.locator("#pro-themes")
+            await expect(themes.locator("img")).toHaveCount(4)
+            await themes.locator("img").evaluateAll(nodes => Promise.all(nodes.map(node => {
+                const image = node as HTMLImageElement
+                image.loading = "eager"
+                return image.decode()
+            })))
+            await themes.screenshot({
+                path: path.join(ASSETS_DIR, "flipclock-themes-" + name + ".png"),
+                animations: "disabled",
+                caret: "hide",
+            })
         } finally {
             await page.context().close()
         }

@@ -34,8 +34,7 @@ for (const name of ['product/ProductPage', 'vmOne/VmOnePage']) {
     // Portfolio uses a 10px root. Preserve the scale without resetting VMNorth's root.
     output.set(moduleDir+basename(name)+'.module.css', css.replace(/(\d*\.?\d+)rem\b/g, (_,n)=> Number((Number(n)*10).toFixed(4))+'px')+'\n')
 }
-const aliases = {clockIcon:'icon.png', imgRain:'banff-rain.jpg', imgDusk:'banff-dusk.jpg', imgSnow:'banff-snow.jpg',
-    imgMint:'mint.jpg',imgPreview:'preview.mp4'}
+const aliases = {clockIcon:'icon.png', imgRain:'banff-rain.jpg', imgDusk:'banff-dusk.jpg', imgSnow:'banff-snow.jpg'}
 let media = generated
 for (const line of read(moduleDir+'media.ts').toString().trim().split(/\r?\n/)) {
     const match = line.match(/^export \{default as (\w+)\} from "\.\.\/assets\/img\/projects\/([\w.-]+)"$/)

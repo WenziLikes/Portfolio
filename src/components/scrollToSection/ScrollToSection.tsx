@@ -1,7 +1,7 @@
 import React, {useEffect} from "react"
 import {useLocation} from "react-router-dom"
 import {MAIN_PATHS, getSectionIdFromPath} from "../../constants/navigation"
-import {scrollToSectionId} from "../../utils/scroll"
+import {getMainContentElement, scrollToSectionId} from "../../utils/scroll"
 
 const ScrollToSection: React.FC = () => {
     const {pathname} = useLocation()
@@ -31,12 +31,24 @@ const ScrollToSection: React.FC = () => {
             return
         }
 
-        if (scrollToSectionId(sectionId, "auto")) {
+        // Returning from a product page must not inherit a pending smooth scroll.
+        const position = () => {
+            const content = sectionId === "projects" ? getMainContentElement() : null
+            if (!content) return scrollToSectionId(sectionId, "auto")
+            const saved = content.style.scrollBehavior
+            content.style.scrollBehavior = "auto"
+            try {
+                return scrollToSectionId(sectionId, "auto")
+            } finally {
+                content.style.scrollBehavior = saved
+            }
+        }
+        if (position()) {
             return
         }
 
         requestAnimationFrame(() => {
-            scrollToSectionId(sectionId, "auto")
+            position()
         })
     }, [pathname])
 

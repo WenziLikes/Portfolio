@@ -120,7 +120,7 @@ test("VM One case study shows web and mobile screens without signing in", async 
     await expect(returnLinks.first()).toHaveAttribute("href", "/projects")
 
     await expect(page.getByText(/tapping an older booking notification/i)).toBeVisible()
-    await expect(page.locator("#studio-alerts")).toContainText("0.1.82 (152)")
+    await expect(page.locator("#studio-alerts")).toContainText("0.1.83 (153)")
     const screens = page.locator("article img")
     await expect(screens).toHaveCount(6)
     await expect(page.locator("#studio-alerts img")).toHaveCount(2)
@@ -467,4 +467,25 @@ test("FlipClock mobile preview shows both layouts and identifies simulated sync"
     }
     await page.goto("/flipclock/support")
     await expect(page.getByRole("link", {name: /simulated sync/i})).toBeVisible()
+})
+
+test("FlipClock shows both Pro states for each device and the current movie", async ({page}) => {
+    for (const url of ["/flipclock", "/flipclock/support"]) {
+        await page.goto(url)
+        await expect(page.locator("#pro-preview img")).toHaveCount(5)
+        const states = page.locator("#pro-themes img")
+        await expect(states).toHaveCount(4)
+        const sources = await states.evaluateAll(async nodes => Promise.all(nodes.map(async node => {
+            const img = node as HTMLImageElement
+            img.loading = "eager"
+            await img.decode()
+            return img.closest("a")?.href === img.src ? img.src : ""
+        })))
+        expect(new Set(sources).size).toBe(4)
+        expect(sources).not.toContain("")
+        if (url === "/flipclock") {
+            await expect(page.locator("video")).toHaveAttribute("poster", /flipclock-poster-140/)
+            await expect(page.locator("video source")).toHaveAttribute("src", /flipclock-preview-140/)
+        }
+    }
 })

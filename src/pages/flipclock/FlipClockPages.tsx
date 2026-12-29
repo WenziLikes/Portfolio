@@ -1,4 +1,4 @@
-import {ProductStory, ProGallery} from "../../products/ProductStory"
+import {ProductStory, ProGallery, ThemeComparison} from "../../products/ProductStory"
 import {MAC_PREVIEW} from "../../products/clockCopy"
 import React from "react"
 import {Link} from "react-router-dom"
@@ -152,6 +152,7 @@ export const FlipClockSupportPage: React.FC = () => (
                 <ProGallery locale="en-us" className={styles.proScreens}/>
                 <p>{MAC_PREVIEW["en-us"].planNote}</p>
             </section>
+            <ThemeComparison locale="en-us"/>
 
             <section className={styles.documentSection}>
                 <h2>Privacy and legal questions</h2>

@@ -25,6 +25,32 @@ function Photo({src, alt, eager = false, wide = false}: {
     </a>
 }
 
+export function ThemeComparison({locale}: {locale: SiteLocale}) {
+    const p = MAC_PREVIEW[locale]
+    const devices = [
+        ["iPhone", images.imgPhoneFree, images.imgPhoneActive, 864, 1878],
+        ["iPad", images.imgPadFree, images.imgPadActive, 1320, 1760],
+    ] as const
+    return <section className={s.mobilePreview} id="pro-themes">
+        <h2>{p.badgeTitle}</h2>
+        <p>{p.badgeHelp}</p>
+        <div className={s.themePairs}>
+            {devices.map(([device, free, active, width, height]) =>
+                <div key={device} className={s.themePair}>
+                    {[free, active].map((src, i) => {
+                        const label = device + " · " + (i ? p.activeThemes : p.freeThemes)
+                        return <figure key={src}>
+                            <a href={src} target="_blank" rel="noreferrer">
+                                <img src={src} alt={label} width={width} height={height} loading="lazy"/>
+                            </a>
+                            <figcaption>{label}</figcaption>
+                        </figure>
+                    })}
+                </div>)}
+        </div>
+    </section>
+}
+
 export function ProGallery({locale, className}: {locale: SiteLocale; className: string}) {
     const p = MAC_PREVIEW[locale]
     const entries = [
@@ -72,7 +98,7 @@ function ClockDetail({locale, syncUrl}: {locale: SiteLocale; syncUrl: string}) {
             <p>{c.purchase}</p>
             <details className={s.film}>
                 <summary>{c.watch}</summary>
-                <video controls playsInline preload="none" poster={images.imgMint} width="960" height="540" aria-label={c.watch}>
+                <video controls playsInline preload="none" poster={images.imgPoster} width="1280" height="720" aria-label={c.watch}>
                     <source type="video/mp4" src={images.imgPreview}/>
                 </video>
             </details>
@@ -122,6 +148,7 @@ function ClockDetail({locale, syncUrl}: {locale: SiteLocale; syncUrl: string}) {
             <ProGallery locale={locale} className={s.proScreens}/>
             <p>{p.planNote}</p>
         </section>
+        <ThemeComparison locale={locale}/>
     </>
 }
 
