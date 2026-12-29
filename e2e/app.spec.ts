@@ -1,3 +1,4 @@
+import {readFileSync} from "node:fs"
 import {expect, test} from "@playwright/test"
 
 const VM_ONE_STORE_URL = "https://apps.apple.com/ca/app/vm-one/id6840408615"
@@ -155,6 +156,35 @@ test("FlipClock Display route exposes the live Mac App Store listing", async ({p
     await expect(page.getByText(/Apple silicon · macOS 13 or later/i)).toBeVisible()
     await expect(page.getByText(/Mac App Store · 1\.2\.0/i)).toBeVisible()
     await expect(page.locator("time[datetime='2026-11-28']")).toHaveText("November 28, 2026 (UTC)")
+})
+
+test("FlipClock 1.4.0 Preview switches every Mac screenshot and full-size link", async ({page}) => {
+    await page.goto("/flipclock")
+    const gallery = page.locator('[data-clock-preview="1.4.0"]')
+    await expect(gallery.getByText("macOS · 1.4.0 Preview")).toBeVisible()
+    await expect(gallery.getByText(/Mac App Store · 1\.2\.0/)).toBeVisible()
+    const image = gallery.locator("img")
+    const items = [
+        ["Clock", "flipclock-clock-140-c69c481a.png"],
+        ["Schedule", "flipclock-schedule-140-903470e6.png"],
+        ["Background · Pro", "flipclock-background-140-ddec4aba.png"],
+    ]
+    await expect(gallery.getByRole("button")).toHaveCount(items.length)
+    for (const [label, file] of [...items, items[0]]) {
+        const button = gallery.getByRole("button", {name: label, exact: true})
+        await button.click()
+        await expect(button).toHaveAttribute("aria-pressed", "true")
+        await expect(gallery.locator('[aria-pressed="true"]')).toHaveCount(1)
+        await expect(image).toHaveAttribute("alt", "FlipClock Display · macOS · 1.4.0 Preview · " + label)
+        const src = await image.evaluate(async (img: HTMLImageElement) => {
+            await img.decode()
+            return img.currentSrc
+        })
+        expect(await gallery.locator("a").evaluate((a: HTMLAnchorElement) => a.href)).toBe(src)
+        const response = await page.request.get(src)
+        expect(response.ok()).toBeTruthy()
+        expect((await response.body()).equals(readFileSync("src/assets/img/projects/" + file))).toBe(true)
+    }
 })
 
 test("product pages return to Projects and restore the portfolio theme", async ({page}) => {

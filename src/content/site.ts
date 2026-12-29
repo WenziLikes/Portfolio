@@ -1,5 +1,5 @@
 import {isAnalyticsEnabled} from "../utils/analytics"
-import flipClockPreview from "../assets/img/projects/flip-clock-1200.png"
+import flipClockPreview from "../assets/img/projects/flipclock-clock-140-c69c481a.png"
 import {FLIP_CLOCK_PRODUCT} from "./flipClock"
 import {MARKET_ROUTE_META, type MarketAlternateLink} from "./marketPages"
 import {VM_ONE} from "./vmOne"

@@ -35,7 +35,7 @@ for (const name of ['product/ProductPage', 'vmOne/VmOnePage']) {
     output.set(moduleDir+basename(name)+'.module.css', css.replace(/(\d*\.?\d+)rem\b/g, (_,n)=> Number((Number(n)*10).toFixed(4))+'px')+'\n')
 }
 const aliases = {clockIcon:'icon.png', imgRain:'banff-rain.jpg', imgDusk:'banff-dusk.jpg', imgSnow:'banff-snow.jpg',
-    imgSchedule120:'schedule-120.jpg',imgBackground120:'background-120.jpg',imgMint:'mint.jpg',imgPreview:'preview.mp4'}
+    imgMint:'mint.jpg',imgPreview:'preview.mp4'}
 let media = generated
 for (const line of read(moduleDir+'media.ts').toString().trim().split(/\r?\n/)) {
     const match = line.match(/^export \{default as (\w+)\} from "\.\.\/assets\/img\/projects\/([\w.-]+)"$/)

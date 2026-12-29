@@ -1,5 +1,7 @@
 # Visual Gallery
 
+**December 28 · FlipClock for Mac 1.4.0 Preview.** [Clock](../src/assets/img/projects/flipclock-clock-140-c69c481a.png) · [Schedule](../src/assets/img/projects/flipclock-schedule-140-903470e6.png) · [Background · Pro](../src/assets/img/projects/flipclock-background-140-ddec4aba.png). Captured in the development interface with simulated macOS capabilities and Pro access. The Mac App Store download remains 1.2.0.
+
 **December 27 · FlipClock Pro preview.** [Support gallery](https://viacheslavmurakhin.com/flipclock/support#pro-preview) · [Desktop](./assets/flipclock-pro-desktop.png) · [Phone](./assets/flipclock-pro-mobile.png). Five screenshots show annual plans on Mac, iPad and iPhone, lifetime access on iPhone and the landscape layout. Prices are examples. The development build introduces sustained wind audio at 15 km/h and stronger gusts from 25 km/h. The public Mac release remains 1.2.0.
 
 Run `npm run docs:screenshots -- --grep "five FlipClock Pro"` to refresh just these two files. The full command includes the same check. On macOS the documentation run can use installed Chrome when Playwright Chromium is missing. It opens the support page in dark mode at widths of 1280 and 390 pixels, waits for all five images to decode and checks their links. The capture covers the whole gallery section, including content below the first screen.

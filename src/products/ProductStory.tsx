@@ -44,10 +44,11 @@ export function ProGallery({locale, className}: {locale: SiteLocale; className: 
 function ClockPreview({locale}: {locale: SiteLocale}) {
     const c = FLIPCLOCK_PRODUCT[locale]
     const [index, select] = useState(0)
-    const src = [images.clock, images.imgSchedule120, images.imgBackground120][index]
+    const src = [images.clock, images.imgSchedule140, images.imgBackground140][index]
     return <>
+        <div className={s.galleryLabel}>{c.galleryLabel}</div>
         <a href={src} target="_blank" rel="noreferrer">
-            <img src={src} width="1200" height="750" alt={clock.name + " · " + c.demos[index]}/>
+            <img src={src} width="1200" height="750" alt={clock.name + " · " + c.galleryLabel + " · " + c.demos[index]}/>
         </a>
         <div className={s.selectors} role="group" aria-label={c.looks}>
             {c.demos.map((title, i) => <button key={title} type="button" aria-pressed={i === index}
@@ -175,7 +176,7 @@ export function ProductStory({kind, locale, actions, portfolio, extra, syncUrl =
                 {actions}
                 <ul className={s.trustList}>{trust.map(line => <li key={line}>{line}</li>)}</ul>
             </div>
-            <div className={s.previewCard}>
+            <div className={s.previewCard} data-clock-preview={isClock ? clock.preview.macVersion : undefined}>
                 {isClock ? <ClockPreview locale={locale}/> :
                     <div className={v.phones}>
                         <Photo src={images.imgBooking} alt={t.shots[0]} eager/>
