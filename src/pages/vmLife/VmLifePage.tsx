@@ -5,8 +5,8 @@ import ui from "./VmLifePage.module.scss"
 
 const product = {
     name: "VM Life", icon: "/vm-life-media/icon.png", platform: "iPhone",
-    path: "/vm-life", supportUrl: "/vm-life/support", privacyUrl: "/vm-life/privacy",
-    termsUrl: "/vm-life/terms", appStoreUrl: "/vm-life#screens", storeName: "See app",
+    path: "/vm-life", supportUrl: "https://vmnorth.com/vm-life/support", privacyUrl: "https://vmnorth.com/vm-life/privacy",
+    termsUrl: "https://vmnorth.com/vm-life/terms", appStoreUrl: "/vm-life#screens", storeName: "See app",
     version: "1.0", versionReleaseDate: "",
 }
 

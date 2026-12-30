@@ -102,8 +102,8 @@ test("VM One case study shows web and mobile screens without signing in", async 
     const navigation = page.getByRole("navigation", {name: "VM One"})
     await expect(navigation.getByRole("link", {name: "Overview"})).toHaveAttribute("aria-current", "page")
     await expect(navigation.getByRole("link", {name: "App Store"})).toHaveAttribute("href", VM_ONE_STORE_URL)
-    await expect(navigation.getByRole("link", {name: "Support"})).toHaveAttribute("href", "https://booking.vmnorth.com/support")
-    await expect(navigation.getByRole("link", {name: "Privacy"})).toHaveAttribute("href", "https://booking.vmnorth.com/privacy")
+    await expect(navigation.getByRole("link", {name: "Support"})).toHaveAttribute("href", "https://vmnorth.com/vm-one/support")
+    await expect(navigation.getByRole("link", {name: "Privacy"})).toHaveAttribute("href", "https://vmnorth.com/vm-one/privacy")
     await expect(navigation.getByRole("link", {name: "Terms"})).toHaveAttribute(
         "href",
         "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
@@ -487,5 +487,16 @@ test("FlipClock shows both Pro states for each device and the current movie", as
             await expect(page.locator("video")).toHaveAttribute("poster", /flipclock-poster-140/)
             await expect(page.locator("video source")).toHaveAttribute("src", /flipclock-preview-140/)
         }
+    }
+})
+
+test("VM Life links to the studio's help and legal pages while in preview", async ({page}) => {
+    await page.goto("/vm-life")
+    const navigation = page.getByRole("navigation", {name: "VM Life"})
+    for (const section of ["Support", "Privacy", "Terms"]) {
+        await expect(navigation.getByRole("link", {name: section})).toHaveAttribute(
+            "href",
+            "https://vmnorth.com/vm-life/" + section.toLowerCase()
+        )
     }
 })
