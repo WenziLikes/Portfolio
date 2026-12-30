@@ -18,6 +18,8 @@ const indexableRoutes = [
     "/projects",
     "/resume",
     "/vm-one",
+    "/vm-life",
+    "/vm-life/support",
     "/flipclock",
     "/flipclock/support",
     "/canada",
@@ -28,6 +30,8 @@ const indexableRoutes = [
 const nonIndexableRoutes = [
     "/privacy",
     "/copyright",
+    "/vm-life/privacy",
+    "/vm-life/terms",
     "/flipclock/privacy",
     "/flipclock/terms",
 ]
@@ -35,6 +39,10 @@ const nonIndexableRoutes = [
 const prerenderedRoutes = [...indexableRoutes, ...nonIndexableRoutes]
 
 const expectedRedirectRules = [
+    "/vm-life /vm-life/ 200",
+    "/vm-life/support /vm-life/support/ 200",
+    "/vm-life/privacy /vm-life/privacy/ 200",
+    "/vm-life/terms /vm-life/terms/ 200",
     "/flipclock /flipclock/ 200",
     "/flipclock/support /flipclock/support/ 200",
     "/flipclock/privacy /flipclock/privacy/ 200",
@@ -102,7 +110,7 @@ const verifyBuildFiles = async () => {
     assert.ok(manifest.name || manifest.short_name, "The web manifest is missing an application name")
     assert.match(robotsSource, new RegExp(`${productionOrigin.replaceAll(".", "\\.")}\/sitemap\\.xml`))
     const sitemapDates = [...sitemapSource.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(([, date]) => date)
-    assert.equal(sitemapDates.length, 12)
+    assert.equal(sitemapDates.length, indexableRoutes.length)
     assert.ok(new Set(sitemapDates).size > 1, "A single deployment date would hide independent page edits")
     for (const date of sitemapDates) {
         assert.equal(new Date(date).toISOString().slice(0, 10), date)

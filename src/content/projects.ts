@@ -74,6 +74,24 @@ export const PROJECTS_INFO: CardInfo[] = [
         year: "2026",
     },
     {
+        actions: [{href: "/vm-life", label: "View project"}],
+        description: "An iPhone workspace for bills, tasks and documents. See the week ahead, check the source of a bill and set a reminder.",
+        eyebrow: "iPhone preview",
+        id: 7,
+        image: {
+            src: "/vm-life-media/today.png",
+            width: 660, height: 1434,
+            alt: "VM Life daily overview with two sample bills and a library reminder",
+            fit: "contain", frameInset: "2rem", hoverScale: 1, scale: 1,
+        },
+        productUrl: "/vm-life",
+        proofPoints: ["Private testing", "Daily overview", "Account controls"],
+        scope: "iOS / Private testing",
+        stack: ["SwiftUI", "Java", "Spring Boot", "PostgreSQL"],
+        title: "VM Life",
+        year: "2026",
+    },
+    {
         actions: [
             {
                 href: "https://vmnorth.com",

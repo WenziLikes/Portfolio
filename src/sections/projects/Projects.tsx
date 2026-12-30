@@ -19,7 +19,7 @@ const PROJECTS_SUBTITLE_LINES = [
 const PROJECTS_SUBTITLE = PROJECTS_SUBTITLE_LINES.join(" ")
 const PROJECTS_SUBTITLE_LINES_MOBILE = PROJECTS_SUBTITLE_LINES
 
-const DEFAULT_PROJECT_IDS = [6, 5, 4, 2, 1, 3]
+const DEFAULT_PROJECT_IDS = [6, 5, 4, 7, 2, 1, 3]
 
 const getDefaultProjects = (): CardInfo[] => {
     const projectsById = new Map(PROJECTS_INFO.map((card) => [card.id, card]))

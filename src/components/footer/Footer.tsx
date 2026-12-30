@@ -13,6 +13,7 @@ const footerLinks = [
     {label: "Portfolio", to: "/"},
     {label: "Resume", to: "/resume"},
     {label: VM_ONE.name, to: VM_ONE.path},
+    {label: "VM Life", to: "/vm-life"},
     {label: FLIP_CLOCK_PRODUCT.name, to: FLIP_CLOCK_PRODUCT.productPath},
     ...MARKET_PAGES.map((page) => ({label: page.marketLabel, to: page.path})),
     {label: "Privacy", to: "/privacy"},

@@ -51,9 +51,9 @@ describe("seo configuration", () => {
     test("renders sitemap with public portfolio routes only", () => {
         const xml = getSitemapXml()
         const pages = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g))
-        expect(pages).toHaveLength(12)
+        expect(pages).toHaveLength(14)
         const dates = new Map(pages.map(([, url, date]) => [new URL(url).pathname, date]))
-        expect(dates.size).toBe(12)
+        expect(dates.size).toBe(14)
         for (const date of dates.values()) {
             expect(new Date(date).toISOString().slice(0, 10)).toBe(date)
         }

@@ -576,6 +576,32 @@ export const ROUTE_META: Record<string, RouteMetaEntry> = {
         robots: "noindex,follow",
         title: SITE_META.title,
     },
+    "/vm-life": {
+        title: "VM Life for iPhone | Project preview", path: "/vm-life",
+        description: "See the iPhone app for organising bills, documents, tasks and dates in private testing. Explore five screenshots and developer notes.",
+        keywords: ["VM Life", "iPhone", "SwiftUI", "reminders"],
+        ogType: "website",
+    },
+    "/vm-life/support": {
+        title: "VM Life support", path: "/vm-life/support",
+        description: "Get help with sign-in, reminders, disconnection, export and account deletion in VM Life.",
+        keywords: ["VM Life", "iPhone", "SwiftUI", "reminders"],
+        ogType: "website",
+    },
+    "/vm-life/privacy": {
+        title: "VM Life privacy policy", path: "/vm-life/privacy",
+        description: "How VM Life handles account data, documents, connected services and deletion requests.",
+        keywords: ["VM Life", "iPhone", "SwiftUI", "reminders"],
+        ogType: "website",
+        robots: "noindex,follow",
+    },
+    "/vm-life/terms": {
+        title: "VM Life terms of use", path: "/vm-life/terms",
+        description: "Terms for the VM Life personal workspace on iPhone and the web.",
+        keywords: ["VM Life", "iPhone", "SwiftUI", "reminders"],
+        ogType: "website",
+        robots: "noindex,follow",
+    },
     [VM_ONE.path]: {
         description: "Download VM One for iPhone and iPad on the App Store. Book appointments, sign in with a passkey or email code and open assigned visits from alerts.",
         keywords: ["VM One", "App Store", "iPhone", "iPad", "online booking platform", "Next.js", "React Native", "PostgreSQL"],

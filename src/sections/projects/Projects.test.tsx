@@ -36,7 +36,7 @@ describe("Projects reordering", () => {
     test("features VM One and links to the App Store by default", () => {
         renderProjects()
 
-        expect(getProjectOrder()).toEqual(["VM One", "VM North", "FlipClock Display", "CRM Dashboard", "E42 Store", "Portfolio"])
+        expect(getProjectOrder()).toEqual(["VM One", "VM North", "FlipClock Display", "VM Life", "CRM Dashboard", "E42 Store", "Portfolio"])
         expect(screen.getByRole("link", {name: "View on App Store"})).toHaveAttribute("href", "https://apps.apple.com/ca/app/vm-one/id6840408615")
     })
 
@@ -46,7 +46,7 @@ describe("Projects reordering", () => {
 
         renderProjects()
 
-        expect(getProjectOrder()).toEqual(["Portfolio", "E42 Store", "CRM Dashboard", "VM North", "FlipClock Display", "VM One"])
+        expect(getProjectOrder()).toEqual(["Portfolio", "E42 Store", "CRM Dashboard", "VM North", "FlipClock Display", "VM One", "VM Life"])
     })
 
     test("shows a detached overlay while dragging a project card", () => {
@@ -72,8 +72,8 @@ describe("Projects reordering", () => {
 
         fireEvent.keyDown(draggableCard, {key: "ArrowRight"})
 
-        expect(getProjectOrder()).toEqual(["VM One", "VM North", "FlipClock Display", "E42 Store", "CRM Dashboard", "Portfolio"])
-        expect(window.localStorage.getItem(PROJECTS_STORAGE_KEY)).toBe(JSON.stringify([6, 5, 4, 1, 2, 3]))
+        expect(getProjectOrder()).toEqual(["VM One", "VM North", "FlipClock Display", "VM Life", "E42 Store", "CRM Dashboard", "Portfolio"])
+        expect(window.localStorage.getItem(PROJECTS_STORAGE_KEY)).toBe(JSON.stringify([6, 5, 4, 7, 1, 2, 3]))
         expect(window.localStorage.getItem(PROJECTS_CUSTOM_ORDER_STORAGE_KEY)).toBe("true")
     })
 
@@ -95,6 +95,7 @@ describe("Projects reordering", () => {
     test.each([
         ["FlipClock Display", "/flipclock"],
         ["VM One", "/vm-one"],
+        ["VM Life", "/vm-life"],
     ])("links the %s card to the local case study", (name, path) => {
         renderProjects()
         const link = screen.getByRole("link", {name: "View project — " + name})

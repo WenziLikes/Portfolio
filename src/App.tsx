@@ -4,6 +4,7 @@ import {AnalyticsConsentBanner, Footer, RouteMeta, ScrollToSection, SideBar} fro
 import {MARKET_PAGE_PATHS} from "./content/marketPages"
 import {MAIN_SECTIONS} from "./content/site"
 import {FLIP_CLOCK_PRODUCT} from "./content/flipClock"
+import {VmLifePage} from "./pages/vmLife/VmLifePage"
 import {VM_ONE} from "./content/vmOne"
 import {
     CopyrightPage,
@@ -107,7 +108,7 @@ export const AppContent: React.FC<AppContentProps> = ({initialTheme = "dark"}) =
 
     const {pathname} = useLocation()
     const path = pathname.replace(/\/+$/, "").toLowerCase()
-    const product = path === FLIP_CLOCK_PRODUCT.productPath || path === VM_ONE.path
+    const product = path === FLIP_CLOCK_PRODUCT.productPath || path === VM_ONE.path || path.startsWith("/vm-life")
 
     useEffect(() => {
         applyBrowserTheme(product ? "dark" : theme, product)
@@ -134,6 +135,10 @@ export const AppContent: React.FC<AppContentProps> = ({initialTheme = "dark"}) =
     }
 
     const standalonePageRoutes = [
+        {element: <VmLifePage page="overview"/>, path: "/vm-life"},
+        {element: <VmLifePage page="support"/>, path: "/vm-life/support"},
+        {element: <VmLifePage page="privacy"/>, path: "/vm-life/privacy"},
+        {element: <VmLifePage page="terms"/>, path: "/vm-life/terms"},
         {
             element: <Resume/>,
             path: "/resume",

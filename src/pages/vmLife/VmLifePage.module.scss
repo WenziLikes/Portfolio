@@ -1,0 +1,61 @@
+.content, .article {
+  width: min(116rem, 90%);
+  margin: 0 auto;
+  padding-block: clamp(3rem, 5vw, 7rem);
+  font: 400 1.8rem/1.65 "Product Manrope", system-ui, sans-serif;
+  color: #bdc9dd;
+  h1, h2, strong { font-family: Onest, system-ui, sans-serif; color: #f3f6ff; line-height: 1.08; letter-spacing: -.035em; }
+  h1 { font-size: clamp(4.2rem, 7vw, 8.8rem); margin: 0 0 2rem; }
+  h2 { font-size: clamp(2.9rem, 4vw, 4.6rem); margin: 0 0 2.4rem; }
+  p { margin: 0 0 1.6rem; }
+  a { color: #bacaff; text-underline-offset: .25em; }
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 5%;
+  padding-bottom: 5rem;
+}
+.label { color: #b9baff; font-size: 1.3rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.lead { font-size: clamp(2.4rem, 3vw, 3.4rem); letter-spacing: -.025em; color: #e6ebff; line-height: 1.23; }
+.note { font-size: 1.5rem; color: #a4b1ca; }
+.pair {
+  position: relative;
+  aspect-ratio: 1 / 1.12;
+  background: radial-gradient(closest-side, #46519370, transparent);
+  img {
+    position: absolute;
+    height: auto;
+    border: .1rem solid #536080;
+    border-radius: 12% / 5.5%;
+    box-shadow: 0 1rem 4rem #0009;
+    &:first-child { width: 43%; right: 4%; bottom: 2%; transform: rotate(6deg); }
+    &:last-child { width: 47%; left: 6%; top: 0; transform: rotate(-5deg); }
+  }
+}
+.gallery, .build { padding-block: 4rem; border-top: .1rem solid #324055; }
+.rail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2rem;
+  figure { margin: 0; }
+  img { display: block; width: 100%; height: auto; border: 1px solid #394866; border-radius: 11% / 5%; }
+  figcaption { font-size: 1.5rem; line-height: 1.5; }
+  strong { display: block; font-size: 1.9rem; margin: 1.6rem 0 .8rem; }
+}
+.article, .build { max-width: 76rem; margin-inline: auto; }
+.article {
+  overflow-wrap: anywhere;
+  h1 { font-size: clamp(3.6rem, 5vw, 5.6rem); }
+  h2 { font-size: 2.6rem; margin: 3.4rem 0 1.4rem; }
+}
+@media(max-width: 940px) {
+  .rail { display: flex; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 2rem; }
+  .rail figure { flex: 0 0 min(63vw, 24rem); scroll-snap-align: start; }
+}
+@media(max-width: 720px) {
+  .hero { grid-template-columns: 1fr; gap: 2rem; }
+  .pair { width: min(96%, 48rem); margin: auto; }
+  .content, .article { font-size: 1.65rem; }
+}
